@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Generate a Java main class online. Enter a class name and package name, then copy, download, email or share the generated Java source code.">
+<meta property="og:title" content="Java Main Class Generator">
+<meta property="og:description" content="Create a Java class with a main method in seconds.">
+<title>Java Main Class Generator</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-334DZV34L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-334DZV34L8');
+</script>
+
+
+<style>
+:root{--primary:#2457d6;--primary2:#173fa8;--ink:#172033;--muted:#64748b;--line:#dce3ef;--bg:#f4f7fc;--panel:#fff;--green:#12805c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#142b59,#2457d6);color:#fff;padding:28px 5%;box-shadow:0 5px 18px #12234b25}
+.header-inner{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.tagline{font-size:13px;color:#dbe7ff;margin-top:5px}
+main{max-width:1150px;margin:30px auto;padding:0 20px}
+.hero{margin-bottom:22px}.hero h1{font-size:30px;margin:0 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.6}
+.workspace{display:grid;grid-template-columns:350px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 8px 28px #1d355710}
+.panel h2{font-size:18px;margin:0 0 20px}.field{margin-bottom:18px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+input{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;outline:none}
+input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #2457d61a}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+button{border:0;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(.97)}button:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.primary{background:var(--primary);color:white;width:100%;padding:14px;font-size:14px}.secondary{background:#edf2ff;color:#214bb5}.dark{background:#172033;color:white}.green{background:#e4f6ef;color:#08744e}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.actions button{flex:1;min-width:105px}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.code-head h2{margin:0}.file-label{font-size:12px;color:var(--muted);background:#f1f5f9;padding:6px 10px;border-radius:20px}
+pre{margin:17px 0 0;background:#101827;color:#e5edff;border-radius:12px;padding:22px;min-height:320px;overflow:auto;white-space:pre;font:14px/1.75 Consolas,Monaco,monospace}
+.status{min-height:20px;color:var(--green);font-size:13px;margin-top:10px}
+.info{margin-top:22px;background:#eef4ff;border:1px solid #d7e4ff;border-radius:12px;padding:16px;color:#33466b;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#8190a6;font-size:12px;padding:28px 15px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div><div class="brand">Java Developer Toolkit</div><div class="tagline">Simple utilities for everyday Java development</div></div><div style="font-size:13px;color:#e3ebff">JAVA CODE GENERATOR</div></div></header>
+<main>
+<section class="hero"><h1>Java Main Class Generator</h1><p>Enter your Java class name and package name to generate a ready-to-use class containing the <strong>public static void main(String[] args)</strong> method.</p></section>
+<div class="workspace">
+<section class="panel">
+<h2>Class Configuration</h2>
+<div class="field"><label for="className">Java Class Name</label><input id="className" type="text" value="HelloWorld" placeholder="Example: HelloWorld" autocomplete="off"><div class="hint">Use a valid Java class name. It should start with a letter, underscore or dollar sign.</div></div>
+<div class="field"><label for="packageName">Package Name</label><input id="packageName" type="text" value="com.example.demo" placeholder="Example: com.example.demo" autocomplete="off"><div class="hint">Optional. Leave blank if you do not want a package declaration.</div></div>
+<button class="primary" id="generateBtn">Generate Java Main Class</button>
+<div class="info"><strong>Generated class includes:</strong><br>• Package declaration (if provided)<br>• Public Java class<br>• Main method<br>• Sample System.out.println() statements</div>
+</section>
+<section class="panel">
+<div class="code-head"><h2>Generated Java Source Code</h2><span class="file-label" id="fileName">HelloWorld.java</span></div>
+<pre><code id="output" aria-live="polite">package com.example.demo;
+
+public class HelloWorld {
+
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+        System.out.println("Welcome to Java programming.");
+        System.out.println("This is the main method.");
+    }
+}</code></pre>
+<div class="actions">
+<button class="secondary" id="copyBtn">Copy Code</button>
+<button class="secondary" id="downloadBtn">Download .java</button>
+<button class="secondary" id="emailBtn">Email Code</button>
+<button class="green" id="shareBtn">Share</button>
+</div>
+<div class="status" id="status" role="status"></div>
+</section>
+</div>
+</main>
+<footer>Java Main Class Generator · Runs locally in your browser · No registration required</footer>
+<script>
+const classInput = document.getElementById('className');
+const packageInput = document.getElementById('packageName');
+const output = document.getElementById('output');
+const fileName = document.getElementById('fileName');
+const statusBox = document.getElementById('status');
+
+function showStatus(message, isError=false) {
+  statusBox.textContent = message;
+  statusBox.style.color = isError ? '#b42318' : '#12805c';
+}
+function generateCode() {
+  const className = classInput.value.trim();
+  const packageName = packageInput.value.trim();
+  const identifier = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const packagePattern = /^[A-Za-z_$][A-Za-z0-9_$]*(\.[A-Za-z_$][A-Za-z0-9_$]*)*$/;
+
+  if (!className) { showStatus('Please enter a Java class name.', true); classInput.focus(); return false; }
+  if (!identifier.test(className)) {
+    showStatus('Invalid class name. Use letters, digits, underscore or $, and do not start with a digit.', true);
+    classInput.focus(); return false;
+  }
+  if (packageName && !packagePattern.test(packageName)) {
+    showStatus('Invalid package name. Use dot-separated Java identifiers, or leave it blank.', true);
+    packageInput.focus(); return false;
+  }
+
+  const packageLine = packageName ? `package ${packageName};\n\n` : '';
+  const source = `${packageLine}public class ${className} {\n\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n        System.out.println("Welcome to Java programming.");\n        System.out.println("This is the main method of ${className}.");\n    }\n}`;
+  output.textContent = source;
+  fileName.textContent = `${className}.java`;
+  showStatus('Java main class generated successfully.');
+  return true;
+}
+function getCode() { return output.textContent; }
+
+document.getElementById('generateBtn').addEventListener('click', generateCode);
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(getCode());
+    showStatus('Java source code copied to clipboard.');
+  } catch (e) {
+    const area = document.createElement('textarea');
+    area.value = getCode(); document.body.appendChild(area); area.select();
+    const ok = document.execCommand('copy'); area.remove();
+    showStatus(ok ? 'Java source code copied to clipboard.' : 'Copy failed. Please select and copy the code manually.', !ok);
+  }
+});
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  if (!generateCode()) return;
+  const blob = new Blob([getCode()], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `${classInput.value.trim()}.java`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  showStatus('Java file download started.');
+});
+document.getElementById('emailBtn').addEventListener('click', () => {
+  const subject = encodeURIComponent(`Java Main Class - ${classInput.value.trim() || 'Generated Class'}`);
+  const body = encodeURIComponent(`Please find the generated Java main class below:\n\n${getCode()}`);
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  showStatus('Your email application should open with the Java code.');
+});
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const shareData = {title:`${classInput.value.trim() || 'Java'} Main Class`, text:getCode()};
+  if (navigator.share) {
+    try { await navigator.share(shareData); showStatus('Share dialog opened.'); }
+    catch (e) { if (e.name !== 'AbortError') showStatus('Unable to share from this browser.', true); }
+  } else {
+    try { await navigator.clipboard.writeText(getCode()); showStatus('Native sharing is not supported here. Code copied so you can paste and share it.'); }
+    catch (e) { showStatus('Sharing is not supported in this browser. Use Copy Code instead.', true); }
+  }
+});
+[classInput, packageInput].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') generateCode(); }));
+generateCode();
+</script>
+</body>
+</html>
