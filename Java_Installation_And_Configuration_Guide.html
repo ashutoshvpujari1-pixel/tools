@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete beginner Java installation guide covering JDK, JRE, JVM, JAVA_HOME, PATH, Java setup and your first Java program.">
+<meta name="keywords" content="Java installation, JDK download, JRE, JAVA_HOME, Java PATH, Java beginner tutorial">
+<title>Java Installation & Configuration Guide</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-334DZV34L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-334DZV34L8');
+</script>
+
+<style>
+:root {
+  --primary:#174ea6;
+  --secondary:#087e8b;
+  --bg:#f3f6fb;
+  --text:#263449;
+  --card:#ffffff;
+  --border:#dce4ef;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+}
+header {
+  background:linear-gradient(120deg,#123c79,#087e8b);
+  color:white;
+  padding:38px 20px;
+  text-align:center;
+}
+header h1 {margin:0;font-size:32px}
+header p {margin:10px auto 0;max-width:800px}
+nav {
+  background:#fff;
+  padding:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  box-shadow:0 2px 8px #0001;
+}
+nav a {
+  color:var(--primary);
+  text-decoration:none;
+  padding:7px 12px;
+  border-radius:5px;
+  font-size:13px;
+  font-weight:bold;
+}
+nav a:hover {background:#e7efff}
+.container {max-width:1100px;margin:25px auto;padding:0 16px}
+.card {
+  background:var(--card);
+  padding:25px;
+  margin-bottom:20px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  box-shadow:0 3px 12px #2030500a;
+}
+h2 {color:var(--primary);margin-top:0;font-size:24px}
+h3 {color:#087e8b;margin-top:22px}
+p {margin:10px 0}
+a {color:#075bbb}
+.download {
+  display:inline-block;
+  background:var(--primary);
+  color:white;
+  padding:10px 17px;
+  text-decoration:none;
+  border-radius:6px;
+  margin:5px 5px 5px 0;
+  font-weight:bold;
+}
+.download:hover {background:#0b367b}
+.info,.warning,.success {
+  padding:14px 17px;
+  border-radius:7px;
+  margin:15px 0;
+}
+.info {background:#eaf2ff;border-left:5px solid #2875d0}
+.warning {background:#fff5dc;border-left:5px solid #e2a000}
+.success {background:#e5f7ed;border-left:5px solid #20965c}
+pre {
+  background:#172333;
+  color:#d9efff;
+  padding:17px;
+  border-radius:8px;
+  overflow-x:auto;
+  font-size:14px;
+  position:relative;
+}
+pre code {font-family:Consolas,monospace}
+.copy {
+  background:#087e8b;
+  color:white;
+  border:0;
+  padding:6px 12px;
+  border-radius:5px;
+  cursor:pointer;
+  float:right;
+}
+.step {
+  border-left:4px solid #2680ce;
+  padding:5px 0 5px 18px;
+  margin:18px 0;
+}
+table {width:100%;border-collapse:collapse;margin:15px 0}
+th,td {padding:11px;border:1px solid var(--border);text-align:left}
+th {background:#eaf2ff;color:#174ea6}
+footer {
+  background:#142b49;color:white;text-align:center;
+  padding:25px;margin-top:35px;
+}
+.badge {
+  display:inline-block;background:#e4f2ff;color:#174ea6;
+  padding:4px 10px;border-radius:20px;font-size:12px;
+  font-weight:bold;
+}
+.progress {
+  height:7px;background:#dce4ef;border-radius:10px;
+  margin:15px 0;overflow:hidden;
+}
+.progress div {height:100%;width:0;background:#16a36a}
+input[type=checkbox] {margin-right:9px;transform:scale(1.15)}
+.check {padding:8px 0;border-bottom:1px solid #edf0f5}
+@media(max-width:650px) {
+  header h1 {font-size:25px}
+  .card {padding:17px}
+  nav {position:relative}
+  table {font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span class="badge">BEGINNER FRIENDLY TUTORIAL</span>
+  <h1>Java Installation & Configuration Guide</h1>
+  <p>Complete step-by-step guide to installing Java, configuring JDK,
+  understanding JRE, setting JAVA_HOME and PATH, and writing your
+  first Java application.</p>
+</header>
+
+<nav>
+  <a href="#introduction">Introduction</a>
+  <a href="#concepts">JDK/JRE/JVM</a>
+  <a href="#download">Download JDK</a>
+  <a href="#installation">Installation</a>
+  <a href="#environment">JAVA_HOME & PATH</a>
+  <a href="#verification">Verification</a>
+  <a href="#program">First Program</a>
+  <a href="#ide">IDE Setup</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#checklist">Checklist</a>
+</nav>
+
+<div class="container">
+
+<!-- INTRODUCTION -->
+<section class="card" id="introduction">
+<h2>1. Introduction to Java</h2>
+
+<p>Java is a popular, object-oriented programming language used
+for developing enterprise applications, web applications,
+microservices, Android applications and many other software systems.</p>
+
+<h3>What do you need before writing Java code?</h3>
+<ol>
+<li>A computer (Windows, Linux or macOS).</li>
+<li>Java Development Kit (JDK).</li>
+<li>A text editor or Java IDE.</li>
+<li>Basic knowledge of programming concepts.</li>
+</ol>
+
+<div class="success">
+<strong>Learning objective:</strong> By following this guide,
+you will be able to install Java, configure your system,
+compile a Java program and execute it successfully.
+</div>
+</section>
+
+<!-- CONCEPTS -->
+<section class="card" id="concepts">
+<h2>2. Understand JDK, JRE and JVM</h2>
+
+<h3>What is JDK?</h3>
+<p>JDK stands for Java Development Kit. It provides tools required
+to develop, compile, debug and run Java applications.</p>
+Examples of JDK tools:
+<ul>
+<li><b>javac:</b> Java compiler.</li>
+<li><b>java:</b> Java application launcher.</li>
+<li><b>javadoc:</b> Generates Java documentation.</li>
+<li><b>jar:</b> Creates and manages JAR files.</li>
+<li><b>jshell:</b> Interactive Java shell.</li>
+</ul>
+
+<h3>What is JRE?</h3>
+<p>JRE stands for Java Runtime Environment. Traditionally, it
+provides the libraries and runtime components required to execute
+Java applications, without providing the full development toolset.</p>
+
+<div class="info">
+Modern JDK distributions generally include the runtime components
+needed to run Java programs. Separate traditional JRE downloads
+are not normally required for beginners using JDK 11 and later.
+</div>
+
+<h3>What is JVM?</h3>
+<p>JVM stands for Java Virtual Machine. It executes Java bytecode
+and manages runtime activities such as memory management and
+garbage collection.</p>
+
+<h3>Relationship between JDK, JRE and JVM</h3>
+
+<pre>
+          JDK
+   (Java Development Kit)
+           |
+     +-----+------+
+     |            |
+ Development   Runtime
+   Tools       Components
+                  |
+              JVM + Libraries
+                  |
+          Executes Bytecode
+</pre>
+
+<table>
+<tr><th>Component</th><th>Purpose</th></tr>
+<tr><td>JDK</td><td>Develop, compile and run Java programs.</td></tr>
+<tr><td>JRE</td><td>Traditional Java runtime environment.</td></tr>
+<tr><td>JVM</td><td>Executes Java bytecode.</td></tr>
+</table>
+
+<h3>How does Java execution work?</h3>
+<pre>
+HelloWorld.java
+       |
+       | javac HelloWorld.java
+       v
+HelloWorld.class
+       |
+       | java HelloWorld
+       v
+      JVM
+       |
+       v
+Program Output
+</pre>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="card" id="download">
+<h2>3. Where to Download JDK?</h2>
+
+<p>Download Java only from official and trusted sources.</p>
+
+<h3>Option 1: Oracle JDK</h3>
+<p>Oracle provides official Java Development Kit distributions.</p>
+<a class="download" target="_blank"
+href="https://www.oracle.com/java/technologies/downloads/">
+Download Oracle JDK</a>
+
+<h3>Option 2: Eclipse Temurin (OpenJDK)</h3>
+<p>Eclipse Temurin is a popular OpenJDK distribution maintained
+by the Eclipse Adoptium project.</p>
+<a class="download" target="_blank"
+href="https://adoptium.net/temurin/releases/">
+Download Eclipse Temurin</a>
+
+<h3>Which version should a beginner select?</h3>
+<table>
+<tr><th>Version</th><th>Recommendation</th></tr>
+<tr><td>Java 25 LTS</td><td>Recommended current LTS learning option.</td></tr>
+<tr><td>Java 21 LTS</td><td>Widely used LTS version.</td></tr>
+<tr><td>Java 17 LTS</td><td>Useful for many existing enterprise projects.</td></tr>
+</table>
+
+<div class="warning">
+Always check your organization's project requirements before
+selecting a Java version. A project may require a specific JDK.
+</div>
+
+<h3>Steps to download JDK on Windows</h3>
+<div class="step">
+<b>Step 1:</b> Open the Oracle or Eclipse Temurin download website.
+</div>
+<div class="step">
+<b>Step 2:</b> Select the required Java LTS version.
+</div>
+<div class="step">
+<b>Step 3:</b> Select Windows as the operating system.
+</div>
+<div class="step">
+<b>Step 4:</b> Select x64 if you have a 64-bit Intel/AMD Windows PC.
+Select ARM64 only for compatible ARM-based systems.
+</div>
+<div class="step">
+<b>Step 5:</b> Download the Windows installer (.exe or .msi).
+</div>
+<div class="step">
+<b>Step 6:</b> Save the installer to your Downloads folder.
+</div>
+</section>
+
+<!-- INSTALLATION -->
+<section class="card" id="installation">
+<h2>4. How to Install JDK on Windows</h2>
+
+<p>For this example, assume you have downloaded a JDK 25 Windows
+64-bit installer.</p>
+
+<div class="step">
+<h3>Step 1: Locate the downloaded file</h3>
+<p>Open the Downloads folder and locate the JDK installer.
+The filename will look similar to:</p>
+<pre>jdk-25_windows-x64_bin.exe</pre>
+</div>
+
+<div class="step">
+<h3>Step 2: Start the installation</h3>
+<p>Double-click the installer. If prompted, allow the installer
+to make changes to your computer.</p>
+</div>
+
+<div class="step">
+<h3>Step 3: Follow installation instructions</h3>
+<p>Click Next and follow the installation wizard.
+Use the default installation directory unless you have
+a specific reason to change it.</p>
+</div>
+
+<div class="step">
+<h3>Step 4: Check installation directory</h3>
+<p>A typical installation path is:</p>
+<pre>C:\Program Files\Java\jdk-25</pre>
+<p>The exact folder name can vary depending on the JDK
+distribution and update version.</p>
+</div>
+
+<div class="step">
+<h3>Step 5: Complete installation</h3>
+<p>Click Finish. Your JDK installation is now complete.</p>
+</div>
+
+<div class="success">
+<strong>Installation completed!</strong> Next, configure the
+JAVA_HOME and PATH environment variables.
+</div>
+</section>
+
+<!-- ENVIRONMENT VARIABLES -->
+<section class="card" id="environment">
+<h2>5. Understanding JAVA_HOME and PATH</h2>
+
+<h3>What is JAVA_HOME?</h3>
+<p>JAVA_HOME is an environment variable that points to the
+root directory of your JDK installation.</p>
+
+<p>Example:</p>
+<pre>JAVA_HOME=C:\Program Files\Java\jdk-25</pre>
+
+<p>Notice that JAVA_HOME points to the JDK folder, not its bin
+folder.</p>
+
+<h3>What is PATH?</h3>
+<p>PATH is an environment variable containing a list of directories
+where Windows searches for executable commands.</p>
+
+<p>To execute Java commands from any directory, add this entry:</p>
+<pre>%JAVA_HOME%\bin</pre>
+
+<h3>Difference between JAVA_HOME and PATH</h3>
+<table>
+<tr><th>JAVA_HOME</th><th>PATH</th></tr>
+<tr>
+<td>Points to JDK installation directory.</td>
+<td>Contains directories used to locate executable programs.</td>
+</tr>
+<tr>
+<td>Used by development tools such as Gradle and Maven.</td>
+<td>Allows commands like java and javac to run from CMD.</td>
+</tr>
+<tr>
+<td>Example: C:\Program Files\Java\jdk-25</td>
+<td>Example: %JAVA_HOME%\bin</td>
+</tr>
+</table>
+
+<h3>6. How to Set JAVA_HOME in Windows</h3>
+
+<div class="step">
+<b>Step 1:</b> Click the Windows Start button.
+</div>
+<div class="step">
+<b>Step 2:</b> Search for:
+<pre>Edit the system environment variables</pre>
+Open the matching Control Panel option.
+</div>
+<div class="step">
+<b>Step 3:</b> Click the Environment Variables button.
+</div>
+<div class="step">
+<b>Step 4:</b> Under System variables, click New.
+</div>
+<div class="step">
+<b>Step 5:</b> Enter the following details:
+
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Variable name</td><td>JAVA_HOME</td></tr>
+<tr><td>Variable value</td>
+<td>C:\Program Files\Java\jdk-25</td></tr>
+</table>
+</div>
+<div class="step">
+<b>Step 6:</b> Click OK.
+</div>
+
+<h3>7. How to Set Java PATH in Windows</h3>
+
+<div class="step">
+<b>Step 1:</b> Open Environment Variables again.
+</div>
+<div class="step">
+<b>Step 2:</b> Under System variables, find the variable named Path.
+</div>
+<div class="step">
+<b>Step 3:</b> Select Path and click Edit.
+</div>
+<div class="step">
+<b>Step 4:</b> Click New and enter:
+<pre>%JAVA_HOME%\bin</pre>
+</div>
+<div class="step">
+<b>Step 5:</b> Click OK on all open windows.
+</div>
+<div class="step">
+<b>Step 6:</b> Close existing CMD windows and open a new CMD window.
+</div>
+
+<div class="success">
+<strong>Configuration completed!</strong> Windows can now locate
+Java executable commands through PATH.
+</div>
+
+<h3>Visual understanding of the configuration</h3>
+<pre>
+JAVA_HOME
+    |
+    +---- C:\Program Files\Java\jdk-25
+                    |
+                    +---- bin
+                           |
+                           +---- java.exe
+                           +---- javac.exe
+                           +---- jar.exe
+                           +---- javadoc.exe
+
+PATH
+    |
+    +---- %JAVA_HOME%\bin
+</pre>
+</section>
+
+<!-- VERIFICATION -->
+<section class="card" id="verification">
+<h2>8. Verify Java Installation</h2>
+
+<p>Open Command Prompt (CMD).</p>
+
+<h3>Command 1: Check Java version</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>java -version</code></pre>
+<p>This displays the installed Java runtime version.</p>
+
+<h3>Command 2: Check Java compiler version</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>javac -version</code></pre>
+<p>This displays the Java compiler version.</p>
+
+<h3>Command 3: Check JAVA_HOME</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>echo %JAVA_HOME%</code></pre>
+
+<h3>Command 4: Check Java executable location</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>where java
+where javac</code></pre>
+
+<div class="info">
+If java -version works but javac -version does not, check whether
+your PATH points to the correct JDK bin directory.
+</div>
+
+<h3>Expected result</h3>
+<pre>
+C:\>java -version
+java version "25..."
+
+C:\>javac -version
+javac 25...
+</pre>
+<p>The displayed patch version and vendor information may differ.</p>
+</section>
+
+<!-- FIRST PROGRAM -->
+<section class="card" id="program">
+<h2>9. Write Your First Java Program</h2>
+
+<p>Now that Java is installed, let's create a simple Java program.</p>
+
+<h3>Step 1: Create a folder</h3>
+<p>Create a folder named JavaLearning on your computer.</p>
+<pre>C:\JavaLearning</pre>
+
+<h3>Step 2: Create a Java file</h3>
+<p>Open Notepad or any text editor. Write the following code:</p>
+
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class HelloWorld {
+
+    public static void main(String[] args) {
+
+        System.out.println("Hello World!");
+
+        System.out.println("Welcome to Java Programming!");
+
+    }
+}</code></pre>
+
+<h3>Step 3: Save the file</h3>
+<p>Save the file with the exact name:</p>
+<pre>HelloWorld.java</pre>
+
+<div class="warning">
+The public class name and Java filename must match.
+For this example, both are HelloWorld.
+</div>
+
+<h3>Step 4: Open CMD</h3>
+<p>Navigate to your JavaLearning directory:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>cd C:\JavaLearning</code></pre>
+
+<h3>Step 5: Compile the program</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>javac HelloWorld.java</code></pre>
+
+<p>After successful compilation, Java creates:</p>
+<pre>HelloWorld.class</pre>
+
+<h3>Step 6: Execute the program</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>java HelloWorld</code></pre>
+
+<h3>Step 7: Check the output</h3>
+<pre>
+Hello World!
+Welcome to Java Programming!
+</pre>
+
+<div class="success">
+Congratulations! You have successfully compiled and executed
+your first Java application.
+</div>
+
+<h3>Understand the main method</h3>
+<pre>public static void main(String[] args)</pre>
+<ul>
+<li><b>public:</b> Accessible to the Java launcher.</li>
+<li><b>static:</b> Can be invoked without creating an object.</li>
+<li><b>void:</b> Does not return a value.</li>
+<li><b>main:</b> Conventional entry point of a Java application.</li>
+<li><b>String[] args:</b> Receives command-line arguments.</li>
+</ul>
+
+<h3>Try another Java example</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class Addition {
+
+    public static void main(String[] args) {
+
+        int a = 100;
+        int b = 200;
+
+        int result = a + b;
+
+        System.out.println("Addition = " + result);
+    }
+}</code></pre>
+
+<p>Save as Addition.java and execute:</p>
+<pre>
+javac Addition.java
+java Addition
+</pre>
+<p>Output: Addition = 300</p>
+</section>
+
+<!-- IDE -->
+<section class="card" id="ide">
+<h2>10. Install an IDE for Java Development</h2>
+
+<p>You can write Java programs using Notepad, but professional
+development is easier with an Integrated Development Environment.</p>
+
+<h3>Option 1: Eclipse IDE</h3>
+<p>Eclipse is widely used for enterprise Java development,
+Spring Boot and web applications.</p>
+<a class="download" target="_blank"
+href="https://www.eclipse.org/downloads/">
+Download Eclipse</a>
+
+<h3>Option 2: IntelliJ IDEA</h3>
+<p>A popular Java development environment with code completion,
+debugging and project management features.</p>
+<a class="download" target="_blank"
+href="https://www.jetbrains.com/idea/download/">
+Download IntelliJ IDEA</a>
+
+<h3>Option 3: Visual Studio Code</h3>
+<p>A lightweight editor with Java support through extensions.</p>
+<a class="download" target="_blank"
+href="https://code.visualstudio.com/">
+Download VS Code</a>
+
+<h3>How to configure JDK in Eclipse</h3>
+<ol>
+<li>Install and open Eclipse.</li>
+<li>Select a workspace directory.</li>
+<li>Go to Window → Preferences.</li>
+<li>Navigate to Java → Installed JREs.</li>
+<li>Click Add.</li>
+<li>Select Standard VM.</li>
+<li>Browse to the JDK installation directory.</li>
+<li>Click Finish.</li>
+<li>Select the configured JDK and click Apply and Close.</li>
+</ol>
+
+<h3>Create a Java project in Eclipse</h3>
+<ol>
+<li>Click File → New → Java Project.</li>
+<li>Enter project name: FirstJavaProject.</li>
+<li>Select the required JDK.</li>
+<li>Click Finish.</li>
+<li>Right-click src and select New → Class.</li>
+<li>Enter class name HelloWorld.</li>
+<li>Select the main method checkbox if available.</li>
+<li>Click Finish and write your Java code.</li>
+<li>Right-click the class and select Run As → Java Application.</li>
+</ol>
+
+</section>
+
+<!-- LINUX MAC -->
+<section class="card">
+<h2>11. Basic Java Setup on Linux and macOS</h2>
+
+<h3>Linux (Ubuntu/Debian)</h3>
+<p>Example using OpenJDK 25 where the distribution package is
+available in your configured repositories:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>sudo apt update
+sudo apt install openjdk-25-jdk
+
+java -version
+javac -version</code></pre>
+
+<p>Check the actual JDK installation directory before configuring
+JAVA_HOME.</p>
+
+<h3>macOS</h3>
+<p>Download and install the macOS package from Oracle or
+Eclipse Temurin. Then locate the installed JDK:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>/usr/libexec/java_home -V</code></pre>
+
+<p>For a JDK 25 setup, you can configure the shell environment
+in ~/.zshrc:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+export PATH="$JAVA_HOME/bin:$PATH"</code></pre>
+<p>Reload the configuration:</p>
+<pre>source ~/.zshrc</pre>
+</section>
+
+<!-- TROUBLESHOOTING -->
+<section class="card" id="troubleshooting">
+<h2>12. Common Java Installation Problems</h2>
+
+<h3>Problem 1: 'java' is not recognized</h3>
+<p><b>Reason:</b> Java bin directory is missing from PATH,
+or the terminal is using an outdated environment.</p>
+<p><b>Solution:</b></p>
+<ul>
+<li>Check JAVA_HOME.</li>
+<li>Check that %JAVA_HOME%\bin exists in PATH.</li>
+<li>Open a new CMD window.</li>
+</ul>
+
+<h3>Problem 2: 'javac' is not recognized</h3>
+<p><b>Reason:</b> JDK is not correctly configured, or PATH points
+to an incorrect Java installation.</p>
+<p><b>Solution:</b> Verify the JDK bin folder contains javac.exe
+and update PATH.</p>
+
+<h3>Problem 3: JAVA_HOME points to an incorrect directory</h3>
+<p><b>Reason:</b> JAVA_HOME points to bin or a nonexistent directory.</p>
+<p><b>Solution:</b> Set JAVA_HOME to the root JDK directory.</p>
+
+<h3>Problem 4: Wrong Java version is displayed</h3>
+<p><b>Reason:</b> Multiple JDK installations may exist and an
+older Java executable may appear earlier in PATH.</p>
+<p><b>Solution:</b> Run:</p>
+<pre>where java
+where javac</pre>
+<p>Check the locations and correct the PATH order.</p>
+
+<h3>Problem 5: Could not find or load main class</h3>
+<p><b>Reason:</b> Incorrect working directory, filename,
+class name or package configuration.</p>
+<p><b>Solution:</b> Check the current directory and compile
+the source file again.</p>
+
+<h3>Problem 6: Unsupported class file version</h3>
+<p><b>Reason:</b> The application was compiled with a newer
+Java version than the runtime being used.</p>
+<p><b>Solution:</b> Use a compatible runtime or compile
+the application for the required target Java version.</p>
+</section>
+
+<!-- CHECKLIST -->
+<section class="card" id="checklist">
+<h2>13. Java Installation Completion Checklist</h2>
+<p>Tick each item after completing the activity.</p>
+
+<div id="tasks">
+<div class="check"><label><input type="checkbox">Downloaded JDK from an official website</label></div>
+<div class="check"><label><input type="checkbox">Successfully installed JDK</label></div>
+<div class="check"><label><input type="checkbox">Identified the JDK installation directory</label></div>
+<div class="check"><label><input type="checkbox">Configured JAVA_HOME</label></div>
+<div class="check"><label><input type="checkbox">Added %JAVA_HOME%\bin to PATH</label></div>
+<div class="check"><label><input type="checkbox">Verified java -version</label></div>
+<div class="check"><label><input type="checkbox">Verified javac -version</label></div>
+<div class="check"><label><input type="checkbox">Created HelloWorld.java</label></div>
+<div class="check"><label><input type="checkbox">Compiled the Java program</label></div>
+<div class="check"><label><input type="checkbox">Successfully executed the Java program</label></div>
+<div class="check"><label><input type="checkbox">Installed a Java IDE</label></div>
+</div>
+
+<div class="progress"><div id="progressBar"></div></div>
+<p id="progressText"><b>0 of 11 completed</b></p>
+
+<button class="download" onclick="resetChecklist()">
+Reset Checklist
+</button>
+</section>
+
+<section class="card">
+<h2>14. What to Learn After Installing Java?</h2>
+
+<p>Once your environment is ready, follow this recommended
+learning sequence:</p>
+
+<ol>
+<li>Java syntax and variables.</li>
+<li>Data types and operators.</li>
+<li>Conditional statements and loops.</li>
+<li>Arrays and Strings.</li>
+<li>Methods and constructors.</li>
+<li>Object-oriented programming (OOP).</li>
+<li>Exception handling.</li>
+<li>Collections Framework.</li>
+<li>Java 8+ features and Streams.</li>
+<li>File handling and JDBC.</li>
+<li>Multithreading and concurrency.</li>
+<li>JDBC and database programming.</li>
+<li>Maven / Gradle build tools.</li>
+<li>Spring Boot and REST APIs.</li>
+</ol>
+
+<h3>Official Java Learning Resources</h3>
+<ul>
+<li><a target="_blank" href="https://dev.java/learn/">
+Dev.java - Learn Java</a></li>
+<li><a target="_blank" href="https://docs.oracle.com/en/java/">
+Oracle Java Documentation</a></li>
+<li><a target="_blank" href="https://dev.java/learn/getting-started/">
+Java Getting Started</a></li>
+<li><a target="_blank" href="https://www.eclipse.org/documentation/">
+Eclipse Documentation</a></li>
+</ul>
+</section>
+
+<section class="card">
+<h2>15. Final Summary</h2>
+<div class="success">
+You are now ready to start Java development!
+
+Remember these three important points:
+
+<ol>
+<li>JDK is required to develop Java applications.</li>
+<li>JAVA_HOME identifies your JDK installation directory.</li>
+<li>PATH enables you to execute Java commands from any directory.</li>
+</ol>
+
+Your first Java program is now ready to run!
+</div>
+</section>
+
+</div>
+
+<footer>
+<h3 style="color:white">Java Installation & Configuration Guide</h3>
+<p>A practical learning resource for beginner Java developers.</p>
+<p>Learn Java | Practice Java | Build Applications</p>
+</footer>
+
+<script>
+function copyCode(button) {
+    const code = button.parentElement.querySelector("code");
+    navigator.clipboard.writeText(code.innerText).then(() => {
+        const oldText = button.innerText;
+        button.innerText = "Copied!";
+        setTimeout(() => button.innerText = oldText, 1500);
+    }).catch(() => {
+        alert("Unable to copy. Please select and copy the code manually.");
+    });
+}
+
+const checkboxes = document.querySelectorAll(
+    '#tasks input[type="checkbox"]'
+);
+
+function updateProgress() {
+    const completed = [...checkboxes].filter(c => c.checked).length;
+    const total = checkboxes.length;
+    const percentage = total ? (completed / total) * 100 : 0;
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").innerHTML =
+        "<b>" + completed + " of " + total + " completed</b>";
+}
+
+checkboxes.forEach(c => c.addEventListener("change", updateProgress));
+
+function resetChecklist() {
+    checkboxes.forEach(c => c.checked = false);
+    updateProgress();
+}
+</script>
+
+</body>
+</html>

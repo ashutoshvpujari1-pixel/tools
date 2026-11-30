@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Generate a plain Java JDBC class with a main method, SELECT query, and Employee table record fetching. Copy, download, email, or share the generated code.">
+<meta property="og:title" content="Java JDBC Class Generator">
+<meta property="og:description" content="Generate a ready-to-customize plain Java JDBC example.">
+<title>Java JDBC Class Generator</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-334DZV34L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-334DZV34L8');
+</script>
+
+
+<style>
+:root{--blue:#2457d6;--ink:#172033;--muted:#64748b;--line:#dce3ef;--bg:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b59,#2457d6);color:#fff;padding:26px 5%;box-shadow:0 5px 18px #12234b25}
+.header-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800}.tagline{font-size:13px;color:#dbe7ff;margin-top:5px}
+main{max-width:1180px;margin:30px auto;padding:0 20px}.hero{margin-bottom:22px}
+.hero h1{font-size:29px;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.workspace{display:grid;grid-template-columns:350px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 28px #1d355710}
+.panel h2{font-size:18px;margin:0 0 19px}.field{margin-bottom:17px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+input{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457d61a}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+button{border:0;border-radius:9px;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(.97)}button:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.primary{background:var(--blue);color:white;width:100%;padding:14px;font-size:14px}
+.secondary{background:#edf2ff;color:#214bb5}.green{background:#e4f6ef;color:#08744e}
+.info{margin-top:19px;background:#eef4ff;border:1px solid #d7e4ff;border-radius:11px;padding:14px;color:#33466b;font-size:12px;line-height:1.65}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.code-head h2{margin:0}.file-label{font-size:12px;color:var(--muted);background:#f1f5f9;padding:6px 10px;border-radius:20px}
+pre{margin:17px 0 0;background:#101827;color:#e5edff;border-radius:12px;padding:21px;min-height:430px;max-height:720px;overflow:auto;white-space:pre;font:13px/1.7 Consolas,Monaco,monospace}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 0}.actions button{flex:1;min-width:105px}
+.status{min-height:20px;color:#12805c;font-size:13px;margin-top:10px}
+.note{margin-top:22px;background:#fff8e8;border:1px solid #f3dfad;border-radius:12px;padding:15px;color:#70531a;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#8190a6;font-size:12px;padding:28px 15px}
+@media(max-width:820px){.workspace{grid-template-columns:1fr}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div><div class="brand">Java Developer Toolkit</div><div class="tagline">Practical utilities for everyday Java development</div></div><div style="font-size:13px;color:#e3ebff">JDBC CODE GENERATOR</div></div></header>
+<main>
+<section class="hero">
+<h1>Java JDBC Class Generator</h1>
+<p>Generate a plain Java class that connects to a database, executes a simple SELECT query on the <strong>Employee</strong> table, and prints the fetched records. A main method is included for demonstration.</p>
+</section>
+<div class="workspace">
+<section class="panel">
+<h2>Class Configuration</h2>
+<div class="field">
+<label for="className">Java Class Name</label>
+<input id="className" value="EmployeeJDBCExample" placeholder="Example: EmployeeJDBCExample" autocomplete="off">
+<div class="hint">Use a valid Java class name.</div>
+</div>
+<div class="field">
+<label for="packageName">Package Name</label>
+<input id="packageName" value="com.example.jdbc" placeholder="Example: com.example.jdbc" autocomplete="off">
+<div class="hint">Optional. Leave blank for the default package.</div>
+</div>
+<button class="primary" id="generateBtn">Generate Java JDBC Class</button>
+<div class="info"><strong>Generated class includes:</strong><br>• JDBC connection setup<br>• SELECT * FROM Employee query<br>• PreparedStatement and ResultSet<br>• Dynamic column reading and record printing<br>• try-with-resources exception handling<br>• main method invoking the JDBC method</div>
+</section>
+<section class="panel">
+<div class="code-head"><h2>Generated Java Source Code</h2><span class="file-label" id="fileName">EmployeeJDBCExample.java</span></div>
+<pre><code id="output" aria-live="polite"></code></pre>
+<div class="actions">
+<button class="secondary" id="copyBtn">Copy Code</button>
+<button class="secondary" id="downloadBtn">Download .java</button>
+<button class="secondary" id="emailBtn">Email Code</button>
+<button class="green" id="shareBtn">Share</button>
+</div>
+<div class="status" id="status" role="status"></div>
+</section>
+</div>
+<div class="note"><strong>Important database setup:</strong> This sample uses MySQL JDBC settings. Update the JDBC URL, database name, username and password in the generated class for your environment. Add the MySQL Connector/J driver JAR to your classpath. Create an <code>Employee</code> table and insert sample rows before running the program. The query expects a table named exactly <code>Employee</code>.</div>
+</main>
+<footer>Java JDBC Class Generator · Runs locally in your browser · No registration required</footer>
+<script>
+const classInput=document.getElementById('className');
+const packageInput=document.getElementById('packageName');
+const output=document.getElementById('output');
+const fileName=document.getElementById('fileName');
+const statusBox=document.getElementById('status');
+
+function showStatus(message,error=false){
+  statusBox.textContent=message;
+  statusBox.style.color=error?'#b42318':'#12805c';
+}
+function generateCode(){
+  const className=classInput.value.trim();
+  const packageName=packageInput.value.trim();
+  const identifier=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const packagePattern=/^[A-Za-z_$][A-Za-z0-9_$]*(\.[A-Za-z_$][A-Za-z0-9_$]*)*$/;
+  if(!className){showStatus('Please enter a Java class name.',true);classInput.focus();return false;}
+  if(!identifier.test(className)){showStatus('Invalid class name. Use a valid Java identifier and do not start with a digit.',true);classInput.focus();return false;}
+  if(packageName&&!packagePattern.test(packageName)){showStatus('Invalid package name. Use dot-separated Java identifiers, or leave it blank.',true);packageInput.focus();return false;}
+
+  const packageLine=packageName?`package ${packageName};\n\n`:'';
+  const source=`${packageLine}import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+
+public class ${className} {
+
+    // Update these values to match your MySQL database configuration.
+    private static final String JDBC_URL =
+            "jdbc:mysql://localhost:3306/your_database";
+    private static final String DB_USERNAME = "root";
+    private static final String DB_PASSWORD = "your_password";
+
+    private static final String SELECT_EMPLOYEES_SQL =
+            "SELECT * FROM Employee";
+
+    /**
+     * Connects to the database, fetches Employee records and prints them.
+     */
+    public void fetchEmployees() {
+        try (Connection connection = DriverManager.getConnection(
+                    JDBC_URL, DB_USERNAME, DB_PASSWORD);
+             PreparedStatement statement =
+                    connection.prepareStatement(SELECT_EMPLOYEES_SQL);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            ResultSetMetaData metaData = resultSet.getMetaData();
+            int columnCount = metaData.getColumnCount();
+            int recordCount = 0;
+
+            System.out.println("Employee records:");
+
+            while (resultSet.next()) {
+                recordCount++;
+                System.out.println("\\nEmployee Record " + recordCount + ":");
+
+                // Read every column without assuming specific column names.
+                for (int column = 1; column <= columnCount; column++) {
+                    String columnName = metaData.getColumnLabel(column);
+                    Object columnValue = resultSet.getObject(column);
+                    System.out.println(columnName + " : " + columnValue);
+                }
+            }
+
+            if (recordCount == 0) {
+                System.out.println("No employee records found.");
+            } else {
+                System.out.println("\\nTotal records fetched: " + recordCount);
+            }
+
+        } catch (SQLException exception) {
+            System.err.println("Error while fetching Employee records.");
+            exception.printStackTrace();
+        }
+    }
+
+    /**
+     * Main method for running this JDBC example.
+     */
+    public static void main(String[] args) {
+        ${className} jdbcExample = new ${className}();
+        jdbcExample.fetchEmployees();
+    }
+}`;
+  output.textContent=source;
+  fileName.textContent=className+'.java';
+  showStatus('Java JDBC class generated successfully.');
+  return true;
+}
+function currentCode(){return output.textContent;}
+document.getElementById('generateBtn').addEventListener('click',generateCode);
+
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(currentCode());showStatus('Java JDBC source code copied to clipboard.');}
+  catch(e){
+    const area=document.createElement('textarea');area.value=currentCode();document.body.appendChild(area);area.select();
+    const ok=document.execCommand('copy');area.remove();
+    showStatus(ok?'Java JDBC source code copied to clipboard.':'Copy failed. Select and copy the code manually.',!ok);
+  }
+});
+document.getElementById('downloadBtn').addEventListener('click',()=>{
+  if(!generateCode())return;
+  const blob=new Blob([currentCode()],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download=classInput.value.trim()+'.java';document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);showStatus('Java source file download started.');
+});
+document.getElementById('emailBtn').addEventListener('click',()=>{
+  const subject=encodeURIComponent('Java JDBC Class - '+(classInput.value.trim()||'Generated Class'));
+  const body=encodeURIComponent('Generated Java JDBC source code:\\n\\n'+currentCode());
+  window.location.href='mailto:?subject='+subject+'&body='+body;
+  showStatus('Your email application should open with the generated code.');
+});
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+  const data={title:(classInput.value.trim()||'Java')+' JDBC Class',text:currentCode()};
+  if(navigator.share){
+    try{await navigator.share(data);showStatus('Share dialog opened.');}
+    catch(e){if(e.name!=='AbortError')showStatus('Unable to share from this browser.',true);}
+  }else{
+    try{await navigator.clipboard.writeText(currentCode());showStatus('Native sharing is unavailable. Code copied so you can paste and share it.');}
+    catch(e){showStatus('Sharing is unavailable in this browser. Use Copy Code instead.',true);}
+  }
+});
+[classInput,packageInput].forEach(input=>input.addEventListener('keydown',e=>{if(e.key==='Enter')generateCode();}));
+generateCode();
+</script>
+</body>
+</html>

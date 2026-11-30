@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Generate a plain Java JDBC class with SELECT, INSERT, UPDATE and DELETE operations on an Employee table. Copy, download, email or share the code.">
+<meta property="og:title" content="Java JDBC CRUD Class Generator">
+<meta property="og:description" content="Generate a Java JDBC class with Employee CRUD methods and a runnable main method.">
+<title>Java JDBC CRUD Class Generator</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-334DZV34L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-334DZV34L8');
+</script>
+
+
+<style>
+:root{--blue:#2457d6;--ink:#172033;--muted:#64748b;--line:#dce3ef;--bg:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b59,#2457d6);color:#fff;padding:26px 5%;box-shadow:0 5px 18px #12234b25}
+.header-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800}.tagline{font-size:13px;color:#dbe7ff;margin-top:5px}
+main{max-width:1180px;margin:30px auto;padding:0 20px}.hero{margin-bottom:22px}
+.hero h1{font-size:29px;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.workspace{display:grid;grid-template-columns:350px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 28px #1d355710}
+.panel h2{font-size:18px;margin:0 0 19px}.field{margin-bottom:17px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+input{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457d61a}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+button{border:0;border-radius:9px;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(.97)}button:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.primary{background:var(--blue);color:white;width:100%;padding:14px;font-size:14px}
+.secondary{background:#edf2ff;color:#214bb5}.green{background:#e4f6ef;color:#08744e}
+.info{margin-top:19px;background:#eef4ff;border:1px solid #d7e4ff;border-radius:11px;padding:14px;color:#33466b;font-size:12px;line-height:1.65}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.code-head h2{margin:0}.file-label{font-size:12px;color:var(--muted);background:#f1f5f9;padding:6px 10px;border-radius:20px}
+pre{margin:17px 0 0;background:#101827;color:#e5edff;border-radius:12px;padding:21px;min-height:470px;max-height:760px;overflow:auto;white-space:pre;font:13px/1.7 Consolas,Monaco,monospace}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 0}.actions button{flex:1;min-width:105px}
+.status{min-height:20px;color:#12805c;font-size:13px;margin-top:10px}
+.note{margin-top:22px;background:#fff8e8;border:1px solid #f3dfad;border-radius:12px;padding:15px;color:#70531a;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#8190a6;font-size:12px;padding:28px 15px}
+@media(max-width:820px){.workspace{grid-template-columns:1fr}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div><div class="brand">Java Developer Toolkit</div><div class="tagline">Practical utilities for everyday Java development</div></div><div style="font-size:13px;color:#e3ebff">JDBC CRUD CODE GENERATOR</div></div></header>
+<main>
+<section class="hero">
+<h1>Java JDBC CRUD Class Generator</h1>
+<p>Generate a plain Java class with JDBC methods to select, insert, update and delete records in a standard <strong>Employee</strong> table. The main method invokes each operation as a runnable demonstration.</p>
+</section>
+<div class="workspace">
+<section class="panel">
+<h2>Class Configuration</h2>
+<div class="field"><label for="className">Java Class Name</label><input id="className" value="EmployeeJDBCExample" placeholder="Example: EmployeeJDBCExample" autocomplete="off"><div class="hint">Use a valid Java class name.</div></div>
+<div class="field"><label for="packageName">Package Name</label><input id="packageName" value="com.example.jdbc" placeholder="Example: com.example.jdbc" autocomplete="off"><div class="hint">Optional. Leave blank for the default package.</div></div>
+<button class="primary" id="generateBtn">Generate Java JDBC Class</button>
+<div class="info"><strong>Generated methods:</strong><br>• <code>fetchEmployees()</code> – SELECT all records<br>• <code>insertEmployee()</code> – INSERT a record<br>• <code>updateEmployee()</code> – UPDATE a record<br>• <code>deleteEmployee()</code> – DELETE a record<br>• <code>main()</code> – invokes all four methods</div>
+</section>
+<section class="panel">
+<div class="code-head"><h2>Generated Java Source Code</h2><span class="file-label" id="fileName">EmployeeJDBCExample.java</span></div>
+<pre><code id="output" aria-live="polite"></code></pre>
+<div class="actions">
+<button class="secondary" id="copyBtn">Copy Code</button>
+<button class="secondary" id="downloadBtn">Download .java</button>
+<button class="secondary" id="emailBtn">Email Code</button>
+<button class="green" id="shareBtn">Share</button>
+</div>
+<div class="status" id="status" role="status"></div>
+</section>
+</div>
+<div class="note"><strong>Database setup and demo caution:</strong> This sample uses MySQL and assumes an <code>Employee</code> table with columns <code>id</code> (INT primary key), <code>name</code> (VARCHAR), <code>salary</code> (DECIMAL) and <code>department</code> (VARCHAR). Update the JDBC URL, database name, username and password. Add MySQL Connector/J to your classpath. The generated <code>main()</code> performs INSERT, UPDATE and DELETE against demo employee ID <code>1001</code>; run it only against a test database, because it changes data.</div>
+</main>
+<footer>Java JDBC CRUD Class Generator · Runs locally in your browser · No registration required</footer>
+<script>
+const classInput=document.getElementById('className');
+const packageInput=document.getElementById('packageName');
+const output=document.getElementById('output');
+const fileName=document.getElementById('fileName');
+const statusBox=document.getElementById('status');
+
+function showStatus(message,error=false){
+  statusBox.textContent=message;
+  statusBox.style.color=error?'#b42318':'#12805c';
+}
+function generateCode(){
+  const className=classInput.value.trim();
+  const packageName=packageInput.value.trim();
+  const identifier=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const packagePattern=/^[A-Za-z_$][A-Za-z0-9_$]*(\.[A-Za-z_$][A-Za-z0-9_$]*)*$/;
+  if(!className){showStatus('Please enter a Java class name.',true);classInput.focus();return false;}
+  if(!identifier.test(className)){showStatus('Invalid class name. Enter a valid Java identifier.',true);classInput.focus();return false;}
+  if(packageName&&!packagePattern.test(packageName)){showStatus('Invalid package name. Use dot-separated Java identifiers, or leave it blank.',true);packageInput.focus();return false;}
+
+  const packageLine=packageName?`package ${packageName};\n\n`:'';
+  const source=`${packageLine}import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+
+public class ${className} {
+
+    // Update these values for your MySQL database.
+    private static final String JDBC_URL =
+            "jdbc:mysql://localhost:3306/your_database";
+    private static final String DB_USERNAME = "root";
+    private static final String DB_PASSWORD = "your_password";
+
+    private static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(
+                JDBC_URL, DB_USERNAME, DB_PASSWORD);
+    }
+
+    // SELECT: Fetch and display all Employee records.
+    public void fetchEmployees() {
+        String sql = "SELECT * FROM Employee";
+
+        try (Connection connection = getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            ResultSetMetaData metaData = resultSet.getMetaData();
+            int columnCount = metaData.getColumnCount();
+            int recordCount = 0;
+
+            System.out.println("\\n--- Employee Records ---");
+            while (resultSet.next()) {
+                recordCount++;
+                System.out.println("\\nEmployee Record " + recordCount + ":");
+                for (int column = 1; column <= columnCount; column++) {
+                    System.out.println(metaData.getColumnLabel(column)
+                            + " : " + resultSet.getObject(column));
+                }
+            }
+
+            if (recordCount == 0) {
+                System.out.println("No employee records found.");
+            } else {
+                System.out.println("Total records fetched: " + recordCount);
+            }
+
+        } catch (SQLException exception) {
+            System.err.println("Error fetching Employee records.");
+            exception.printStackTrace();
+        }
+    }
+
+    // INSERT: Add one Employee record.
+    public void insertEmployee(int id, String name,
+                               double salary, String department) {
+        String sql = "INSERT INTO Employee (id, name, salary, department) "
+                   + "VALUES (?, ?, ?, ?)";
+
+        try (Connection connection = getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+            statement.setString(2, name);
+            statement.setDouble(3, salary);
+            statement.setString(4, department);
+
+            int rows = statement.executeUpdate();
+            System.out.println("INSERT completed. Rows affected: " + rows);
+
+        } catch (SQLException exception) {
+            System.err.println("Error inserting Employee record.");
+            exception.printStackTrace();
+        }
+    }
+
+    // UPDATE: Change an Employee's name, salary and department by ID.
+    public void updateEmployee(int id, String name,
+                               double salary, String department) {
+        String sql = "UPDATE Employee SET name = ?, salary = ?, "
+                   + "department = ? WHERE id = ?";
+
+        try (Connection connection = getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, name);
+            statement.setDouble(2, salary);
+            statement.setString(3, department);
+            statement.setInt(4, id);
+
+            int rows = statement.executeUpdate();
+            System.out.println("UPDATE completed. Rows affected: " + rows);
+
+        } catch (SQLException exception) {
+            System.err.println("Error updating Employee record.");
+            exception.printStackTrace();
+        }
+    }
+
+    // DELETE: Remove an Employee record by ID.
+    public void deleteEmployee(int id) {
+        String sql = "DELETE FROM Employee WHERE id = ?";
+
+        try (Connection connection = getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+
+            int rows = statement.executeUpdate();
+            System.out.println("DELETE completed. Rows affected: " + rows);
+
+        } catch (SQLException exception) {
+            System.err.println("Error deleting Employee record.");
+            exception.printStackTrace();
+        }
+    }
+
+    // Demo: invokes SELECT, INSERT, UPDATE and DELETE operations.
+    public static void main(String[] args) {
+        ${className} jdbcExample = new ${className}();
+
+        // Use a test database. This demo inserts, updates and deletes ID 1001.
+        System.out.println("1. Fetch existing Employee records");
+        jdbcExample.fetchEmployees();
+
+        System.out.println("\\n2. Insert demo Employee");
+        jdbcExample.insertEmployee(
+                1001, "John Smith", 55000.00, "IT");
+
+        System.out.println("\\n3. Fetch records after INSERT");
+        jdbcExample.fetchEmployees();
+
+        System.out.println("\\n4. Update demo Employee");
+        jdbcExample.updateEmployee(
+                1001, "John Smith Updated", 60000.00, "Engineering");
+
+        System.out.println("\\n5. Fetch records after UPDATE");
+        jdbcExample.fetchEmployees();
+
+        System.out.println("\\n6. Delete demo Employee");
+        jdbcExample.deleteEmployee(1001);
+
+        System.out.println("\\n7. Fetch records after DELETE");
+        jdbcExample.fetchEmployees();
+    }
+}`;
+  output.textContent=source;
+  fileName.textContent=className+'.java';
+  showStatus('Java JDBC CRUD class generated successfully.');
+  return true;
+}
+function currentCode(){return output.textContent;}
+document.getElementById('generateBtn').addEventListener('click',generateCode);
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(currentCode());showStatus('Java source code copied to clipboard.');}
+  catch(e){const area=document.createElement('textarea');area.value=currentCode();document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();showStatus(ok?'Java source code copied.':'Copy failed. Select and copy the code manually.',!ok);}
+});
+document.getElementById('downloadBtn').addEventListener('click',()=>{
+  if(!generateCode())return;
+  const blob=new Blob([currentCode()],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download=classInput.value.trim()+'.java';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  showStatus('Java source file download started.');
+});
+document.getElementById('emailBtn').addEventListener('click',()=>{
+  const subject=encodeURIComponent('Java JDBC CRUD Class - '+(classInput.value.trim()||'Generated Class'));
+  const body=encodeURIComponent('Generated Java JDBC CRUD source code:\\n\\n'+currentCode());
+  window.location.href='mailto:?subject='+subject+'&body='+body;
+  showStatus('Your email application should open with the generated code.');
+});
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+  const data={title:(classInput.value.trim()||'Java')+' JDBC CRUD Class',text:currentCode()};
+  if(navigator.share){try{await navigator.share(data);showStatus('Share dialog opened.');}catch(e){if(e.name!=='AbortError')showStatus('Unable to share from this browser.',true);}}
+  else{try{await navigator.clipboard.writeText(currentCode());showStatus('Native sharing unavailable. Code copied so you can paste and share it.');}catch(e){showStatus('Sharing unavailable. Use Copy Code instead.',true);}}
+});
+[classInput,packageInput].forEach(input=>input.addEventListener('keydown',e=>{if(e.key==='Enter')generateCode();}));
+generateCode();
+</script>
+</body>
+</html>
