@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Beginner-friendly C++ installation and configuration guide. Install GCC with MSYS2 on Windows, configure PATH, set up VS Code, and compile a Hello World program. Includes Linux and macOS instructions.">
+<meta name="keywords" content="C++ installation, install GCC, MinGW, MSYS2, configure PATH, C++ Hello World, VS Code">
+<title>C++ Programming - Installation & Configuration Guide</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#627087;--primary:#2457d6;--line:#dce4f0;--soft:#edf3ff;--code:#101827;--green:#12805c;--shadow:0 8px 28px rgba(23,32,51,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b55,#2457d6 65%,#3878e8);color:#fff;padding:42px 22px 35px}.hero{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;opacity:.8}h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:10px 0}.hero p{max-width:790px;color:#e4ecff;margin:10px 0 20px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--primary);color:#fff}.btn.light{background:#fff;color:#17356f}.btn.outline{background:transparent;border:1px solid #b9ccff;color:#fff}
+.layout{max-width:1180px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}nav{position:sticky;top:15px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 30px);overflow:auto}nav strong{display:block;margin:0 0 9px}nav a{display:block;text-decoration:none;color:#43516a;padding:7px 9px;border-radius:7px;font-size:14px}nav a:hover{background:var(--soft);color:var(--primary)}
+main{min-width:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:25px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:18px}h2{font-size:24px;margin:0 0 13px}h3{font-size:18px;margin:22px 0 8px}p{margin:8px 0 13px}.muted{color:var(--muted)}.callout{padding:13px 15px;border-left:4px solid var(--primary);background:var(--soft);border-radius:8px;margin:14px 0}.warn{border-left-color:#d88a20;background:#fff7e9}.success{border-left-color:var(--green);background:#ecfaf4}
+ol,ul{padding-left:23px}li{margin:6px 0}code{font-family:Consolas,Monaco,monospace;background:#edf1f7;padding:2px 5px;border-radius:4px;color:#17356f}pre{position:relative;background:var(--code);color:#e7edf8;padding:18px;border-radius:10px;overflow:auto;line-height:1.55;margin:12px 0}pre code{background:none;color:inherit;padding:0}.copy{position:absolute;right:9px;top:9px;background:#31425e;color:white;border:0;border-radius:6px;padding:6px 9px;cursor:pointer;font-size:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#f0f4fa}.pill{display:inline-block;background:#e7efff;color:#214da8;border-radius:30px;padding:3px 9px;font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.mini{border:1px solid var(--line);border-radius:10px;padding:14px}.mini h3{margin:0 0 6px}a{color:var(--primary)}.checklist label{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.checklist input{margin-top:6px;transform:scale(1.1)}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:0;max-height:none}.grid{grid-template-columns:1fr}.card{padding:19px}}@media print{body{background:#fff}.layout{display:block;margin:0;padding:0}nav,.hero-actions,.copy{display:none!important}.card{box-shadow:none;break-inside:avoid}.card a:after{content:" (" attr(href) ")";font-size:11px;color:#555}header{background:#fff;color:#111;padding:15px}.hero p{color:#333}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Beginner developer learning path</div>
+<h1>C++ Programming Installation & Configuration</h1>
+<p>A practical, step-by-step guide to installing a C++ compiler, configuring your development environment, verifying the setup, and compiling your first C++ program.</p>
+<div class="hero-actions"><button class="btn light" onclick="window.print()">Print / Save as PDF</button><button class="btn outline" onclick="downloadGuide()">Download HTML Guide</button></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Guide navigation"><strong>On this page</strong>
+<a href="#overview">1. Understand C++ setup</a><a href="#requirements">2. Prerequisites</a><a href="#windows">3. Windows: GCC + MSYS2</a><a href="#path">4. Configure PATH</a><a href="#verify">5. Verify installation</a><a href="#vscode">6. VS Code (optional)</a><a href="#hello">7. Hello World</a><a href="#compile">8. Compile and run details</a><a href="#linux">9. Linux</a><a href="#mac">10. macOS</a><a href="#errors">11. Troubleshooting</a><a href="#checklist">12. Final checklist</a><a href="#faq">13. FAQ</a><a href="#references">Official references</a>
+</nav>
+<main>
+<section class="card" id="overview">
+<h2>1. Understand what you need to run C++ programs</h2>
+<p>C++ is a compiled programming language. You write source code in a <code>.cpp</code> file, then use a C++ compiler to translate it into an executable program.</p>
+<div class="grid">
+<div class="mini"><h3>Source code</h3><p class="muted">A file such as <code>hello.cpp</code> containing C++ instructions.</p></div>
+<div class="mini"><h3>C++ compiler</h3><p class="muted">G++ (part of GCC) or Clang++ converts C++ source code into an executable.</p></div>
+<div class="mini"><h3>Terminal</h3><p class="muted">Command Prompt, PowerShell, or a Linux/macOS terminal is used to compile and run programs.</p></div>
+<div class="mini"><h3>Editor / IDE</h3><p class="muted">VS Code, Visual Studio, or another editor helps write and manage code. An editor alone may not include a compiler.</p></div>
+</div>
+<div class="callout"><b>Recommended Windows setup:</b> MSYS2 + MinGW-w64 GCC using the UCRT64 environment. This provides the <code>g++</code> compiler. VS Code is optional. Visual Studio Community is another complete Windows development option.</div>
+</section>
+<section class="card" id="requirements">
+<h2>2. Prerequisites</h2>
+<ul><li>A supported 64-bit Windows 10/11 PC for the MSYS2 route, or a supported Linux/macOS system.</li><li>Internet access to download the installer and compiler packages.</li><li>Permission to install software. On a managed work computer, check with your administrator.</li><li>Free disk space for the compiler toolchain and editor if you choose one.</li></ul>
+<p>You do not need to install Java, Python, or a separate C++ runtime to compile the basic sample in this guide.</p>
+</section>
+<section class="card" id="windows">
+<h2>3. Windows: Install G++ using MSYS2</h2>
+<p><span class="pill">Recommended route</span> These steps install the MinGW-w64 GCC toolchain, including the C++ compiler <code>g++</code>. The default MSYS2 folder is usually <code>C:\msys64</code>.</p>
+<ol>
+<li>Visit the official <a href="https://www.msys2.org/" target="_blank" rel="noopener">MSYS2 website</a>.</li>
+<li>Download the current installer matching your Windows architecture (x86_64 for most Intel/AMD PCs; ARM64 for Windows on ARM).</li>
+<li>Run the installer. For a straightforward setup, keep the default installation folder <code>C:\msys64</code>.</li>
+<li>Launch <b>MSYS2 UCRT64</b> from the Windows Start menu. Use this terminal for the following package commands.</li>
+<li>Update the MSYS2 package database and installed packages:</li>
+</ol>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>pacman -Syu</code></pre>
+<p>If the update asks you to close the terminal, close it, reopen MSYS2 UCRT64, and repeat the update command if instructed.</p>
+<ol start="6"><li>Install the compiler toolchain and common development utilities:</li></ol>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain</code></pre>
+<ol start="7"><li>When asked to select packages in the toolchain group, press Enter to accept the default selection. Type <code>Y</code> when asked to proceed.</li><li>Wait for all packages to download and install. Do not interrupt the process.</li><li>The C++ compiler is installed as <code>g++.exe</code> in the UCRT64 binary directory.</li></ol>
+<div class="callout warn"><b>Important:</b> Run these package commands in the MSYS2 UCRT64 terminal. Do not mix UCRT64, MINGW64, CLANG64, or unrelated compiler directories in PATH.</div>
+</section>
+<section class="card" id="path">
+<h2>4. Configure Windows PATH</h2>
+<p>PATH allows Windows to locate <code>g++.exe</code> when you type <code>g++</code> from Command Prompt, PowerShell, or the VS Code terminal.</p>
+<h3>4.1 Compiler folder</h3>
+<p>With the default MSYS2 installation, add this directory:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>C:\msys64\ucrt64\bin</code></pre>
+<p>If MSYS2 was installed elsewhere, use that installation's <code>ucrt64\bin</code> directory.</p>
+<h3>4.2 Add it to your user PATH</h3>
+<ol>
+<li>Open Start and search for <b>Edit environment variables for your account</b>.</li>
+<li>Open it. Under <b>User variables</b>, select <b>Path</b> and click <b>Edit</b>.</li>
+<li>Click <b>New</b> and add <code>C:\msys64\ucrt64\bin</code>.</li>
+<li>Click OK in each dialog to save.</li>
+<li>Close all existing terminals and VS Code windows, then open a new terminal.</li>
+</ol>
+<div class="callout warn"><b>Do not overwrite PATH.</b> Add a new entry. Do not delete existing Windows entries or replace the entire variable with the compiler folder.</div>
+<h3>Temporary PATH for the current Command Prompt only</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>set PATH=C:\msys64\ucrt64\bin;%PATH%</code></pre>
+<p>This is useful for a quick test, but it is not a permanent configuration.</p>
+</section>
+<section class="card" id="verify">
+<h2>5. Verify G++ installation</h2>
+<p>Open a <b>new</b> Command Prompt and run:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>g++ --version
+where g++</code></pre>
+<p>You should see compiler version information and a path similar to <code>C:\msys64\ucrt64\bin\g++.exe</code>. The exact version number will vary as packages are updated.</p>
+<p>If Windows says the command is not recognized, revisit the PATH steps and make sure the terminal was reopened after the change.</p>
+<div class="callout success"><b>Successful setup means:</b> <code>g++ --version</code> displays version information, <code>where g++</code> finds the expected compiler, and the sample program compiles and runs.</div>
+</section>
+<section class="card" id="vscode">
+<h2>6. Install Visual Studio Code (optional)</h2>
+<p>VS Code is an editor, not a compiler. Install and configure a compiler separately as described above.</p>
+<ol>
+<li>Download and install <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a>.</li>
+<li>Open VS Code and select Extensions (or press <code>Ctrl+Shift+X</code>).</li>
+<li>Search for <b>C/C++</b> by Microsoft and install it.</li>
+<li>Open a working folder, for example <code>C:\CppPrograms</code>.</li>
+<li>Create a file named <code>hello.cpp</code>.</li>
+<li>Choose Terminal → New Terminal and run <code>g++ --version</code>. Confirm that VS Code can find the compiler.</li>
+</ol>
+<div class="callout">For your first program, compile from the integrated terminal using the command in this guide. VS Code's Run or Debug buttons may require a build/debug configuration before they work.</div>
+<h3>Alternative Windows option: Visual Studio Community</h3>
+<p>If you prefer Microsoft's Visual Studio IDE and compiler, download <a href="https://visualstudio.microsoft.com/vs/community/" target="_blank" rel="noopener">Visual Studio Community</a>, run the Visual Studio Installer, select the <b>Desktop development with C++</b> workload, and install it. Open the IDE's Developer Command Prompt or Developer PowerShell to use its configured MSVC compiler (<code>cl</code>). Do not expect the MSVC compiler to be available in an ordinary terminal unless its environment is configured.</p>
+</section>
+<section class="card" id="hello">
+<h2>7. Create your first C++ program: Hello World</h2>
+<h3>7.1 Create a working folder</h3>
+<p>Open Command Prompt and execute:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>mkdir C:\CppPrograms
+cd /d C:\CppPrograms</code></pre>
+<h3>7.2 Create the source file</h3>
+<p>Open Notepad or VS Code. Enter the following code and save it as <code>C:\CppPrograms\hello.cpp</code>. In Notepad's Save dialog, choose <b>Save as type: All files</b> so Windows does not append <code>.txt</code>.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>#include &lt;iostream&gt;
+
+int main()
+{
+    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+<h3>7.3 Compile the program using G++</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>cd /d C:\CppPrograms
+g++ -std=c++17 -Wall -Wextra -pedantic hello.cpp -o hello.exe</code></pre>
+<p>If compilation succeeds, the compiler returns to the prompt without errors and creates <code>hello.exe</code>.</p>
+<h3>7.4 Execute the program</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>hello.exe</code></pre>
+<p>Expected output:</p><pre><code>Hello, World!</code></pre>
+<h3>7.5 Understand each line</h3>
+<table><tr><th>Code</th><th>Purpose</th></tr>
+<tr><td><code>#include &lt;iostream&gt;</code></td><td>Includes the C++ standard input/output stream declarations.</td></tr>
+<tr><td><code>int main()</code></td><td>The program's entry point. Execution begins here.</td></tr>
+<tr><td><code>{ ... }</code></td><td>Defines the body of the main function.</td></tr>
+<tr><td><code>std::cout</code></td><td>Writes output to the standard console output stream.</td></tr>
+<tr><td><code>&lt;&lt;</code></td><td>The stream insertion operator, which sends values to the output stream.</td></tr>
+<tr><td><code>std::endl</code></td><td>Inserts a newline and flushes the output stream.</td></tr>
+<tr><td><code>return 0;</code></td><td>Indicates successful program completion to the operating system.</td></tr></table>
+<div class="callout"><b>Note:</b> <code>std::</code> identifies names that belong to the C++ standard library namespace. This example deliberately uses <code>std::cout</code> rather than relying on <code>using namespace std;</code>.</div>
+</section>
+<section class="card" id="compile">
+<h2>8. Compile and run: useful details</h2>
+<h3>Common G++ command structure</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>g++ [compiler-options] source-file.cpp -o output-program.exe</code></pre>
+<table><tr><th>Option</th><th>Meaning</th></tr>
+<tr><td><code>-std=c++17</code></td><td>Compile using the C++17 language standard. You can use another supported standard such as <code>c++20</code> if needed.</td></tr>
+<tr><td><code>-Wall</code></td><td>Enable many useful compiler warnings.</td></tr>
+<tr><td><code>-Wextra</code></td><td>Enable additional warnings.</td></tr>
+<tr><td><code>-pedantic</code></td><td>Issue diagnostics for code that does not follow the selected standard strictly.</td></tr>
+<tr><td><code>-o hello.exe</code></td><td>Choose the name of the generated executable.</td></tr></table>
+<h3>Compile several source files</h3>
+<p>For a project containing <code>main.cpp</code> and <code>helper.cpp</code>, compile both source files together:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>g++ -std=c++17 -Wall -Wextra main.cpp helper.cpp -o application.exe</code></pre>
+<p>Run it from Command Prompt with <code>application.exe</code>. For larger projects, learn a build system such as CMake.</p>
+<h3>Source file extensions</h3>
+<table><tr><th>Extension</th><th>Typical use</th></tr><tr><td><code>.cpp</code></td><td>C++ source file (recommended for this guide)</td></tr><tr><td><code>.hpp</code> / <code>.h</code></td><td>Header file declarations</td></tr><tr><td><code>.o</code> / <code>.obj</code></td><td>Compiled object file</td></tr><tr><td><code>.exe</code></td><td>Windows executable</td></tr></table>
+</section>
+<section class="card" id="linux">
+<h2>9. Linux installation</h2>
+<p>Open a terminal. Choose the command for your distribution. Administrator privileges may be required.</p>
+<table><tr><th>Distribution</th><th>Install C++ compiler</th></tr>
+<tr><td>Ubuntu / Debian</td><td><code>sudo apt update</code><br><code>sudo apt install build-essential</code></td></tr>
+<tr><td>Fedora</td><td><code>sudo dnf install gcc-c++</code></td></tr>
+<tr><td>Arch Linux</td><td><code>sudo pacman -S base-devel</code></td></tr></table>
+<p>Verify, compile, and run:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>g++ --version
+g++ -std=c++17 -Wall -Wextra -pedantic hello.cpp -o hello
+./hello</code></pre>
+<p>On Linux, PATH is usually configured automatically by the package manager. Run the executable using <code>./hello</code> from the directory containing it.</p>
+</section>
+<section class="card" id="mac">
+<h2>10. macOS installation</h2>
+<ol><li>Open Terminal (Applications → Utilities → Terminal).</li><li>Install Apple's Command Line Tools:</li></ol>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>xcode-select --install</code></pre>
+<p>Follow the installation prompt. The tools include Apple Clang and related development utilities.</p>
+<p>Verify and compile:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>clang++ --version
+clang++ -std=c++17 -Wall -Wextra -pedantic hello.cpp -o hello
+./hello</code></pre>
+<p>On macOS, use <code>clang++</code> to explicitly invoke the C++ compiler. The <code>g++</code> command may be an Apple-provided compatibility command for Clang, rather than GNU G++.</p>
+</section>
+<section class="card" id="errors">
+<h2>11. Common installation and compilation problems</h2>
+<table><tr><th>Problem / message</th><th>Possible cause</th><th>Solution</th></tr>
+<tr><td><code>'g++' is not recognized...</code></td><td>PATH is missing or terminal was opened before PATH changed.</td><td>Check that <code>C:\msys64\ucrt64\bin</code> exists, add it to User PATH, then open a new terminal. Run <code>where g++</code>.</td></tr>
+<tr><td><code>fatal error: iostream: No such file or directory</code></td><td>Incomplete compiler installation or wrong/mixed toolchain.</td><td>Open MSYS2 UCRT64 and install/repair the UCRT64 toolchain. Do not mix different compiler folders in PATH.</td></tr>
+<tr><td><code>undefined reference to ...</code></td><td>A required function implementation or library was not included in the link step.</td><td>Compile all required <code>.cpp</code> files and add any required library/linker options. For the sample, use the exact command in section 7.</td></tr>
+<tr><td><code>hello.cpp: No such file or directory</code></td><td>Current directory is incorrect, filename differs, or file was saved with another extension.</td><td>Run <code>dir</code> (Windows) or <code>ls</code> (Linux/macOS), change to the correct folder, and confirm the file is really <code>hello.cpp</code>.</td></tr>
+<tr><td><code>multiple definition of main</code></td><td>More than one source file defines <code>main()</code>.</td><td>Keep one entry-point function in the program and remove unintended duplicate source files from the compile command.</td></tr>
+<tr><td><code>permission denied</code></td><td>Executable permission missing on Unix-like systems or folder restrictions.</td><td>On Linux/macOS run <code>chmod +x hello</code>, then <code>./hello</code>. Check that the folder is writable.</td></tr>
+<tr><td>Program window closes immediately</td><td>Executable was launched by double-clicking.</td><td>Run it from Command Prompt or a terminal so the output remains visible.</td></tr>
+<tr><td>VS Code shows header or IntelliSense errors</td><td>Editor configuration cannot locate the compiler or standard library headers.</td><td>Confirm command-line compilation works, install Microsoft's C/C++ extension, and configure the correct compiler path. IntelliSense warnings do not always mean compilation failed.</td></tr>
+</table>
+<div class="callout warn"><b>Best troubleshooting approach:</b> Compile the source from a terminal first. If that works but the editor reports errors, troubleshoot the editor configuration separately.</div>
+</section>
+<section class="card" id="checklist">
+<h2>12. Final installation checklist</h2>
+<p>Tick each item after completion. Your progress remains in this page while it stays open.</p>
+<div class="checklist" id="checks">
+<label><input type="checkbox"> I downloaded MSYS2 from its official website (Windows), or installed my platform's compiler tools.</label>
+<label><input type="checkbox"> I installed the GCC UCRT64 toolchain, including G++ (Windows).</label>
+<label><input type="checkbox"> I added the correct compiler <code>bin</code> directory to PATH (Windows).</label>
+<label><input type="checkbox"> I opened a new terminal after changing PATH.</label>
+<label><input type="checkbox"> <code>g++ --version</code> (or <code>clang++ --version</code> on macOS) displays version information.</label>
+<label><input type="checkbox"> I saved the source file with the <code>.cpp</code> extension.</label>
+<label><input type="checkbox"> The compile command completed without errors.</label>
+<label><input type="checkbox"> The program printed <code>Hello, World!</code>.</label>
+</div>
+<p id="progress" class="muted">0 of 8 completed</p>
+</section>
+<section class="card" id="faq">
+<h2>13. Frequently asked questions</h2>
+<h3>Is C++ the same as C?</h3><p>No. C and C++ are related but distinct languages. This guide uses C++ source files with the <code>.cpp</code> extension and the <code>g++</code> compiler.</p>
+<h3>Do I need VS Code to learn C++?</h3><p>No. You can write C++ in any text editor and compile it from a terminal. VS Code or Visual Studio is optional.</p>
+<h3>Do I need to set JAVA_HOME or PYTHONPATH?</h3><p>No. Those variables are not required for the C++ setup described here. On Windows, the important setting for invoking G++ from any folder is PATH.</p>
+<h3>What is the difference between GCC and G++?</h3><p>GCC is the GNU Compiler Collection. <code>g++</code> is its C++ compiler driver, which handles C++ compilation and links the C++ standard library by default.</p>
+<h3>What is the difference between G++ and Visual Studio's MSVC?</h3><p>Both compile C++ but they are different toolchains with different command-line options and setup. Use the commands that match the compiler you installed.</p>
+<h3>Does successful installation mean every C++ project will run?</h3><p>It confirms that the basic compiler setup works. Larger projects may need additional libraries, build tools, or project-specific configuration.</p>
+</section>
+<section class="card" id="references">
+<h2>Official documentation and downloads</h2>
+<ul>
+<li><a href="https://www.msys2.org/" target="_blank" rel="noopener">MSYS2 - official installation and package instructions</a></li>
+<li><a href="https://www.msys2.org/docs/environments/" target="_blank" rel="noopener">MSYS2 - environments explained (UCRT64)</a></li>
+<li><a href="https://code.visualstudio.com/docs/cpp/config-mingw" target="_blank" rel="noopener">Microsoft VS Code - GCC / MinGW setup on Windows</a></li>
+<li><a href="https://code.visualstudio.com/docs/languages/cpp" target="_blank" rel="noopener">Microsoft VS Code - C/C++ extension overview</a></li>
+<li><a href="https://visualstudio.microsoft.com/vs/community/" target="_blank" rel="noopener">Visual Studio Community download</a></li>
+<li><a href="https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation" target="_blank" rel="noopener">Microsoft - Install Visual Studio C++ tools</a></li>
+<li><a href="https://developer.apple.com/xcode/resources/" target="_blank" rel="noopener">Apple - Xcode and Command Line Tools resources</a></li>
+<li><a href="https://gcc.gnu.org/" target="_blank" rel="noopener">GNU Compiler Collection (GCC) project</a></li>
+</ul>
+<p class="muted">Installation screens and package versions can change. Follow the official documentation if a screen differs from this guide.</p>
+</section>
+</main></div>
+<footer>C++ Programming Installation & Configuration Guide · Beginner-friendly learning resource</footer>
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector('code').innerText;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(code).then(()=>{button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1400)}).catch(()=>fallbackCopy(code,button));
+ }else{fallbackCopy(code,button)}
+}
+function fallbackCopy(text,button){
+ const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+ try{document.execCommand('copy');button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1400)}catch(e){button.textContent='Select manually'}
+ area.remove();
+}
+function downloadGuide(){
+ const blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='CPP_Programming_Installation_Guide.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+const checks=[...document.querySelectorAll('#checks input')];
+function updateProgress(){const done=checks.filter(x=>x.checked).length;document.getElementById('progress').textContent=done+' of '+checks.length+' completed';}
+checks.forEach(x=>x.addEventListener('change',updateProgress));updateProgress();
+</script>
+</body>
+</html>

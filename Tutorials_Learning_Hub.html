@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Programming Languages Learning Hub</title>
+
+<meta name="description" content="Learn programming languages including C, C++, Java, Python, JavaScript, HTML, CSS and more with structured tutorials.">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-334DZV34L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-334DZV34L8');
+</script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #25324a;
+}
+
+header {
+    background: linear-gradient(120deg,#172554,#2563eb);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 16px;
+    color: #dbeafe;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+.search-area {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.search-area input {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px;
+    border: 1px solid #d1d9e6;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.tab {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px #0000000c;
+}
+
+.tab:hover,
+.tab.active {
+    background: #2563eb;
+    color: white;
+}
+
+.section-title {
+    margin: 25px 0 18px;
+    font-size: 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 23px;
+    box-shadow: 0 4px 15px #0000000c;
+    border: 1px solid #e7edf5;
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+    min-height: 235px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 25px #00000018;
+}
+
+.language-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #1e3a8a;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.category {
+    display: inline-block;
+    font-size: 11px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 5px 9px;
+    border-radius: 20px;
+    margin-bottom: 13px;
+    width: fit-content;
+}
+
+.open-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 11px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.open-btn:hover {
+    background: #1d4ed8;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px;
+    color: #64748b;
+    grid-column: 1/-1;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 35px;
+    background: #172554;
+    color: white;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .tab {
+        flex: 1 1 42%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Programming Languages Learning Hub</h1>
+    <p>Explore programming languages and improve your software development skills</p>
+</header>
+
+<div class="container">
+
+    <div class="search-area">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search programming language..."
+            oninput="renderLanguages()">
+    </div>
+
+<!--
+    <div class="tabs" id="tabs">
+
+        <button class="tab active" onclick="selectCategory('All',this)">
+            All Languages
+        </button>
+
+        <button class="tab" onclick="selectCategory('Popular',this)">
+            Popular
+        </button>
+
+        <button class="tab" onclick="selectCategory('Web',this)">
+            Web Development
+        </button>
+
+        <button class="tab" onclick="selectCategory('Backend',this)">
+            Backend
+        </button>
+
+        <button class="tab" onclick="selectCategory('Other',this)">
+            Other Languages
+        </button>
+
+    </div>
+-->
+
+    <h2 class="section-title" id="sectionTitle">
+        Explore Programming Tutorials
+    </h2>
+
+    <div class="grid" id="languageGrid"></div>
+
+</div>
+
+<footer>
+    <h3>Programming Knowledge Hub</h3>
+    Learn | Practice | Build | Grow
+    <br>
+    <a href="https://www.generatesourcecode.co.in/" target="_blank">
+        Generate Source Code
+    </a>
+    &nbsp; | &nbsp;
+    <a href="https://www.software-utilities.com/" target="_blank">
+        Software Utilities
+    </a>
+    &nbsp; | &nbsp;
+    <a href="https://www.photo-studio.in/" target="_blank">
+        Photo Studio
+    </a>
+    &nbsp; | &nbsp;
+    <a href="https://www.jsonxmlformatter.com/" target="_blank">
+        JSON XML Formatter
+    </a>
+    <br>
+    © 2026 Programming Languages Learning Hub
+</footer>
+
+<script>
+
+// ======================================
+// PROGRAMMING LANGUAGE CONFIGURATION
+// ======================================
+
+const languages = [
+
+    {
+        name: "C Programming Installation Guide",
+        icon: "⚙️",
+        category: "Popular",
+        group: "Popular",
+        description: "Learn C Language Installation Steps.",
+        link: "C_Programming_Installation_Guide.html"
+    },
+
+    {
+        name: "C Programming",
+        icon: "🔵",
+        category: "Popular",
+        group: "Popular",
+        description: "Learn C programming from installation, basic syntax, variables, loops, functions, pointers and file handling.",
+        link: "C_Programming_Tutorial.html"
+    },
+
+    {
+        name: "C++ Programming Installation Guide",
+        icon: "⚙️",
+        category: "Popular",
+        group: "Popular",
+        description: "Learn C++ Installation Steps.",
+        link: "CPP_Programming_Installation_Guide.html"
+    },
+
+    {
+        name: "Python Programming Installation Guide",
+        icon: "⚙️",
+        category: "Popular",
+        group: "Popular",
+        description: "Learn Python Installation Steps.",
+        link: "Python_Installation_Configuration_Guide.html"
+    },
+
+    {
+        name: "Python Programming",
+        icon: "🐍",
+        category: "Popular",
+        group: "Popular",
+        description: "Complete Python tutorial covering installation, variables, collections, functions, OOP, modules and libraries.",
+        link: "Python_Programming_Tutorial.html"
+    },
+
+/*
+    {
+        name: "Java Programming",
+        icon: "☕",
+        category: "Popular",
+        group: "Popular",
+        description: "Learn Java from JDK installation to Core Java, OOP, collections, exception handling, multithreading and JDBC.",
+        link: "Java_Tutorial.html"
+    },
+
+    {
+        name: "JavaScript",
+        icon: "🟨",
+        category: "Web",
+        group: "Web",
+        description: "Learn JavaScript fundamentals, DOM manipulation, events, ES6, asynchronous programming and APIs.",
+        link: "JavaScript_Tutorial.html"
+    },
+
+    {
+        name: "HTML",
+        icon: "🌐",
+        category: "Web",
+        group: "Web",
+        description: "Learn HTML elements, forms, tables, multimedia, semantic tags and webpage development.",
+        link: "HTML_Tutorial.html"
+    },
+
+    {
+        name: "CSS",
+        icon: "🎨",
+        category: "Web",
+        group: "Web",
+        description: "Learn CSS styling, selectors, layouts, Flexbox, Grid, animations and responsive web design.",
+        link: "CSS_Tutorial.html"
+    },
+
+    {
+        name: "Node.js",
+        icon: "🟢",
+        category: "Backend",
+        group: "Backend",
+        description: "Learn Node.js, npm, modules, Express, REST APIs, file handling and backend development.",
+        link: "NodeJS_Tutorial.html"
+    },
+
+    {
+        name: "Spring Boot",
+        icon: "🍃",
+        category: "Backend",
+        group: "Backend",
+        description: "Learn Spring Boot, REST APIs, dependency injection, JPA, security, microservices and deployment.",
+        link: "SpringBoot_Tutorial.html"
+    },
+
+    {
+        name: "SQL",
+        icon: "🗄️",
+        category: "Backend",
+        group: "Backend",
+        description: "Learn SQL queries, joins, subqueries, stored procedures, functions, indexing and database management.",
+        link: "SQL_Tutorial.html"
+    },
+
+    {
+        name: "PHP",
+        icon: "🐘",
+        category: "Web",
+        group: "Web",
+        description: "Learn PHP syntax, functions, forms, sessions, MySQL integration and web application development.",
+        link: "PHP_Tutorial.html"
+    },
+
+    {
+        name: "C#",
+        icon: "💜",
+        category: "Popular",
+        group: "Popular",
+        description: "Learn C# programming, .NET, classes, LINQ, collections, exception handling and application development.",
+        link: "CSharp_Tutorial.html"
+    },
+
+    {
+        name: "Go Programming",
+        icon: "🔷",
+        category: "Other",
+        group: "Other",
+        description: "Learn Go language, packages, goroutines, channels, interfaces and backend programming.",
+        link: "Go_Tutorial.html"
+    },
+
+    {
+        name: "Kotlin",
+        icon: "🟣",
+        category: "Other",
+        group: "Other",
+        description: "Learn Kotlin syntax, functions, classes, collections, null safety and Android development.",
+        link: "Kotlin_Tutorial.html"
+    },
+
+    {
+        name: "TypeScript",
+        icon: "🔹",
+        category: "Web",
+        group: "Web",
+        description: "Learn TypeScript, types, interfaces, classes, generics and modern JavaScript development.",
+        link: "TypeScript_Tutorial.html"
+    },
+
+    {
+        name: "Ruby",
+        icon: "💎",
+        category: "Other",
+        group: "Other",
+        description: "Learn Ruby syntax, methods, blocks, classes, modules and application development.",
+        link: "Ruby_Tutorial.html"
+    },
+
+    {
+        name: "R Programming",
+        icon: "📊",
+        category: "Other",
+        group: "Other",
+        description: "Learn R programming, data structures, statistical analysis, visualization and data science.",
+        link: "R_Tutorial.html"
+    },
+
+    {
+        name: "Swift",
+        icon: "🍎",
+        category: "Other",
+        group: "Other",
+        description: "Learn Swift programming, variables, functions, structures, classes and iOS application development.",
+        link: "Swift_Tutorial.html"
+    }
+*/
+];
+
+// ======================================
+// DISPLAY LANGUAGES
+// ======================================
+
+let selectedCategory = "All";
+
+function renderLanguages() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const grid = document.getElementById("languageGrid");
+
+    grid.innerHTML = "";
+
+    const filtered = languages.filter(item => {
+
+        const matchesSearch =
+            item.name.toLowerCase().includes(search) ||
+            item.description.toLowerCase().includes(search);
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            selectedCategory === item.group;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    if(filtered.length === 0) {
+
+        grid.innerHTML =
+            '<div class="empty">No matching programming languages found.</div>';
+
+        return;
+    }
+
+    filtered.forEach(item => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        const icon = document.createElement("div");
+        icon.className = "language-icon";
+        icon.textContent = item.icon;
+
+        const category = document.createElement("span");
+        category.className = "category";
+        category.textContent = item.category;
+
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        const link = document.createElement("a");
+        link.className = "open-btn";
+        link.href = item.link;
+        link.textContent = "Open Tutorial →";
+
+        card.append(
+            icon,
+            category,
+            title,
+            description,
+            link
+        );
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+// ======================================
+// CATEGORY TAB SELECTION
+// ======================================
+
+function selectCategory(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const titles = {
+        All: "Explore Programming Tutorials",
+        Popular: "Popular Programming Languages",
+        Web: "Web Development Tutorials",
+        Backend: "Backend Development Tutorials",
+        Other: "Other Programming Languages"
+    };
+
+    document.getElementById("sectionTitle").textContent =
+        titles[category];
+
+    renderLanguages();
+
+}
+
+// INITIAL LOAD
+
+renderLanguages();
+
+</script>
+
+</body>
+</html>

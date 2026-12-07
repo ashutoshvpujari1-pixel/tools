@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete beginner guide to installing and configuring the C programming language, GCC compiler, PATH, VS Code, and running a Hello World program on Windows, Linux, and macOS.">
+<meta name="keywords" content="C programming installation, install GCC, configure GCC PATH, C Hello World, MSYS2, VS Code">
+<title>C Programming - Installation & Configuration Guide</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#627087;--primary:#2457d6;--line:#dce4f0;--soft:#edf3ff;--code:#101827;--green:#12805c;--orange:#a85b08;--shadow:0 8px 28px rgba(23,32,51,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b55,#2457d6 65%,#3878e8);color:#fff;padding:42px 22px 35px}
+.hero{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;opacity:.8}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:10px 0}.hero p{max-width:780px;color:#e4ecff;margin:10px 0 20px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--primary);color:#fff}.btn.light{background:#fff;color:#17356f}.btn.outline{background:transparent;border:1px solid #b9ccff;color:#fff}
+.layout{max-width:1180px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:15px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 30px);overflow:auto}
+nav strong{display:block;margin:0 0 9px}nav a{display:block;text-decoration:none;color:#43516a;padding:7px 9px;border-radius:7px;font-size:14px}nav a:hover{background:var(--soft);color:var(--primary)}
+main{min-width:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:25px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:18px}
+h2{font-size:24px;margin:0 0 13px}h3{font-size:18px;margin:22px 0 8px}p{margin:8px 0 13px}.muted{color:var(--muted)}.callout{padding:13px 15px;border-left:4px solid var(--primary);background:var(--soft);border-radius:8px;margin:14px 0}.warn{border-left-color:#d88a20;background:#fff7e9}.success{border-left-color:var(--green);background:#ecfaf4}
+ol,ul{padding-left:23px}li{margin:6px 0}.steps li{padding-left:4px}
+code{font-family:Consolas,Monaco,monospace;background:#edf1f7;padding:2px 5px;border-radius:4px;color:#17356f}
+pre{position:relative;background:var(--code);color:#e7edf8;padding:18px;border-radius:10px;overflow:auto;line-height:1.55;margin:12px 0}pre code{background:none;color:inherit;padding:0}.copy{position:absolute;right:9px;top:9px;background:#31425e;color:white;border:0;border-radius:6px;padding:6px 9px;cursor:pointer;font-size:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#f0f4fa}
+.pill{display:inline-block;background:#e7efff;color:#214da8;border-radius:30px;padding:3px 9px;font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.mini{border:1px solid var(--line);border-radius:10px;padding:14px}.mini h3{margin:0 0 6px}
+a{color:var(--primary)}.checklist label{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.checklist input{margin-top:6px;transform:scale(1.1)}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:0;max-height:none}.grid{grid-template-columns:1fr}.card{padding:19px}}
+@media print{body{background:#fff}.layout{display:block;margin:0;padding:0}nav,.hero-actions,.copy{display:none!important}.card{box-shadow:none;break-inside:avoid}.card a:after{content:" (" attr(href) ")";font-size:11px;color:#555}header{background:#fff;color:#111;padding:15px}.hero p{color:#333}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Beginner developer learning path</div>
+<h1>C Programming Installation & Configuration</h1>
+<p>A step-by-step guide to install a C compiler, configure your development environment, verify the setup, and compile your first C program.</p>
+<div class="hero-actions"><button class="btn light" onclick="window.print()">Print / Save as PDF</button><button class="btn outline" onclick="downloadGuide()">Download HTML Guide</button></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Guide navigation">
+<strong>On this page</strong>
+<a href="#overview">1. Understand C setup</a><a href="#requirements">2. Prerequisites</a><a href="#windows">3. Windows: GCC + MSYS2</a><a href="#path">4. Configure PATH</a><a href="#verify">5. Verify installation</a><a href="#vscode">6. VS Code (optional)</a><a href="#hello">7. Hello World</a><a href="#linux">8. Linux</a><a href="#mac">9. macOS</a><a href="#errors">10. Troubleshooting</a><a href="#checklist">11. Final checklist</a><a href="#faq">12. FAQ</a><a href="#references">Official references</a>
+</nav>
+<main>
+<section class="card" id="overview">
+<h2>1. Understand what you need to run C programs</h2>
+<p>C is a compiled programming language. A text editor lets you write source code, but a <b>C compiler</b> is required to translate that source code into an executable program.</p>
+<div class="grid">
+<div class="mini"><h3>Source code</h3><p class="muted">A file such as <code>hello.c</code> containing C instructions.</p></div>
+<div class="mini"><h3>Compiler</h3><p class="muted">GCC or Clang converts the source code into a program your operating system can run.</p></div>
+<div class="mini"><h3>Terminal</h3><p class="muted">Command Prompt, PowerShell, or a Linux/macOS terminal is used to compile and run programs.</p></div>
+<div class="mini"><h3>Editor / IDE</h3><p class="muted">Notepad, VS Code, or another editor helps you write and manage code. An editor alone is not a compiler.</p></div>
+</div>
+<div class="callout"><b>Recommended Windows setup:</b> MSYS2 + MinGW-w64 GCC using the UCRT64 environment. VS Code is optional. The steps below use this consistent toolchain.</div>
+</section>
+<section class="card" id="requirements">
+<h2>2. Prerequisites</h2>
+<ul><li>A supported 64-bit Windows 10 (version 1809 or later) or Windows 11 PC for the MSYS2 route.</li><li>Internet access to download the installer and compiler packages.</li><li>Permission to install software. On a managed work computer, check with your administrator.</li><li>Some free disk space for the compiler toolchain.</li></ul>
+<p>You do not need to install a separate C language runtime or a separate JRE. GCC supplies the compiler and required toolchain components.</p>
+</section>
+<section class="card" id="windows">
+<h2>3. Windows: Install GCC using MSYS2</h2>
+<p><span class="pill">Recommended route</span> Follow these steps in order. The default MSYS2 installation directory is usually <code>C:\msys64</code>.</p>
+<ol class="steps">
+<li>Open the official <a href="https://www.msys2.org/" target="_blank" rel="noopener">MSYS2 website</a>.</li>
+<li>Download the current 64-bit installer that matches your Windows architecture (x86_64 for most Intel/AMD PCs; ARM64 for Windows on ARM).</li>
+<li>Run the installer. Choose an installation folder. For a simple setup, keep <code>C:\msys64</code>.</li>
+<li>Finish installation and launch the <b>MSYS2 UCRT64</b> terminal from the Start menu. If the installer opens a terminal automatically, confirm that it is the UCRT64 environment.</li>
+<li>Update MSYS2 packages. If the update asks you to close the terminal, close it, reopen MSYS2 UCRT64, and repeat the update command if instructed:</li>
+</ol>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>pacman -Syu</code></pre>
+<ol start="6" class="steps">
+<li>Install the GCC toolchain and common development utilities:</li>
+</ol>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain</code></pre>
+<ol start="7" class="steps"><li>When asked to select packages in the toolchain group, press Enter to accept the default selection. Type <code>Y</code> when asked to proceed.</li><li>Wait for all packages to download and install. Do not interrupt the process.</li><li>Keep MSYS2 UCRT64 installed; it is the package manager environment used to maintain the compiler.</li></ol>
+<div class="callout warn"><b>Important:</b> Use the UCRT64 terminal for the installation commands above. Do not mix compiler folders from different environments such as UCRT64, MINGW64, and CLANG64 in the same PATH.</div>
+</section>
+<section class="card" id="path">
+<h2>4. Configure Windows PATH</h2>
+<p>PATH tells Windows where to find programs such as <code>gcc.exe</code> when you type <code>gcc</code> in Command Prompt or PowerShell.</p>
+<h3>4.1 Confirm the compiler folder</h3>
+<p>With the default MSYS2 installation, the GCC executable is normally in:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>C:\msys64\ucrt64\bin</code></pre>
+<p>If you installed MSYS2 in a different folder, use that installation's <code>ucrt64\bin</code> directory instead.</p>
+<h3>4.2 Add the folder to your user PATH</h3>
+<ol class="steps">
+<li>Open the Windows Start menu and search for <b>Edit environment variables for your account</b>.</li>
+<li>Open the result. Under <b>User variables</b>, select <b>Path</b> and click <b>Edit</b>.</li>
+<li>Click <b>New</b> and add <code>C:\msys64\ucrt64\bin</code>.</li>
+<li>Click OK in each open dialog to save the change.</li>
+<li>Close existing Command Prompt, PowerShell, and VS Code terminal windows. Open a new terminal so it receives the updated PATH.</li>
+</ol>
+<div class="callout warn"><b>Do not overwrite PATH.</b> Add a new entry. Do not delete existing Windows entries or replace the entire variable with the GCC folder.</div>
+<h3>Alternative: temporary PATH for the current Command Prompt only</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>set PATH=C:\msys64\ucrt64\bin;%PATH%</code></pre>
+<p>This temporary command is useful for testing, but it does not permanently configure PATH.</p>
+</section>
+<section class="card" id="verify">
+<h2>5. Verify the GCC installation</h2>
+<p>Open a <b>new</b> Command Prompt (press Windows key, type <code>cmd</code>) and execute:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>gcc --version
+where gcc</code></pre>
+<p>You should see GCC version information and a compiler path similar to <code>C:\msys64\ucrt64\bin\gcc.exe</code>. The exact version number will change as packages are updated.</p>
+<p>To check the compiler can create an executable, continue to the Hello World section and compile the sample.</p>
+<div class="callout success"><b>Successful setup means:</b> <code>gcc --version</code> displays version information, <code>where gcc</code> finds the expected compiler, and the sample program compiles and runs.</div>
+</section>
+<section class="card" id="vscode">
+<h2>6. Install Visual Studio Code (optional)</h2>
+<p>You can write C programs in any text editor. VS Code provides a convenient editor, code completion, and debugging support, but it does <b>not</b> include the GCC compiler itself.</p>
+<ol class="steps">
+<li>Download and install <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a>.</li>
+<li>Open VS Code and select the Extensions icon (or press <code>Ctrl+Shift+X</code>).</li>
+<li>Search for <b>C/C++</b> by Microsoft and install it.</li>
+<li>Open a folder for your C programs, for example <code>C:\CPrograms</code>.</li>
+<li>Create a file named <code>hello.c</code>. Make sure the extension is <code>.c</code>, not <code>.txt</code>.</li>
+<li>Open Terminal → New Terminal. Confirm that <code>gcc --version</code> works in the VS Code terminal.</li>
+</ol>
+<div class="callout">For a first program, compile from the terminal using the commands below. This avoids confusion between editor settings and compiler installation. Configure VS Code debugging later if required.</div>
+</section>
+<section class="card" id="hello">
+<h2>7. Create, compile and run Hello World</h2>
+<h3>7.1 Create a working folder</h3>
+<p>In Command Prompt, run:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>mkdir C:\CPrograms
+cd /d C:\CPrograms</code></pre>
+<h3>7.2 Create the source file</h3>
+<p>Open Notepad or VS Code. Enter the following code and save it as <code>C:\CPrograms\hello.c</code>. In Notepad's Save dialog, choose <b>Save as type: All files</b> so Windows does not append <code>.txt</code>.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    printf("Hello, World!\n");
+    return 0;
+}</code></pre>
+<h3>7.3 Compile the program</h3>
+<p>In Command Prompt, move to the folder and compile:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>cd /d C:\CPrograms
+gcc -std=c17 -Wall -Wextra -pedantic hello.c -o hello.exe</code></pre>
+<p>If compilation succeeds, GCC returns to the prompt without an error and creates <code>hello.exe</code>.</p>
+<h3>7.4 Run the program</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>hello.exe</code></pre>
+<p>Expected output:</p>
+<pre><code>Hello, World!</code></pre>
+<h3>7.5 Understand the program</h3>
+<table><tr><th>Code</th><th>Purpose</th></tr>
+<tr><td><code>#include &lt;stdio.h&gt;</code></td><td>Includes the Standard Input/Output header, which declares <code>printf()</code>.</td></tr>
+<tr><td><code>int main(void)</code></td><td>The program's entry point. <code>void</code> means it takes no arguments.</td></tr>
+<tr><td><code>{ ... }</code></td><td>Marks the beginning and end of the function body.</td></tr>
+<tr><td><code>printf(...)</code></td><td>Prints text to the console. <code>\n</code> moves output to a new line.</td></tr>
+<tr><td><code>return 0;</code></td><td>Reports successful program completion to the operating system.</td></tr></table>
+<h3>7.6 What happens during compilation?</h3>
+<ol><li>Preprocessing handles directives such as <code>#include</code>.</li><li>Compilation translates C source into lower-level code.</li><li>Assembly creates object code.</li><li>Linking combines object code and required libraries to create the executable.</li></ol>
+</section>
+<section class="card" id="linux">
+<h2>8. Linux installation</h2>
+<p>Open a terminal. Use the command for your distribution. You may need administrator privileges.</p>
+<table><tr><th>Distribution</th><th>Install GCC</th></tr>
+<tr><td>Ubuntu / Debian</td><td><code>sudo apt update</code><br><code>sudo apt install build-essential</code></td></tr>
+<tr><td>Fedora</td><td><code>sudo dnf install gcc</code></td></tr>
+<tr><td>Arch Linux</td><td><code>sudo pacman -S base-devel</code></td></tr></table>
+<p>Verify and compile:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>gcc --version
+gcc -std=c17 -Wall -Wextra -pedantic hello.c -o hello
+./hello</code></pre>
+<p>On Linux, the executable is commonly run with <code>./hello</code> from the directory containing it. If the compiler is installed through the distribution package manager, PATH is usually configured automatically.</p>
+</section>
+<section class="card" id="mac">
+<h2>9. macOS installation</h2>
+<ol><li>Open the Terminal application (Applications → Utilities → Terminal).</li><li>Install Apple's Command Line Tools by running:</li></ol>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>xcode-select --install</code></pre>
+<p>Follow the installation prompt. This provides Apple Clang and related development tools.</p>
+<p>Verify the compiler:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>clang --version</code></pre>
+<p>Save the sample as <code>hello.c</code>, then compile and run:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>clang -std=c17 -Wall -Wextra -pedantic hello.c -o hello
+./hello</code></pre>
+<p>On macOS, the <code>gcc</code> command may be an Apple-provided Clang compatibility command. Use <code>clang</code> explicitly if you want to identify the compiler being used.</p>
+</section>
+<section class="card" id="errors">
+<h2>10. Common installation and compilation problems</h2>
+<table><tr><th>Problem / message</th><th>Possible cause</th><th>Solution</th></tr>
+<tr><td><code>'gcc' is not recognized...</code></td><td>PATH is missing or terminal was opened before PATH changed.</td><td>Check that <code>C:\msys64\ucrt64\bin</code> exists, add it to User PATH, then open a new terminal. Run <code>where gcc</code>.</td></tr>
+<tr><td><code>fatal error: stdio.h: No such file or directory</code></td><td>Incomplete or mixed compiler installation, or wrong terminal/toolchain.</td><td>Open MSYS2 UCRT64 and reinstall/repair the UCRT64 toolchain. Avoid mixing different toolchain folders in PATH.</td></tr>
+<tr><td><code>undefined reference to 'WinMain'</code></td><td>Incorrect entry point or source file not compiled as expected.</td><td>Use the sample's <code>int main(void)</code>, check the file is <code>.c</code>, and compile it with the shown GCC command.</td></tr>
+<tr><td><code>hello.c: No such file or directory</code></td><td>Current folder does not contain the source file or its name differs.</td><td>Run <code>dir</code> (Windows) or <code>ls</code> (Linux/macOS), then change to the correct folder. Check for an accidental <code>.txt</code> extension.</td></tr>
+<tr><td><code>permission denied</code></td><td>Executable permission missing on Unix-like systems, or folder restrictions.</td><td>On Linux/macOS run <code>chmod +x hello</code>, then <code>./hello</code>. Check that the folder is writable.</td></tr>
+<tr><td>Program window opens and closes immediately</td><td>Program was launched by double-clicking.</td><td>Run the executable from Command Prompt or a terminal so the output remains visible.</td></tr>
+<tr><td>VS Code shows header or IntelliSense errors</td><td>Editor configuration cannot locate compiler headers.</td><td>Confirm GCC works in the terminal, install Microsoft's C/C++ extension, and set the compiler path in the extension configuration. IntelliSense warnings do not always mean compilation failed.</td></tr></table>
+<div class="callout warn"><b>Good troubleshooting habit:</b> First compile from a terminal. If terminal compilation works but the editor reports errors, investigate editor configuration separately.</div>
+</section>
+<section class="card" id="checklist">
+<h2>11. Final installation checklist</h2>
+<p>Tick each item after you complete it. Your progress stays in this page while it remains open.</p>
+<div class="checklist" id="checks">
+<label><input type="checkbox"> I downloaded MSYS2 from its official website (Windows), or installed the platform's compiler tools.</label>
+<label><input type="checkbox"> I installed the GCC UCRT64 toolchain (Windows).</label>
+<label><input type="checkbox"> I added the correct compiler <code>bin</code> directory to PATH (Windows).</label>
+<label><input type="checkbox"> I opened a new terminal after changing PATH.</label>
+<label><input type="checkbox"> <code>gcc --version</code> (or <code>clang --version</code> on macOS) displays version information.</label>
+<label><input type="checkbox"> I saved the source file with the <code>.c</code> extension.</label>
+<label><input type="checkbox"> The compile command completed without errors.</label>
+<label><input type="checkbox"> The program printed <code>Hello, World!</code>.</label>
+</div>
+<p id="progress" class="muted">0 of 8 completed</p>
+</section>
+<section class="card" id="faq">
+<h2>12. Frequently asked questions</h2>
+<h3>Is C the same as C++?</h3><p>No. They are related but distinct programming languages. Use a <code>.c</code> source file and <code>gcc</code> for the C example in this guide. C++ commonly uses <code>.cpp</code> and <code>g++</code>.</p>
+<h3>Do I need VS Code to learn C?</h3><p>No. You can write code in Notepad or another text editor and compile it from a terminal. VS Code is optional.</p>
+<h3>Do I need to set JAVA_HOME or PYTHONPATH?</h3><p>No. Those variables are not required for the GCC setup described here. On Windows, the important setting for invoking GCC from any folder is PATH.</p>
+<h3>What is the difference between GCC and MSYS2?</h3><p>GCC is the compiler collection. MSYS2 provides a Windows environment and package manager used here to install and update the GCC toolchain.</p>
+<h3>Does successful installation mean every C program will run?</h3><p>It confirms that the basic compiler setup works. Larger programs may also need additional libraries, build instructions, or project-specific configuration.</p>
+</section>
+<section class="card" id="references">
+<h2>Official documentation and downloads</h2>
+<ul>
+<li><a href="https://www.msys2.org/" target="_blank" rel="noopener">MSYS2 - official installation and package instructions</a></li>
+<li><a href="https://www.msys2.org/docs/environments/" target="_blank" rel="noopener">MSYS2 - environments explained (UCRT64)</a></li>
+<li><a href="https://code.visualstudio.com/docs/cpp/config-mingw" target="_blank" rel="noopener">Microsoft VS Code - GCC / MinGW setup on Windows</a></li>
+<li><a href="https://code.visualstudio.com/docs/languages/cpp" target="_blank" rel="noopener">Microsoft VS Code - C/C++ extension overview</a></li>
+<li><a href="https://developer.apple.com/xcode/resources/" target="_blank" rel="noopener">Apple - Xcode and Command Line Tools resources</a></li>
+<li><a href="https://gcc.gnu.org/" target="_blank" rel="noopener">GNU Compiler Collection (GCC) project</a></li>
+</ul>
+<p class="muted">Installation screens and package versions can change. Follow the official documentation if a screen differs from this guide.</p>
+</section>
+</main></div>
+<footer>C Programming Installation & Configuration Guide · Beginner-friendly learning resource</footer>
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector('code').innerText;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(code).then(()=>{button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1400)}).catch(()=>fallbackCopy(code,button));
+ }else{fallbackCopy(code,button)}
+}
+function fallbackCopy(text,button){
+ const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+ try{document.execCommand('copy');button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1400)}catch(e){button.textContent='Select manually'}
+ area.remove();
+}
+function downloadGuide(){
+ const blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='C_Programming_Installation_Guide.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+const checks=[...document.querySelectorAll('#checks input')];
+function updateProgress(){const done=checks.filter(x=>x.checked).length;document.getElementById('progress').textContent=done+' of '+checks.length+' completed';}
+checks.forEach(x=>x.addEventListener('change',updateProgress));updateProgress();
+</script>
+</body>
+</html>

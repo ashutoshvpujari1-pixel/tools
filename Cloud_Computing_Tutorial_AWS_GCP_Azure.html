@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore and compare AWS, Google Cloud Platform and Microsoft Azure services. Learn cloud computing and export PDF or PowerPoint presentations.">
+<meta name="keywords" content="AWS, GCP, Azure, cloud computing, cloud services, AWS vs Azure, Google Cloud, learning">
+<title>Cloud Computing Learning Hub | AWS vs GCP vs Azure</title>
+<style>
+:root{--navy:#10233f;--blue:#2563eb;--cyan:#0891b2;--bg:#f3f6fb;--ink:#1e293b;--muted:#64748b;--line:#dce4ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#0c1e38,#174b83 65%,#087e9b);color:#fff;padding:36px max(20px,calc((100% - 1200px)/2)) 30px}
+header h1{font-size:clamp(27px,4vw,42px);margin:0 0 8px}header p{max-width:850px;color:#dbeafe;margin:0}
+.wrap{max-width:1200px;margin:auto;padding:22px 18px}.toplinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+a.pill,.btn{display:inline-block;text-decoration:none;border:0;border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer}
+.pill{background:#ffffff18;color:#fff;border:1px solid #ffffff55}.btn{background:var(--blue);color:#fff}.btn.secondary{background:#e8efff;color:#1946a0}.btn.dark{background:#16324f}.btn:hover,a:hover{filter:brightness(.96)}
+.toolbar,.panel,.card,.provider,.resource{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px #142c4b0a}
+.toolbar{padding:16px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:18px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:white;font-size:15px;color:var(--ink)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px}
+h2{font-size:24px;margin:26px 0 12px;color:#122b49}h3{margin:0 0 8px;color:#15365d}
+.small{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.provider{padding:18px}.provider.aws{border-top:4px solid #f59e0b}.provider.gcp{border-top:4px solid #4285f4}.provider.azure{border-top:4px solid #0078d4}
+.provider p{margin:5px 0}.provider a,.resource a{color:#1d4ed8;font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.stat{background:#ffffff20;padding:8px 13px;border-radius:9px;color:#fff}
+.category{margin:15px 0}.category-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#eaf1fb;border-radius:11px;cursor:pointer}
+.category-head h3{margin:0;font-size:18px}.category-content{padding:12px 0}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{padding:14px}.card h4{margin:0 0 5px;color:#173b67}.card p{font-size:14px;color:#475569;margin:5px 0}
+.tag{display:inline-block;background:#eaf2ff;color:#1e40af;border-radius:30px;padding:3px 8px;font-size:11px;font-weight:700;margin-bottom:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab{padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:650}.tab.active{background:#173e70;color:#fff}
+.panel{padding:18px;margin:16px 0}.compare-table{width:100%;border-collapse:collapse;font-size:14px}.compare-table th,.compare-table td{padding:11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.compare-table th{background:#eff5fc}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.resource{padding:15px}.resource p{font-size:14px;color:var(--muted)}
+footer{text-align:center;padding:28px;color:#64748b;font-size:13px}
+.note{background:#fff8e7;border:1px solid #f2d58b;padding:12px 15px;border-radius:10px;font-size:13px;color:#76510a}
+.hidden{display:none!important}
+@media(max-width:850px){.grid,.service-grid,.resources{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}}
+@media(max-width:560px){.grid,.service-grid,.resources,.toolbar{grid-template-columns:1fr}.toolbar input{grid-column:auto}.wrap{padding:15px 12px}.compare-table{font-size:12px}.compare-table th,.compare-table td{padding:7px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap" style="padding:0">
+  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#a5e8ff">CLOUD COMPUTING • LEARN • EXPLORE • COMPARE</div>
+  <h1>AWS vs Google Cloud vs Microsoft Azure</h1>
+  <p>An interactive learning hub covering cloud infrastructure, application development, databases, AI, analytics, security, networking, DevOps and more. Explore services, compare equivalents and create your own learning presentation.</p>
+  <div class="stats"><span class="stat">3 Cloud Platforms</span><span class="stat">15 Service Categories</span><span class="stat">PDF & PowerPoint Export</span></div>
+  <div class="toplinks">
+   <a class="pill" href="https://aws.amazon.com/" target="_blank" rel="noopener">Official AWS ↗</a>
+   <a class="pill" href="https://cloud.google.com/" target="_blank" rel="noopener">Official Google Cloud ↗</a>
+   <a class="pill" href="https://azure.microsoft.com/" target="_blank" rel="noopener">Official Azure ↗</a>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <h2>Cloud provider portals</h2>
+ <div class="grid">
+  <div class="provider aws"><h3>Amazon Web Services (AWS)</h3><p>Broad cloud platform with services for compute, storage, databases, networking, analytics, AI and enterprise workloads.</p><p><a href="https://aws.amazon.com/products/" target="_blank">Browse all AWS products</a></p><p><a href="https://docs.aws.amazon.com/" target="_blank">AWS documentation</a></p></div>
+  <div class="provider gcp"><h3>Google Cloud Platform (GCP)</h3><p>Cloud platform known for data analytics, Kubernetes, AI/ML, application hosting and global infrastructure.</p><p><a href="https://cloud.google.com/products" target="_blank">Browse Google Cloud products</a></p><p><a href="https://cloud.google.com/docs" target="_blank">Google Cloud documentation</a></p></div>
+  <div class="provider azure"><h3>Microsoft Azure</h3><p>Cloud platform integrating infrastructure, data, AI, identity, developer tools and Microsoft enterprise ecosystems.</p><p><a href="https://azure.microsoft.com/en-in/products/" target="_blank">Browse Azure products</a></p><p><a href="https://learn.microsoft.com/azure/" target="_blank">Azure documentation</a></p></div>
+ </div>
+
+ <h2>Explore cloud services</h2>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="Search services, features or use cases...">
+  <select id="categoryFilter"><option value="">All categories</option></select>
+  <select id="providerFilter"><option value="">All providers</option><option>AWS</option><option>GCP</option><option>Azure</option></select>
+ </div>
+ <div class="actions">
+  <button class="btn" onclick="exportPDF()">Download PDF presentation</button>
+  <button class="btn dark" onclick="exportPPT()">Download PowerPoint</button>
+  <button class="btn secondary" onclick="resetFilters()">Reset filters</button>
+  <button class="btn secondary" onclick="window.print()">Print catalogue</button>
+ </div>
+ <div class="note">Service names and product availability can change. Use the official product catalogues above for current regional availability, pricing, previews and newly released services. Similar services are comparable by purpose, not necessarily identical in capability.</div>
+ <div id="catalogue"></div>
+
+ <h2>Quick service comparison</h2>
+ <div class="panel">
+  <p class="small">Common service equivalents. Select a service family to understand the usual choices across providers.</p>
+  <div class="tabs" id="compareTabs"></div>
+  <div id="comparison"></div>
+ </div>
+
+ <h2>Learning resources</h2>
+ <p>Recommended official learning portals and structured paths for beginners and working professionals.</p>
+ <div class="resources">
+  <div class="resource"><h3>AWS learning</h3><p>Start with cloud fundamentals, then explore role-based learning paths, labs and certification preparation.</p><p><a href="https://aws.amazon.com/training/" target="_blank">AWS Training & Certification ↗</a></p><p><a href="https://skillbuilder.aws/" target="_blank">AWS Skill Builder ↗</a></p><p><a href="https://builder.aws.com/learn" target="_blank">AWS Builder Center ↗</a></p></div>
+  <div class="resource"><h3>Google Cloud learning</h3><p>Study cloud foundations, infrastructure, data engineering, application development and role-based credentials.</p><p><a href="https://cloud.google.com/learn" target="_blank">Google Cloud learning ↗</a></p><p><a href="https://www.cloudskillsboost.google/" target="_blank">Google Skills / Skills Boost ↗</a></p><p><a href="https://cloud.google.com/learn/training/cloud-infrastructure" target="_blank">Cloud infrastructure learning path ↗</a></p></div>
+  <div class="resource"><h3>Azure learning</h3><p>Use guided modules and learning paths for Azure Fundamentals, administration, development, data and architecture.</p><p><a href="https://learn.microsoft.com/training/azure/" target="_blank">Microsoft Learn for Azure ↗</a></p><p><a href="https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/" target="_blank">Azure Fundamentals learning path ↗</a></p><p><a href="https://azure.microsoft.com/en-in/get-started/" target="_blank">Get started with Azure ↗</a></p></div>
+ </div>
+ <h2>Suggested learning roadmap</h2>
+ <div class="panel">
+  <ol>
+   <li><b>Cloud basics:</b> IaaS, PaaS, SaaS, public/private/hybrid cloud, regions, availability zones and shared responsibility.</li>
+   <li><b>Core infrastructure:</b> virtual machines, storage, virtual networks, identity and access management.</li>
+   <li><b>Application development:</b> managed databases, app hosting, serverless functions, APIs and messaging.</li>
+   <li><b>Containers and DevOps:</b> Docker, Kubernetes, CI/CD pipelines, infrastructure as code and monitoring.</li>
+   <li><b>Data and AI:</b> data warehouses, streaming, machine learning platforms, generative AI and responsible AI.</li>
+   <li><b>Production readiness:</b> security, backup, disaster recovery, cost management, reliability and architecture reviews.</li>
+   <li><b>Hands-on project:</b> deploy a web application with an API, database, secure identity, logs, monitoring and automated deployment.</li>
+  </ol>
+ </div>
+</main>
+<footer>Cloud Computing Learning Hub • Educational reference only • Always verify current service details and pricing with the provider.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script>
+const providers=["AWS","GCP","Azure"];
+const data=[
+{category:"Compute & Virtual Machines",items:[
+["Amazon EC2","Compute Engine","Azure Virtual Machines","Resizable virtual servers for running applications, operating systems and workloads.","Host websites, Java applications, enterprise systems and batch processing."],
+["AWS Auto Scaling","Managed Instance Groups","Virtual Machine Scale Sets","Automatically adjusts compute capacity based on demand or schedules.","Scale application servers during traffic peaks."],
+["AWS Lightsail","—","Azure App Service (simplified hosting)","Simplified cloud hosting option for smaller applications and virtual private servers.","Deploy a small website or development environment."],
+["AWS Batch","Batch","Azure Batch","Runs large-scale batch computing jobs and manages job queues and compute resources.","Data processing, simulations and scheduled workloads."]
+]},
+{category:"Storage & Backup",items:[
+["Amazon S3","Cloud Storage","Azure Blob Storage","Durable object storage for files, media, backups, logs and data lakes.","Store images, documents, static website assets and backups."],
+["Amazon EBS","Persistent Disk / Hyperdisk","Azure Managed Disks","Block storage volumes attached to virtual machines.","Provide persistent disks for application and database servers."],
+["Amazon EFS","Filestore","Azure Files","Managed shared file storage accessible by multiple compute instances.","Shared application files and content repositories."],
+["AWS Backup","Backup and DR","Azure Backup","Centralized backup and recovery management for supported workloads.","Protect workloads and support recovery objectives."]
+]},
+{category:"Databases",items:[
+["Amazon RDS","Cloud SQL","Azure SQL Database / Azure Database services","Managed relational database services that reduce routine administration.","Transactional applications and business systems."],
+["Amazon Aurora","AlloyDB","Azure SQL Database (comparable relational workloads)","High-performance managed relational database offerings.","Modernize high-throughput relational workloads."],
+["Amazon DynamoDB","Firestore","Azure Cosmos DB","Managed NoSQL database options for scalable application data.","User profiles, product catalogues and globally distributed apps."],
+["Amazon Redshift","BigQuery","Azure Synapse Analytics","Analytics and data warehouse platforms for large-scale querying.","Business intelligence and enterprise reporting."],
+["Amazon ElastiCache","Memorystore","Azure Managed Redis offerings","Managed in-memory caching to reduce latency and database load.","Session storage, caching and fast lookups."]
+]},
+{category:"Networking & Content Delivery",items:[
+["Amazon VPC","Virtual Private Cloud (VPC)","Azure Virtual Network","Isolated virtual networks with subnets, routes and security controls.","Design secure application network environments."],
+["Elastic Load Balancing","Cloud Load Balancing","Azure Load Balancer / Application Gateway","Distributes incoming traffic across application resources.","Improve availability and distribute application traffic."],
+["Amazon CloudFront","Cloud CDN","Azure Front Door / Azure CDN","Globally distributes content closer to users.","Accelerate websites, images, downloads and video."],
+["Amazon Route 53","Cloud DNS","Azure DNS","Managed DNS hosting and domain name resolution.","Route domain names to cloud applications."],
+["AWS Direct Connect","Cloud Interconnect","ExpressRoute","Private connectivity between enterprise networks and cloud environments.","Hybrid connectivity for corporate data centres."]
+]},
+{category:"Containers & Kubernetes",items:[
+["Amazon EKS","Google Kubernetes Engine (GKE)","Azure Kubernetes Service (AKS)","Managed Kubernetes services for orchestrating containerized applications.","Run microservices and container platforms."],
+["Amazon ECS","Cloud Run / GKE (depending on model)","Azure Container Apps","Container application deployment and management options.","Deploy APIs and containerized services."],
+["Amazon ECR","Artifact Registry","Azure Container Registry","Private registries for container images and artifacts.","Store and distribute application images."]
+]},
+{category:"Serverless & Application Hosting",items:[
+["AWS Lambda","Cloud Run functions","Azure Functions","Runs event-triggered code without managing application servers.","Process uploads, scheduled jobs and API events."],
+["AWS Fargate","Cloud Run","Azure Container Apps","Managed serverless or reduced-operations container execution options.","Run containers without managing underlying servers."],
+["AWS Elastic Beanstalk","App Engine","Azure App Service","Managed application platforms that simplify deployment and operations.","Host web applications and REST APIs."]
+]},
+{category:"AI, Machine Learning & Generative AI",items:[
+["Amazon Bedrock","Vertex AI / Gemini platform","Microsoft Foundry","Platforms for building generative AI applications and working with models.","Build chatbots, agents, RAG and generative AI solutions."],
+["Amazon SageMaker AI","Vertex AI","Azure Machine Learning","Managed tools for preparing data, training, deploying and managing ML models.","Build predictive models and ML pipelines."],
+["Amazon Rekognition","Cloud Vision AI","Azure Vision in Foundry Tools","Image and video analysis capabilities.","Image classification, object detection and visual analysis."],
+["Amazon Textract","Document AI","Azure Document Intelligence","Extracts text, fields and structure from documents.","Automate invoice and form processing."],
+["Amazon Polly","Cloud Text-to-Speech","Azure Speech","Converts text into synthesized speech.","Voice assistants and accessible applications."]
+]},
+{category:"Analytics, Big Data & Streaming",items:[
+["Amazon EMR","Dataproc / Managed Spark","Azure HDInsight / Azure Databricks","Managed big-data processing and Spark ecosystem options.","Large-scale data transformation and analytics."],
+["Amazon Kinesis","Pub/Sub / Dataflow","Azure Event Hubs / Stream Analytics","Ingests and processes streaming events and data.","IoT telemetry, clickstreams and real-time analytics."],
+["AWS Glue","Data Fusion / Dataflow","Azure Data Factory","Data integration, transformation and pipeline orchestration.","Build ETL and ELT workflows."],
+["Amazon Athena","BigQuery","Azure Synapse serverless SQL","Query data in storage or analytics platforms using SQL.","Ad hoc analytics and data exploration."],
+["Amazon QuickSight","Looker","Power BI (Azure ecosystem)","Business intelligence and dashboarding tools.","Create reports, dashboards and KPIs."]
+]},
+{category:"Identity & Access Management",items:[
+["AWS IAM","Cloud IAM","Microsoft Entra ID + Azure RBAC","Controls identities, roles, permissions and access to resources.","Apply least-privilege access and role-based permissions."],
+["Amazon Cognito","Identity Platform","Microsoft Entra External ID","Customer identity and application authentication options.","Secure customer sign-up, sign-in and federation."],
+["AWS Organizations","Cloud Resource Manager / Organization Policy","Azure Management Groups","Organizes accounts or projects and applies governance controls.","Manage multi-account or multi-subscription environments."]
+]},
+{category:"Security & Compliance",items:[
+["AWS KMS","Cloud Key Management Service","Azure Key Vault / Managed HSM","Managed encryption key and secrets management.","Protect application secrets and encryption keys."],
+["AWS WAF","Google Cloud Armor","Azure Web Application Firewall","Protects web applications against common web exploits and malicious traffic.","Add application-layer security to public websites."],
+["Amazon GuardDuty","Security Command Center","Microsoft Defender for Cloud","Cloud security posture and threat detection capabilities.","Identify threats, misconfigurations and security risks."],
+["AWS CloudTrail","Cloud Audit Logs","Azure Activity Log","Records cloud control-plane and administrative activity.","Audit changes and investigate operational events."]
+]},
+{category:"DevOps, Developer Tools & Infrastructure as Code",items:[
+["AWS CodePipeline / CodeBuild / CodeDeploy","Cloud Build / Cloud Deploy","Azure DevOps Pipelines / GitHub Actions","Automates build, test and deployment workflows.","Create CI/CD pipelines for application delivery."],
+["AWS CloudFormation / CDK","Terraform / Infrastructure Manager","ARM templates / Bicep","Defines and provisions infrastructure through code.","Repeatable infrastructure deployment."],
+["AWS X-Ray","Cloud Trace","Application Insights","Distributed tracing and application performance diagnostics.","Trace requests across microservices."],
+["AWS Systems Manager","OS Config / Cloud Operations","Azure Automation / Azure Arc","Centralized operations and management for cloud and hybrid resources.","Patch, configure and operate server fleets."]
+]},
+{category:"Monitoring & Management",items:[
+["Amazon CloudWatch","Cloud Monitoring","Azure Monitor","Metrics, logs, alerts and operational visibility.","Monitor application health and infrastructure."],
+["AWS Config","Cloud Asset Inventory / Policy","Azure Policy","Tracks resource configuration and evaluates governance rules.","Enforce compliance and configuration standards."],
+["AWS Trusted Advisor","Recommender","Azure Advisor","Recommendations for cost, reliability, performance and security.","Optimize cloud environments."]
+]},
+{category:"Integration, Messaging & APIs",items:[
+["Amazon SQS","Pub/Sub","Azure Service Bus Queues","Managed message queues for decoupling application components.","Asynchronous processing between services."],
+["Amazon SNS","Pub/Sub","Azure Event Grid","Event distribution and notification patterns.","Fan-out events and trigger downstream services."],
+["Amazon API Gateway","Apigee / API Gateway","Azure API Management","Publishes, secures, monitors and manages APIs.","Expose and govern REST APIs."]
+]},
+{category:"Migration, Hybrid & Multicloud",items:[
+["AWS Migration Hub / DMS","Migration Center / Database Migration Service","Azure Migrate / Database Migration Service","Assesses and migrates applications, servers and databases.","Move on-premises systems to cloud platforms."],
+["AWS Outposts","Google Distributed Cloud","Azure Stack / Azure Local","Extends selected cloud capabilities to customer locations.","Support hybrid and edge computing."],
+["AWS DataSync","Storage Transfer Service","Azure Storage Mover","Moves data between on-premises and cloud storage.","Transfer large datasets during migration."]
+]},
+{category:"IoT, Edge & Media",items:[
+["AWS IoT Core","Google Cloud IoT solutions via partner ecosystem","Azure IoT Hub","Connects and manages device telemetry and IoT messaging; product approaches differ.","Collect sensor data and manage device communication."],
+["AWS IoT Greengrass","Google Distributed Cloud / edge options","Azure IoT Operations","Supports edge processing and local workloads; exact capabilities differ.","Process data close to industrial devices."],
+["AWS Elemental Media Services","Transcoder API","Azure Media services via partner ecosystem","Media processing and delivery options; verify current product lifecycle.","Video processing and streaming workflows."]
+]},
+{category:"Cost Management, Governance & Reliability",items:[
+["AWS Cost Explorer / Budgets","Cloud Billing / Budgets","Microsoft Cost Management","Tracks cloud spend, budgets and usage trends.","Control budgets and identify cost optimization opportunities."],
+["AWS Well-Architected Tool","Google Cloud Architecture Framework","Azure Well-Architected Framework","Guidance and review frameworks for secure, reliable and efficient cloud systems.","Review production architecture and improve design."],
+["AWS CloudFormation StackSets / Control Tower","Organization Policy / landing zone patterns","Azure Landing Zones","Establishes repeatable multi-account or multi-subscription governance foundations.","Set up enterprise cloud environments."]
+]}
+];
+
+const comparisons=[
+["Virtual machines","Amazon EC2","Compute Engine","Azure Virtual Machines"],
+["Object storage","Amazon S3","Cloud Storage","Azure Blob Storage"],
+["Managed relational database","Amazon RDS","Cloud SQL","Azure SQL Database"],
+["NoSQL database","Amazon DynamoDB","Firestore","Azure Cosmos DB"],
+["Kubernetes","Amazon EKS","Google Kubernetes Engine","Azure Kubernetes Service"],
+["Serverless functions","AWS Lambda","Cloud Run functions","Azure Functions"],
+["AI / ML platform","Amazon SageMaker AI / Bedrock","Vertex AI / Gemini platform","Azure Machine Learning / Microsoft Foundry"],
+["Virtual network","Amazon VPC","Google Cloud VPC","Azure Virtual Network"],
+["Content delivery","Amazon CloudFront","Cloud CDN","Azure Front Door"],
+["Monitoring","Amazon CloudWatch","Cloud Monitoring","Azure Monitor"],
+["Identity and access","AWS IAM","Cloud IAM","Microsoft Entra ID + Azure RBAC"],
+["Data warehouse","Amazon Redshift","BigQuery","Azure Synapse Analytics"]
+];
+
+const catSelect=document.getElementById("categoryFilter");
+data.forEach((d,i)=>{let o=document.createElement("option");o.value=d.category;o.textContent=d.category;catSelect.appendChild(o)});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase(),cat=catSelect.value,prov=document.getElementById("providerFilter").value;
+ let out="",count=0;
+ data.forEach((group,gi)=>{
+  if(cat&&cat!==group.category)return;
+  let cards="";
+  group.items.forEach(item=>{
+   providers.forEach((p,pi)=>{
+    if(prov&&prov!==p)return;
+    const name=item[pi],desc=item[3],use=item[4];
+    if(name==="—")return;
+    if(!(group.category+" "+name+" "+desc+" "+use+" "+p).toLowerCase().includes(q))return;
+    count++;
+    cards+=`<article class="card"><span class="tag">${p}</span><h4>${esc(name)}</h4><p>${esc(desc)}</p><p><b>Practical usage:</b> ${esc(use)}</p></article>`;
+   });
+  });
+  if(cards)out+=`<section class="category"><div class="category-head" onclick="toggleCategory('cat${gi}')"><h3>${esc(group.category)}</h3><span>＋</span></div><div class="category-content" id="cat${gi}"><div class="service-grid">${cards}</div></div></section>`;
+ });
+ document.getElementById("catalogue").innerHTML=out||'<div class="panel">No matching services found. Try another search.</div>';
+}
+function toggleCategory(id){const e=document.getElementById(id);if(e)e.classList.toggle("hidden")}
+function resetFilters(){document.getElementById("search").value="";catSelect.value="";document.getElementById("providerFilter").value="";render()}
+document.getElementById("search").addEventListener("input",render);catSelect.addEventListener("change",render);document.getElementById("providerFilter").addEventListener("change",render);
+let activeCompare=0;
+function renderCompareTabs(){document.getElementById("compareTabs").innerHTML=comparisons.map((c,i)=>`<button class="tab ${i===activeCompare?'active':''}" onclick="showCompare(${i})">${esc(c[0])}</button>`).join("");}
+function showCompare(i){activeCompare=i;renderCompareTabs();const c=comparisons[i];document.getElementById("comparison").innerHTML=`<table class="compare-table"><thead><tr><th>Service family</th><th>AWS</th><th>Google Cloud</th><th>Azure</th></tr></thead><tbody><tr>${c.map(x=>`<td>${esc(x)}</td>`).join("")}</tr></tbody></table><p class="small">These are commonly compared services. Always check feature-level requirements, regional availability, limits and pricing before selecting an equivalent.</p>`}
+render();showCompare(0);
+
+function getFilteredItems(){
+ const q=document.getElementById("search").value.toLowerCase(),cat=catSelect.value,prov=document.getElementById("providerFilter").value;
+ let rows=[];
+ data.forEach(g=>{if(cat&&cat!==g.category)return;g.items.forEach(it=>providers.forEach((p,i)=>{if(prov&&prov!==p)return;if(it[i]==="—")return;if((g.category+" "+it[i]+" "+it[3]+" "+it[4]+" "+p).toLowerCase().includes(q))rows.push({category:g.category,provider:p,name:it[i],description:it[3],usage:it[4]})}))});
+ return rows;
+}
+function exportPDF(){
+ if(!window.jspdf){alert("PDF library could not load. Check your internet connection and try again.");return}
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"pt",format:"a4"});let y=48;
+ const margin=42,w=doc.internal.pageSize.getWidth();
+ function line(text,size=10,bold=false,color=[35,48,65]){
+  doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(...color);
+  const lines=doc.splitTextToSize(String(text),w-margin*2);
+  if(y+lines.length*(size+4)>doc.internal.pageSize.getHeight()-45){doc.addPage();y=48}
+  doc.text(lines,margin,y);y+=lines.length*(size+4)+5;
+ }
+ doc.setFontSize(22);doc.setTextColor(20,55,95);doc.text("Cloud Computing Learning Hub",margin,y);y+=30;
+ line("AWS vs Google Cloud Platform vs Microsoft Azure",14,true);line("Service catalogue and learning reference",10);
+ line("Generated: "+new Date().toLocaleDateString(),9);y+=8;
+ line("Note: This is a broad educational catalogue of major services, not an exhaustive live inventory. Verify current availability and product details on official provider websites.",9);
+ getFilteredItems().forEach((r,i)=>{line(r.category+" | "+r.provider,9,true,[25,75,130]);line(r.name,11,true);line("Overview: "+r.description,9);line("Practical usage: "+r.usage,9);y+=4});
+ doc.addPage();y=48;line("Official websites and learning links",17,true);
+ [["AWS","https://aws.amazon.com/","https://aws.amazon.com/products/","https://aws.amazon.com/training/"],["Google Cloud","https://cloud.google.com/","https://cloud.google.com/products","https://cloud.google.com/learn"],["Microsoft Azure","https://azure.microsoft.com/","https://azure.microsoft.com/en-in/products/","https://learn.microsoft.com/training/azure/"]].forEach(a=>a.forEach(x=>line(x,9)));
+ doc.save("Cloud_Computing_AWS_GCP_Azure.pdf");
+}
+async function exportPPT(){
+ if(!window.PptxGenJS){alert("PowerPoint library could not load. Check your internet connection and try again.");return}
+ const pptx=new pptxgen();pptx.layout="LAYOUT_WIDE";pptx.author="Cloud Computing Learning Hub";pptx.subject="AWS, Google Cloud and Azure service overview";pptx.title="Cloud Computing Learning Hub";
+ const blue="173F70",light="EAF1FB";
+ function titleSlide(title,sub){let s=pptx.addSlide();s.background={color:blue};s.addText(title,{x:.7,y:1.5,w:12,h:1.0,fontSize:30,bold:true,color:"FFFFFF"});s.addText(sub,{x:.75,y:2.7,w:11.5,h:1.0,fontSize:18,color:"DCEBFF"});s.addText("AWS  •  GOOGLE CLOUD  •  MICROSOFT AZURE",{x:.8,y:6.4,w:11,h:.4,fontSize:13,bold:true,color:"BCEBFF"});}
+ titleSlide("Cloud Computing Learning Hub","AWS vs Google Cloud Platform vs Microsoft Azure\nService catalogue, comparisons and learning roadmap");
+ let s=pptx.addSlide();s.addText("Cloud platforms at a glance",{x:.5,y:.35,w:12,h:.5,fontSize:25,bold:true,color:blue});
+ const intro=[["AWS","Broad cloud platform for compute, storage, databases, networking, analytics and AI."],["Google Cloud","Strong portfolio across data analytics, Kubernetes, AI/ML and cloud application development."],["Azure","Cloud platform with infrastructure, data, AI, identity and enterprise integration."]];
+ intro.forEach((a,i)=>{let x=.6+i*4.15;s.addShape(pptx.ShapeType.roundRect,{x,y:1.35,w:3.75,h:3.3,rectRadius:.1,fill:{color:light},line:{color:"D6E1EF"}});s.addText(a[0],{x:x+.2,y:1.7,w:3.3,h:.5,fontSize:22,bold:true,color:blue});s.addText(a[1],{x:x+.2,y:2.4,w:3.3,h:1.6,fontSize:16,breakLine:false,fit:"shrink",color:"334155"});});
+ s=pptx.addSlide();s.addText("Major cloud service domains",{x:.5,y:.35,w:12,h:.5,fontSize:25,bold:true,color:blue});
+ const cats=data.map(d=>d.category);s.addText(cats.map((c,i)=>(i+1)+". "+c).join("\n"),{x:.8,y:1.15,w:11.8,h:5.8,fontSize:17,breakLine:false,fit:"shrink",bullet:false,color:"26384d",paraSpaceAfterPt:8});
+ const rows=getFilteredItems();
+ for(let start=0;start<rows.length;start+=4){
+  const chunk=rows.slice(start,start+4);s=pptx.addSlide();s.addText("Cloud services | "+(start+1)+"–"+(start+chunk.length),{x:.5,y:.3,w:12,h:.5,fontSize:22,bold:true,color:blue});
+  chunk.forEach((r,i)=>{let yy=.95+i*1.48;s.addText(r.category+" • "+r.provider,{x:.65,y:yy,w:11.9,h:.25,fontSize:10,bold:true,color:"2563EB"});s.addText(r.name,{x:.65,y:yy+.25,w:11.9,h:.32,fontSize:16,bold:true,color:"183B62"});s.addText(r.description+"\nPractical usage: "+r.usage,{x:.65,y:yy+.62,w:11.9,h:.75,fontSize:11,color:"334155",fit:"shrink"});});
+ }
+ s=pptx.addSlide();s.addText("Common service comparisons",{x:.5,y:.3,w:12,h:.5,fontSize:23,bold:true,color:blue});
+ let tableRows=[["Service family","AWS","Google Cloud","Azure"],...comparisons.map(c=>c)];
+ s.addTable(tableRows,{x:.35,y:1,w:12.6,h:5.7,border:{type:"solid",color:"D7E0EA",pt:1},fontSize:10,color:"24364B",fill:"FFFFFF",rowH:.4,autoFit:false, colW:[2.5,3.35,3.35,3.35],bold:false});
+ s=pptx.addSlide();s.addText("Suggested learning roadmap",{x:.5,y:.35,w:12,h:.5,fontSize:24,bold:true,color:blue});
+ const roadmap=["1. Cloud fundamentals: IaaS, PaaS, SaaS, regions, availability zones and shared responsibility.","2. Core infrastructure: virtual machines, storage, networks and identity.","3. Application development: databases, app hosting, serverless, APIs and messaging.","4. Containers and DevOps: Docker, Kubernetes, CI/CD, infrastructure as code and monitoring.","5. Data and AI: analytics, streaming, machine learning and generative AI.","6. Production readiness: security, backup, disaster recovery, cost and reliability.","7. Hands-on project: deploy a secure web application with API, database, monitoring and CI/CD."];
+ s.addText(roadmap.join("\n\n"),{x:.8,y:1.15,w:11.7,h:5.6,fontSize:16,color:"26384d",fit:"shrink"});
+ s=pptx.addSlide();s.addText("Official portals and learning links",{x:.5,y:.35,w:12,h:.5,fontSize:23,bold:true,color:blue});
+ const links=[["AWS","https://aws.amazon.com/","Products: https://aws.amazon.com/products/","Training: https://aws.amazon.com/training/"],["Google Cloud","https://cloud.google.com/","Products: https://cloud.google.com/products","Learning: https://cloud.google.com/learn"],["Microsoft Azure","https://azure.microsoft.com/","Products: https://azure.microsoft.com/en-in/products/","Learning: https://learn.microsoft.com/training/azure/"]];
+ s.addText(links.map(a=>a.join("\n")).join("\n\n"),{x:.8,y:1.2,w:11.8,h:5.3,fontSize:15,color:"1D4ED8",fit:"shrink"});
+ s.addText("Service portfolios change frequently. Verify current product names, features, regional availability and pricing with the providers.",{x:.8,y:6.65,w:11.8,h:.4,fontSize:10,color:"64748B",italic:true});
+ await pptx.writeFile({fileName:"Cloud_Computing_AWS_GCP_Azure.pptx"});
+}
+</script>
+</body>
+</html>

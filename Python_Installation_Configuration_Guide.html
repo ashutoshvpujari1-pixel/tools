@@ -1,0 +1,1388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete Python installation and configuration guide for beginners. Learn Python installation, PATH configuration, pip, VS Code and Hello World programming.">
+<meta name="keywords" content="Python installation, Python configuration, Python tutorial, Python PATH, Python Hello World, Python IDE, pip">
+<meta name="author" content="Ashutosh Pujari">
+<title>Python Installation & Configuration Guide</title>
+
+<style>
+:root {
+    --primary:#2563eb;
+    --dark:#172554;
+    --light:#eff6ff;
+    --bg:#f4f7fb;
+    --text:#253047;
+    --green:#15803d;
+    --border:#dce4ef;
+}
+
+* {box-sizing:border-box}
+
+body {
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+}
+
+header {
+    background:linear-gradient(120deg,#142b59,#2563eb,#0891b2);
+    color:white;
+    padding:38px 20px;
+    text-align:center;
+}
+
+header h1 {margin:0;font-size:32px}
+header p {margin:8px 0 0;color:#e0edff}
+
+.toolbar {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:15px;
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 2px 8px #0001;
+}
+
+button,.action {
+    border:0;
+    border-radius:7px;
+    padding:10px 17px;
+    cursor:pointer;
+    font-weight:bold;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+}
+
+button:hover,.action:hover {opacity:.85}
+
+.layout {
+    max-width:1400px;
+    margin:25px auto;
+    padding:0 18px;
+    display:grid;
+    grid-template-columns:265px 1fr;
+    gap:22px;
+    align-items:start;
+}
+
+.sidebar {
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    position:sticky;
+    top:80px;
+    max-height:calc(100vh - 100px);
+    overflow:auto;
+}
+
+.sidebar h3 {margin-top:0;color:var(--dark)}
+
+.sidebar a {
+    display:block;
+    padding:8px 10px;
+    margin:3px 0;
+    text-decoration:none;
+    color:#334155;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.sidebar a:hover {
+    background:var(--light);
+    color:var(--primary);
+}
+
+.content {min-width:0}
+
+section {
+    background:white;
+    padding:25px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 3px 12px #00000008;
+    scroll-margin-top:80px;
+}
+
+h2 {
+    color:var(--dark);
+    border-bottom:2px solid #e6edf7;
+    padding-bottom:10px;
+    font-size:23px;
+}
+
+h3 {color:#1d4ed8;margin-top:24px}
+
+p,li {font-size:15px}
+
+.step {
+    border-left:4px solid var(--primary);
+    padding:12px 17px;
+    background:#f8faff;
+    margin:15px 0;
+    border-radius:5px;
+}
+
+.note {
+    background:#eff6ff;
+    border-left:4px solid #2563eb;
+    padding:13px 16px;
+    border-radius:5px;
+    margin:15px 0;
+}
+
+.warning {
+    background:#fff7ed;
+    border-left:4px solid #ea580c;
+    padding:13px 16px;
+    border-radius:5px;
+    margin:15px 0;
+}
+
+.success {
+    background:#f0fdf4;
+    border-left:4px solid #16a34a;
+    padding:13px 16px;
+    border-radius:5px;
+    margin:15px 0;
+}
+
+code {
+    background:#eaf0fa;
+    padding:2px 5px;
+    border-radius:4px;
+    color:#153b82;
+}
+
+pre {
+    background:#101827;
+    color:#dbeafe;
+    padding:18px;
+    padding-top:42px;
+    border-radius:9px;
+    overflow-x:auto;
+    position:relative;
+    font-size:14px;
+    line-height:1.65;
+}
+
+pre code {
+    background:none;
+    color:inherit;
+    padding:0;
+}
+
+.copy {
+    position:absolute;
+    right:8px;
+    top:8px;
+    background:#334155;
+    font-size:12px;
+    padding:6px 12px;
+}
+
+table {
+    border-collapse:collapse;
+    width:100%;
+    margin:15px 0;
+    font-size:14px;
+}
+
+th,td {
+    border:1px solid var(--border);
+    padding:11px;
+    text-align:left;
+    vertical-align:top;
+}
+
+th {background:#eaf1fc;color:var(--dark)}
+
+a {color:#2563eb}
+
+.checklist label {
+    display:block;
+    padding:8px;
+    border-bottom:1px solid #eee;
+    cursor:pointer;
+}
+
+.checklist input {margin-right:10px}
+
+.search {
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+.card-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px;
+    margin:15px 0;
+}
+
+.mini-card {
+    background:#f4f8ff;
+    padding:17px;
+    border-radius:9px;
+    border:1px solid #e1eafa;
+}
+
+.mini-card strong {color:#1d4ed8}
+
+footer {
+    background:#142b59;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:30px;
+}
+
+footer a {color:#bfdbfe}
+
+@media(max-width:850px) {
+    .layout {grid-template-columns:1fr}
+    .sidebar {position:relative;top:auto;max-height:none}
+    header h1 {font-size:25px}
+    section {padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Python Installation & Configuration Guide</h1>
+    <p>Complete Beginner's Guide | From Installation to Your First Python Program</p>
+    <p>Learn Python step by step with practical examples</p>
+</header>
+
+<div class="toolbar">
+    <button onclick="window.print()">Download / Print PDF</button>
+    <button onclick="expandAll()">Expand All Sections</button>
+    <button onclick="collapseAll()">Collapse All Sections</button>
+    <button onclick="shareGuide()">Share Guide</button>
+</div>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>Learning Contents</h3>
+    <input class="search" id="search" placeholder="Search topics..." oninput="searchTopics()">
+
+    <nav id="navigation">
+        <a href="#intro">1. Introduction</a>
+        <a href="#requirements">2. Prerequisites</a>
+        <a href="#download">3. Download Python</a>
+        <a href="#windows">4. Windows Installation</a>
+        <a href="#path">5. PATH Configuration</a>
+        <a href="#verify">6. Verify Installation</a>
+        <a href="#maclinux">7. macOS and Linux</a>
+        <a href="#ide">8. Install VS Code</a>
+        <a href="#first">9. First Python Program</a>
+        <a href="#execution">10. Execute Python Program</a>
+        <a href="#pythonconcepts">11. Python Concepts</a>
+        <a href="#pip">12. pip Configuration</a>
+        <a href="#venv">13. Virtual Environment</a>
+        <a href="#examples">14. Sample Programs</a>
+        <a href="#errors">15. Troubleshooting</a>
+        <a href="#checklist">16. Final Checklist</a>
+        <a href="#resources">17. Official Resources</a>
+    </nav>
+</aside>
+
+<main class="content">
+
+<section id="intro">
+<h2>1. Introduction to Python Programming</h2>
+
+<p>Python is a popular, high-level, general-purpose programming language. It is widely used for software development, automation, artificial intelligence, machine learning, web development, data analytics and scripting.</p>
+
+<div class="card-grid">
+    <div class="mini-card"><strong>Easy to Learn</strong><p>Simple and readable syntax.</p></div>
+    <div class="mini-card"><strong>Cross Platform</strong><p>Works on Windows, Linux and macOS.</p></div>
+    <div class="mini-card"><strong>Open Source</strong><p>Free to download and use.</p></div>
+    <div class="mini-card"><strong>Rich Libraries</strong><p>Thousands of reusable packages.</p></div>
+</div>
+
+<h3>What is required to execute a Python program?</h3>
+
+<ol>
+<li>Python interpreter installed on the computer.</li>
+<li>Correct PATH configuration or an available Python launcher.</li>
+<li>A text editor or IDE such as VS Code.</li>
+<li>A Python source file with the <code>.py</code> extension.</li>
+<li>A terminal or command prompt to execute the program.</li>
+</ol>
+
+<div class="note">
+<strong>Important:</strong> Python is an interpreted programming language. The Python interpreter executes your Python source code.
+</div>
+</section>
+
+<section id="requirements">
+<h2>2. Prerequisites Before Installation</h2>
+
+<p>Check the following before starting installation.</p>
+
+<table>
+<tr><th>Requirement</th><th>Description</th></tr>
+<tr><td>Operating System</td><td>Windows 10/11, Linux or macOS with a supported version.</td></tr>
+<tr><td>RAM</td><td>4 GB minimum recommended for basic programming.</td></tr>
+<tr><td>Disk Space</td><td>Keep at least 500 MB to 1 GB free for Python, tools and basic packages.</td></tr>
+<tr><td>Internet</td><td>Required for downloading Python, VS Code and packages.</td></tr>
+<tr><td>Administrator Access</td><td>May be required depending on installation method and computer policies.</td></tr>
+</table>
+
+<h3>Recommended software</h3>
+<ul>
+<li>Python 3 latest stable release.</li>
+<li>Visual Studio Code (VS Code).</li>
+<li>Python extension for VS Code.</li>
+<li>Windows Terminal or Command Prompt.</li>
+</ul>
+</section>
+
+<section id="download">
+<h2>3. Download Python</h2>
+
+<p>Always download Python from the official Python website.</p>
+
+<div class="step">
+<strong>Step 1:</strong> Open the official download website.
+<p><a href="https://www.python.org/downloads/" target="_blank">https://www.python.org/downloads/</a></p>
+</div>
+
+<div class="step">
+<strong>Step 2:</strong> Select the download suitable for your operating system.
+<ul>
+<li>Windows: Python installer / Python Install Manager.</li>
+<li>macOS: macOS installer package or supported package manager.</li>
+<li>Linux: Use your Linux distribution's package manager.</li>
+</ul>
+</div>
+
+<div class="step">
+<strong>Step 3:</strong> Download the latest stable Python 3 release suitable for your operating system.
+</div>
+
+<div class="note">
+Do not download Python from unknown websites. Always prefer the official Python distribution.
+</div>
+
+<p><a class="action" href="https://www.python.org/downloads/" target="_blank">Download Python</a></p>
+</section>
+
+<section id="windows">
+<h2>4. Python Installation on Windows</h2>
+
+<p>The following instructions explain the standard installation workflow for a Windows computer.</p>
+
+<h3>Method A: Install from Python.org</h3>
+
+<div class="step">
+<strong>Step 1: Run the installer</strong>
+<p>Open the downloaded Python installer. If using the traditional Windows executable installer, review the installation options.</p>
+</div>
+
+<div class="step">
+<strong>Step 2: Configure PATH</strong>
+<p>In the traditional installer, select the option:</p>
+<pre><code>Add python.exe to PATH</code></pre>
+<p>This helps Windows locate Python when you enter Python commands from any directory.</p>
+</div>
+
+<div class="step">
+<strong>Step 3: Start installation</strong>
+<p>Click Install Now or follow the installation manager instructions displayed by your installer.</p>
+</div>
+
+<div class="step">
+<strong>Step 4: Complete installation</strong>
+<p>Wait until installation finishes successfully. Close the installer.</p>
+</div>
+
+<div class="step">
+<strong>Step 5: Restart terminal</strong>
+<p>Close previously opened Command Prompt or PowerShell windows and open a new terminal.</p>
+</div>
+
+<h3>Method B: Windows Package Manager</h3>
+
+<p>If WinGet is available on your Windows computer, you can use it from PowerShell or Windows Terminal.</p>
+
+<pre><code>winget install Python.Python.3.14</code></pre>
+
+<p>For future releases, check the current package ID and version in WinGet or the official Python installation instructions.</p>
+
+<h3>Method C: Microsoft Store</h3>
+
+<p>Python can also be installed through Microsoft Store. Search for Python, select a supported Python distribution and install it.</p>
+
+<p><a href="https://apps.microsoft.com/" target="_blank">Open Microsoft Store</a></p>
+
+<div class="warning">
+<strong>Important:</strong> The exact installer screens vary with the Python distribution and release. The traditional "Add Python to PATH" checkbox may not appear in the newer Python Install Manager. Follow its runtime installation and PATH prompts instead.
+</div>
+</section>
+
+<section id="path">
+<h2>5. Python PATH Configuration in Windows</h2>
+
+<p>PATH is a Windows environment variable. It contains directories where Windows searches for executable programs.</p>
+
+<h3>Why is PATH important?</h3>
+
+<p>Suppose Python is installed in:</p>
+
+<pre><code>C:\Users\YourUser\AppData\Local\Programs\Python\Python314\</code></pre>
+
+<p>If Python's installation directory is available in PATH, you can execute:</p>
+
+<pre><code>python --version</code></pre>
+
+<p>Without PATH configuration, Windows may display an error saying Python is not recognized.</p>
+
+<h3>Step-by-step manual PATH configuration</h3>
+
+<ol>
+<li>Open Windows Start Menu.</li>
+<li>Search for <strong>Edit the system environment variables</strong> or <strong>Edit environment variables for your account</strong>.</li>
+<li>Open the Environment Variables window.</li>
+<li>Under User Variables, select Path.</li>
+<li>Click Edit.</li>
+<li>Click New.</li>
+<li>Add your actual Python installation directory.</li>
+<li>Add its Scripts directory as another entry.</li>
+<li>Click OK to save all changes.</li>
+<li>Close and reopen Command Prompt.</li>
+</ol>
+
+<h3>Example PATH entries</h3>
+
+<pre><code>C:\Users\YourUser\AppData\Local\Programs\Python\Python314
+
+C:\Users\YourUser\AppData\Local\Programs\Python\Python314\Scripts</code></pre>
+
+<div class="warning">
+These are examples only. Your actual installation directory and Python version may be different. Do not copy these paths blindly.
+</div>
+
+<h3>Understanding Python PATH and Scripts PATH</h3>
+
+<table>
+<tr><th>Directory</th><th>Purpose</th></tr>
+<tr><td>Python installation directory</td><td>Contains python.exe and Python runtime files.</td></tr>
+<tr><td>Scripts directory</td><td>Contains command-line executables installed by packages.</td></tr>
+</table>
+
+<h3>How to identify your Python installation path?</h3>
+
+<p>Execute these commands in Command Prompt:</p>
+
+<pre><code>where python
+
+where py</code></pre>
+
+<p>To identify the interpreter currently executing Python:</p>
+
+<pre><code>python -c "import sys; print(sys.executable)"</code></pre>
+
+<h3>What is PYTHONHOME?</h3>
+
+<p>PYTHONHOME is an advanced environment variable that can override Python's runtime prefix locations.</p>
+
+<p>For normal beginner installations, you should generally leave PYTHONHOME unset. Incorrect configuration can prevent Python from locating its standard library.</p>
+
+<h3>What is PYTHONPATH?</h3>
+
+<p>PYTHONPATH specifies additional directories that Python searches when importing modules.</p>
+
+<p>For example, temporarily in Windows Command Prompt:</p>
+
+<pre><code>set PYTHONPATH=C:\MyPythonLibraries</code></pre>
+
+<p>In PowerShell:</p>
+
+<pre><code>$env:PYTHONPATH = "C:\MyPythonLibraries"</code></pre>
+
+<div class="note">
+For beginner projects, you normally do not need to configure PYTHONPATH manually. Avoid setting it globally unless you have a specific requirement.
+</div>
+</section>
+
+<section id="verify">
+<h2>6. Verify Python Installation</h2>
+
+<p>After installation and PATH configuration, verify that Python is working.</p>
+
+<h3>Step 1: Open Command Prompt</h3>
+<p>Press Windows + R, type <code>cmd</code> and press Enter.</p>
+
+<h3>Step 2: Check Python version</h3>
+
+<pre><code>python --version</code></pre>
+
+<p>Example output:</p>
+<pre><code>Python 3.14.0</code></pre>
+
+<p>The version displayed will depend on the installed release.</p>
+
+<h3>Step 3: Check Python launcher</h3>
+
+<pre><code>py --version</code></pre>
+
+<h3>Step 4: Check pip</h3>
+
+<pre><code>python -m pip --version</code></pre>
+
+<h3>Step 5: Check Python installation location</h3>
+
+<pre><code>python -c "import sys; print(sys.executable)"</code></pre>
+
+<h3>Step 6: Check Python interactive mode</h3>
+
+<pre><code>python</code></pre>
+
+<p>You should see the Python prompt:</p>
+
+<pre><code>>>></code></pre>
+
+<p>Enter:</p>
+
+<pre><code>print("Python is working successfully")</code></pre>
+
+<p>Output:</p>
+
+<pre><code>Python is working successfully</code></pre>
+
+<p>To exit interactive mode:</p>
+
+<pre><code>exit()</code></pre>
+
+<div class="success">
+<strong>Success:</strong> If the above commands execute successfully, Python is installed and accessible from your terminal.
+</div>
+</section>
+
+<section id="maclinux">
+<h2>7. Python Installation on macOS and Linux</h2>
+
+<h3>A. macOS Installation</h3>
+
+<div class="step">
+<strong>Step 1:</strong> Open the official Python download page.
+<p><a href="https://www.python.org/downloads/macos/" target="_blank">Python for macOS</a></p>
+</div>
+
+<div class="step">
+<strong>Step 2:</strong> Download the appropriate macOS installer package and run it.
+</div>
+
+<div class="step">
+<strong>Step 3:</strong> Complete installation by following the installer instructions.
+</div>
+
+<div class="step">
+<strong>Step 4:</strong> Open Terminal and verify installation.
+</div>
+
+<pre><code>python3 --version
+
+python3 -m pip --version</code></pre>
+
+<h3>Alternative: Install using Homebrew</h3>
+
+<p>If Homebrew is installed, you can use:</p>
+
+<pre><code>brew install python</code></pre>
+
+<p>Verify:</p>
+
+<pre><code>python3 --version</code></pre>
+
+<h3>B. Linux Installation</h3>
+
+<p>Many Linux distributions include Python 3 or provide it through their package managers.</p>
+
+<h4>Ubuntu / Debian</h4>
+
+<pre><code>sudo apt update
+
+sudo apt install python3
+
+sudo apt install python3-pip
+
+sudo apt install python3-venv</code></pre>
+
+<h4>Fedora</h4>
+
+<pre><code>sudo dnf install python3
+
+sudo dnf install python3-pip</code></pre>
+
+<h4>Verify installation</h4>
+
+<pre><code>python3 --version
+
+python3 -m pip --version</code></pre>
+
+<div class="warning">
+Do not replace or remove the system-managed Python version on Linux. Operating system utilities may depend on it. Use a separate Python installation or virtual environment when another version is required.
+</div>
+</section>
+
+<section id="ide">
+<h2>8. Install and Configure Visual Studio Code</h2>
+
+<p>Visual Studio Code is a lightweight code editor that provides Python development features through its Python extension.</p>
+
+<h3>Step 1: Download VS Code</h3>
+
+<p><a href="https://code.visualstudio.com/download" target="_blank">Download Visual Studio Code</a></p>
+
+<h3>Step 2: Install VS Code</h3>
+
+<ol>
+<li>Run the downloaded installer.</li>
+<li>Accept the license agreement.</li>
+<li>Select the installation location.</li>
+<li>Complete the installation.</li>
+<li>Launch Visual Studio Code.</li>
+</ol>
+
+<h3>Step 3: Install Python Extension</h3>
+
+<ol>
+<li>Open VS Code.</li>
+<li>Click the Extensions icon on the left panel.</li>
+<li>Search for Python.</li>
+<li>Select the Python extension published by Microsoft.</li>
+<li>Click Install.</li>
+</ol>
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python" target="_blank">Python Extension for VS Code</a></p>
+
+<h3>Step 4: Select Python Interpreter</h3>
+
+<ol>
+<li>Open VS Code.</li>
+<li>Press Ctrl + Shift + P.</li>
+<li>Search for Python: Select Interpreter.</li>
+<li>Select the installed Python interpreter.</li>
+</ol>
+
+<div class="note">
+If you create a virtual environment for a project, select that project's interpreter instead of the global interpreter.
+</div>
+
+<h3>Step 5: Open Terminal</h3>
+
+<p>From VS Code menu select:</p>
+
+<pre><code>Terminal → New Terminal</code></pre>
+
+<p>Verify:</p>
+
+<pre><code>python --version</code></pre>
+
+<p>On macOS/Linux:</p>
+
+<pre><code>python3 --version</code></pre>
+</section>
+
+<section id="first">
+<h2>9. Create Your First Python Program – Hello World</h2>
+
+<p>Now that Python is installed, let's create our first Python program.</p>
+
+<h3>Step 1: Create a folder</h3>
+
+<p>Create a folder on your computer:</p>
+
+<pre><code>C:\PythonProjects</code></pre>
+
+<h3>Step 2: Open folder in VS Code</h3>
+
+<ol>
+<li>Launch VS Code.</li>
+<li>Select File → Open Folder.</li>
+<li>Select PythonProjects.</li>
+</ol>
+
+<h3>Step 3: Create Python file</h3>
+
+<p>Create a new file with the name:</p>
+
+<pre><code>HelloWorld.py</code></pre>
+
+<h3>Step 4: Write Python code</h3>
+
+<pre><code># First Python Program
+
+print("Hello World")
+
+print("Welcome to Python Programming")
+
+print("Python installation completed successfully")</code></pre>
+
+<h3>Step 5: Understand the program</h3>
+
+<table>
+<tr><th>Code</th><th>Explanation</th></tr>
+<tr><td># First Python Program</td><td>Comment. Python ignores this line during execution.</td></tr>
+<tr><td>print()</td><td>Built-in function used to display output.</td></tr>
+<tr><td>"Hello World"</td><td>String value that will be displayed.</td></tr>
+</table>
+
+<h3>Expected Output</h3>
+
+<pre><code>Hello World
+Welcome to Python Programming
+Python installation completed successfully</code></pre>
+
+<div class="success">
+Congratulations! You have successfully created your first Python program.
+</div>
+</section>
+
+<section id="execution">
+<h2>10. Execute Python Program</h2>
+
+<h3>Method A: Using Command Prompt</h3>
+
+<p>Open Command Prompt and navigate to the project folder.</p>
+
+<pre><code>cd C:\PythonProjects</code></pre>
+
+<p>Execute the program:</p>
+
+<pre><code>python HelloWorld.py</code></pre>
+
+<p>Alternative, using the Python launcher:</p>
+
+<pre><code>py HelloWorld.py</code></pre>
+
+<h3>Method B: Using VS Code Terminal</h3>
+
+<ol>
+<li>Open HelloWorld.py in VS Code.</li>
+<li>Select Terminal → New Terminal.</li>
+<li>Make sure the terminal is in the project directory.</li>
+<li>Execute the following command.</li>
+</ol>
+
+<pre><code>python HelloWorld.py</code></pre>
+
+<h3>Method C: Using VS Code Run Button</h3>
+
+<p>Open the Python file and click the Run Python File button at the top-right of the editor.</p>
+
+<p>VS Code will execute the file using the selected Python interpreter.</p>
+
+<h3>Understanding the execution process</h3>
+
+<div class="step">
+<strong>1. Source Code</strong>
+<p>HelloWorld.py contains Python statements.</p>
+</div>
+
+<div class="step">
+<strong>2. Python Interpreter</strong>
+<p>The interpreter reads and executes the Python statements.</p>
+</div>
+
+<div class="step">
+<strong>3. Output</strong>
+<p>The output is displayed in the terminal.</p>
+</div>
+
+</section>
+
+<section id="pythonconcepts">
+<h2>11. Important Python Concepts for Beginners</h2>
+
+<h3>Python file extension</h3>
+<pre><code>.py</code></pre>
+
+<h3>Python comments</h3>
+<pre><code># This is a single-line comment
+
+"""
+This is a
+multi-line string commonly used
+as a documentation string.
+"""</code></pre>
+
+<h3>Variables</h3>
+<pre><code>name = "Ashutosh"
+age = 30
+salary = 50000.50
+
+print(name)
+print(age)
+print(salary)</code></pre>
+
+<h3>Data Types</h3>
+
+<table>
+<tr><th>Data Type</th><th>Example</th></tr>
+<tr><td>int</td><td>age = 25</td></tr>
+<tr><td>float</td><td>salary = 45000.50</td></tr>
+<tr><td>str</td><td>name = "Python"</td></tr>
+<tr><td>bool</td><td>is_active = True</td></tr>
+<tr><td>list</td><td>numbers = [10,20,30]</td></tr>
+<tr><td>tuple</td><td>values = (10,20,30)</td></tr>
+<tr><td>dict</td><td>employee = {"id":101}</td></tr>
+<tr><td>set</td><td>numbers = {10,20,30}</td></tr>
+</table>
+
+<h3>Conditional statements</h3>
+
+<pre><code>age = 25
+
+if age >= 18:
+    print("Eligible to vote")
+else:
+    print("Not eligible to vote")</code></pre>
+
+<h3>Loops</h3>
+
+<pre><code>for i in range(1, 6):
+    print(i)</code></pre>
+
+<h3>Functions</h3>
+
+<pre><code>def add(a, b):
+    return a + b
+
+result = add(10, 20)
+
+print("Result:", result)</code></pre>
+
+<div class="note">
+Python uses indentation to define code blocks. Use consistent indentation, generally four spaces. Incorrect indentation can result in IndentationError.
+</div>
+</section>
+
+<section id="pip">
+<h2>12. Understanding pip and Installing Packages</h2>
+
+<p>pip is the standard package installer commonly used to install Python packages from the Python Package Index (PyPI).</p>
+
+<h3>Check pip installation</h3>
+
+<pre><code>python -m pip --version</code></pre>
+
+<h3>Upgrade pip</h3>
+
+<pre><code>python -m pip install --upgrade pip</code></pre>
+
+<h3>Install a package</h3>
+
+<p>Example: Install the requests library.</p>
+
+<pre><code>python -m pip install requests</code></pre>
+
+<h3>Verify package installation</h3>
+
+<pre><code>python -m pip show requests</code></pre>
+
+<h3>List installed packages</h3>
+
+<pre><code>python -m pip list</code></pre>
+
+<h3>Uninstall a package</h3>
+
+<pre><code>python -m pip uninstall requests</code></pre>
+
+<h3>Import a package in Python</h3>
+
+<pre><code>import requests
+
+response = requests.get("https://www.python.org")
+
+print("Status Code:", response.status_code)</code></pre>
+
+<div class="note">
+Using <code>python -m pip</code> instead of just <code>pip</code> helps ensure that packages are installed for the Python interpreter you are using.
+</div>
+</section>
+
+<section id="venv">
+<h2>13. Understanding Python Virtual Environment</h2>
+
+<p>A virtual environment provides an isolated Python environment for an individual project.</p>
+
+<h3>Why use virtual environments?</h3>
+
+<ul>
+<li>Different projects can use different package versions.</li>
+<li>Prevents conflicts between project dependencies.</li>
+<li>Keeps project dependencies separate from global Python packages.</li>
+<li>Makes project setup and maintenance easier.</li>
+</ul>
+
+<h3>Step 1: Create a project folder</h3>
+
+<pre><code>mkdir MyPythonProject
+
+cd MyPythonProject</code></pre>
+
+<h3>Step 2: Create virtual environment</h3>
+
+<pre><code>python -m venv .venv</code></pre>
+
+<h3>Step 3: Activate virtual environment on Windows</h3>
+
+<p>Command Prompt:</p>
+
+<pre><code>.venv\Scripts\activate.bat</code></pre>
+
+<p>PowerShell:</p>
+
+<pre><code>.\.venv\Scripts\Activate.ps1</code></pre>
+
+<h3>Step 4: Install package</h3>
+
+<pre><code>python -m pip install requests</code></pre>
+
+<h3>Step 5: Deactivate environment</h3>
+
+<pre><code>deactivate</code></pre>
+
+<h3>macOS / Linux commands</h3>
+
+<pre><code>python3 -m venv .venv
+
+source .venv/bin/activate
+
+python -m pip install requests
+
+deactivate</code></pre>
+
+<div class="warning">
+If PowerShell blocks the activation script, you can use Command Prompt activation instead. Alternatively, review your organization's PowerShell execution policy. Do not disable security controls globally just to activate a virtual environment.
+</div>
+
+<h3>Recommended project structure</h3>
+
+<pre><code>MyPythonProject/
+│
+├── .venv/
+│
+├── main.py
+│
+├── requirements.txt
+│
+└── README.md</code></pre>
+
+<h3>Save installed dependencies</h3>
+
+<pre><code>python -m pip freeze > requirements.txt</code></pre>
+
+<h3>Install dependencies in another environment</h3>
+
+<pre><code>python -m pip install -r requirements.txt</code></pre>
+</section>
+
+<section id="examples">
+<h2>14. Additional Python Sample Programs</h2>
+
+<h3>Example 1: Addition of two numbers</h3>
+
+<pre><code>num1 = 10
+num2 = 20
+
+result = num1 + num2
+
+print("Addition:", result)</code></pre>
+
+<p>Output:</p>
+<pre><code>Addition: 30</code></pre>
+
+<h3>Example 2: Accept input from user</h3>
+
+<pre><code>name = input("Enter your name: ")
+
+print("Welcome", name)</code></pre>
+
+<p>Output:</p>
+<pre><code>Enter your name: Ashutosh
+Welcome Ashutosh</code></pre>
+
+<h3>Example 3: Check even or odd</h3>
+
+<pre><code>number = int(input("Enter a number: "))
+
+if number % 2 == 0:
+    print("Even Number")
+else:
+    print("Odd Number")</code></pre>
+
+<h3>Example 4: Display numbers using a loop</h3>
+
+<pre><code>for number in range(1, 11):
+    print(number)</code></pre>
+
+<h3>Example 5: Create and invoke a function</h3>
+
+<pre><code>def greet(name):
+    print("Hello", name)
+
+greet("Python Developer")</code></pre>
+
+<h3>Example 6: Read and write a text file</h3>
+
+<pre><code># Write to file
+with open("sample.txt", "w", encoding="utf-8") as file:
+    file.write("Welcome to Python")
+
+# Read from file
+with open("sample.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+
+print(content)</code></pre>
+</section>
+
+<section id="errors">
+<h2>15. Common Python Installation and Execution Errors</h2>
+
+<table>
+<tr><th>Error</th><th>Possible Reason</th><th>Solution</th></tr>
+
+<tr>
+<td>Python is not recognized</td>
+<td>Python missing from PATH.</td>
+<td>Check PATH, install Python correctly and reopen terminal.</td>
+</tr>
+
+<tr>
+<td>python opens Microsoft Store</td>
+<td>Windows execution alias is intercepting the command.</td>
+<td>Check Manage App Execution Aliases and your Python installation.</td>
+</tr>
+
+<tr>
+<td>No module named requests</td>
+<td>Package not installed in the active interpreter.</td>
+<td>Run python -m pip install requests using the same interpreter.</td>
+</tr>
+
+<tr>
+<td>No module named pip</td>
+<td>pip is not installed or available.</td>
+<td>Try python -m ensurepip --upgrade and then verify pip.</td>
+</tr>
+
+<tr>
+<td>IndentationError</td>
+<td>Incorrect indentation.</td>
+<td>Use consistent four-space indentation.</td>
+</tr>
+
+<tr>
+<td>SyntaxError</td>
+<td>Invalid Python syntax.</td>
+<td>Check brackets, quotation marks and statement syntax.</td>
+</tr>
+
+<tr>
+<td>File not found</td>
+<td>Incorrect file location or working directory.</td>
+<td>Navigate to the folder containing the Python file.</td>
+</tr>
+
+<tr>
+<td>Permission denied</td>
+<td>Insufficient access rights or restricted folder.</td>
+<td>Use an accessible project directory and check permissions.</td>
+</tr>
+
+<tr>
+<td>pip installation fails</td>
+<td>Network, proxy, permissions or package compatibility problem.</td>
+<td>Check internet, proxy and package requirements. Use a virtual environment.</td>
+</tr>
+
+<tr>
+<td>Wrong Python version</td>
+<td>Multiple Python installations.</td>
+<td>Check sys.executable, where python and py --list where supported.</td>
+</tr>
+</table>
+
+<h3>Useful troubleshooting commands</h3>
+
+<pre><code>python --version
+
+py --version
+
+where python
+
+where py
+
+python -m pip --version
+
+python -c "import sys; print(sys.executable)"
+
+python -c "import sys; print(sys.path)"
+
+python -m ensurepip --upgrade</code></pre>
+
+<h3>PowerShell activation issue</h3>
+
+<p>If you receive an error similar to:</p>
+
+<pre><code>running scripts is disabled on this system</code></pre>
+
+<p>Try activating the virtual environment from Command Prompt instead:</p>
+
+<pre><code>.venv\Scripts\activate.bat</code></pre>
+
+<p>This avoids changing the PowerShell execution policy.</p>
+
+<h3>Important troubleshooting recommendation</h3>
+
+<p>If multiple Python installations exist, first identify the exact interpreter being used. Use the following command:</p>
+
+<pre><code>python -c "import sys; print(sys.executable)"</code></pre>
+
+<p>Then install packages using that interpreter's pip:</p>
+
+<pre><code>python -m pip install package_name</code></pre>
+</section>
+
+<section id="checklist">
+<h2>16. Final Python Installation Checklist</h2>
+
+<p>Use the following checklist to confirm that your Python development environment is ready.</p>
+
+<div class="checklist" id="checks">
+    <label><input type="checkbox"> Downloaded Python from the official website.</label>
+    <label><input type="checkbox"> Successfully installed Python.</label>
+    <label><input type="checkbox"> Configured PATH or confirmed Python launcher access.</label>
+    <label><input type="checkbox"> Reopened Command Prompt / Terminal.</label>
+    <label><input type="checkbox"> Successfully executed python --version.</label>
+    <label><input type="checkbox"> Verified Python installation location.</label>
+    <label><input type="checkbox"> Verified pip installation.</label>
+    <label><input type="checkbox"> Installed Visual Studio Code.</label>
+    <label><input type="checkbox"> Installed Python extension in VS Code.</label>
+    <label><input type="checkbox"> Selected the correct Python interpreter.</label>
+    <label><input type="checkbox"> Created HelloWorld.py.</label>
+    <label><input type="checkbox"> Successfully executed HelloWorld.py.</label>
+    <label><input type="checkbox"> Understood how to create virtual environments.</label>
+</div>
+
+<p id="progress">Completed: 0 / 13</p>
+
+<div style="background:#e2e8f0;height:12px;border-radius:10px;overflow:hidden">
+    <div id="progressBar" style="height:12px;width:0%;background:#16a34a;transition:width .3s"></div>
+</div>
+
+<div class="success">
+<strong>Final Result:</strong> Once all the required installation and verification steps are complete, your computer is ready for Python programming.
+</div>
+</section>
+
+<section id="resources">
+<h2>17. Official Python Learning Resources</h2>
+
+<div class="step">
+<strong>Python Official Website</strong>
+<p><a href="https://www.python.org/" target="_blank">https://www.python.org/</a></p>
+</div>
+
+<div class="step">
+<strong>Python Download</strong>
+<p><a href="https://www.python.org/downloads/" target="_blank">https://www.python.org/downloads/</a></p>
+</div>
+
+<div class="step">
+<strong>Python Official Documentation</strong>
+<p><a href="https://docs.python.org/3/" target="_blank">https://docs.python.org/3/</a></p>
+</div>
+
+<div class="step">
+<strong>Python Beginner Tutorial</strong>
+<p><a href="https://docs.python.org/3/tutorial/" target="_blank">https://docs.python.org/3/tutorial/</a></p>
+</div>
+
+<div class="step">
+<strong>Python Package Index (PyPI)</strong>
+<p><a href="https://pypi.org/" target="_blank">https://pypi.org/</a></p>
+</div>
+
+<div class="step">
+<strong>Python Packaging Guide</strong>
+<p><a href="https://packaging.python.org/" target="_blank">https://packaging.python.org/</a></p>
+</div>
+
+<div class="step">
+<strong>VS Code Python Documentation</strong>
+<p><a href="https://code.visualstudio.com/docs/python/python-tutorial" target="_blank">https://code.visualstudio.com/docs/python/python-tutorial</a></p>
+</div>
+
+<div class="step">
+<strong>Python on Windows</strong>
+<p><a href="https://docs.python.org/3/using/windows.html" target="_blank">https://docs.python.org/3/using/windows.html</a></p>
+</div>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+    <h3 style="color:white">Python Installation & Configuration Guide</h3>
+    <p>Designed for Beginners | Learn Python Programming Step by Step</p>
+    <p>Created by Ashutosh Pujari</p>
+    <p><a href="https://www.ashutoshpujari.com/" target="_blank">www.ashutoshpujari.com</a></p>
+</footer>
+
+<script>
+
+// Copy individual code examples
+document.querySelectorAll("pre").forEach(function(block) {
+    const btn = document.createElement("button");
+    btn.innerText = "Copy";
+    btn.className = "copy";
+
+    btn.addEventListener("click", async function() {
+        const code = block.querySelector("code");
+        try {
+            await navigator.clipboard.writeText(code.innerText);
+            btn.innerText = "Copied!";
+        } catch (error) {
+            const area = document.createElement("textarea");
+            area.value = code.innerText;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+            btn.innerText = "Copied!";
+        }
+
+        setTimeout(function() {
+            btn.innerText = "Copy";
+        }, 1500);
+    });
+
+    block.appendChild(btn);
+});
+
+// Search topics
+function searchTopics() {
+    const query = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll("#navigation a").forEach(function(link) {
+        link.style.display =
+            link.innerText.toLowerCase().includes(query)
+            ? "block" : "none";
+    });
+
+    document.querySelectorAll("main section").forEach(function(section) {
+        const match = section.innerText.toLowerCase().includes(query);
+        section.style.display = query === "" || match ? "block" : "none";
+    });
+}
+
+// Expand sections
+function expandAll() {
+    document.querySelectorAll("main section").forEach(function(section) {
+        section.style.display = "block";
+    });
+    document.getElementById("search").value = "";
+    searchTopics();
+}
+
+// Collapse sections
+function collapseAll() {
+    document.querySelectorAll("main section").forEach(function(section, index) {
+        section.style.display = index === 0 ? "block" : "none";
+    });
+    document.getElementById("search").value = "";
+    document.querySelectorAll("#navigation a").forEach(a => a.style.display = "block");
+}
+
+// Share guide
+async function shareGuide() {
+    const shareData = {
+        title: "Python Installation and Configuration Guide",
+        text: "Complete beginner's guide to installing and configuring Python."
+    };
+
+    if (navigator.share) {
+        try {
+            await navigator.share(shareData);
+        } catch(error) {
+            console.log("Sharing cancelled.");
+        }
+    } else {
+        try {
+            await navigator.clipboard.writeText(
+                window.location.href
+            );
+            alert("Page link copied!");
+        } catch(error) {
+            alert("Copy the page URL from your browser address bar.");
+        }
+    }
+}
+
+// Installation checklist progress
+const checks = document.querySelectorAll("#checks input");
+
+function updateProgress() {
+    const completed = [...checks].filter(item => item.checked).length;
+    const total = checks.length;
+    const percentage = (completed / total) * 100;
+
+    document.getElementById("progress").innerText =
+        "Completed: " + completed + " / " + total;
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+}
+
+checks.forEach(function(item) {
+    item.addEventListener("change", updateProgress);
+});
+
+// Print styling
+const printStyle = document.createElement("style");
+printStyle.innerHTML = `
+@media print {
+    body {background:white;color:black}
+    .toolbar,.sidebar,.copy {display:none!important}
+    .layout {display:block;margin:0;padding:0}
+    section {
+        box-shadow:none;
+        border:1px solid #ddd;
+        break-inside:avoid;
+    }
+    pre {white-space:pre-wrap;overflow-wrap:anywhere}
+    a {color:black;text-decoration:none}
+    header {background:#173b78!important;print-color-adjust:exact}
+    footer {print-color-adjust:exact}
+}
+`;
+document.head.appendChild(printStyle);
+
+</script>
+
+</body>
+</html>
