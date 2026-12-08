@@ -1,0 +1,1382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Kubernetes Tutorial | Learn Kubernetes</title>
+<meta name="description" content="Learn Kubernetes from beginner to advanced with Docker, architecture, Pods, Deployments, Services, YAML, kubectl, Helm and practical examples.">
+<meta name="keywords" content="Kubernetes tutorial, Docker, DevOps, kubectl, Kubernetes architecture, Pods, Deployments">
+<meta property="og:title" content="Complete Kubernetes Learning Hub">
+<meta property="og:description" content="Interactive Kubernetes tutorial with examples, commands and quizzes.">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-334DZV34L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-334DZV34L8');
+</script>
+
+<style>
+:root {
+ --primary:#2563eb;
+ --secondary:#0f172a;
+ --bg:#f1f5f9;
+ --card:#ffffff;
+ --text:#1e293b;
+ --muted:#64748b;
+ --border:#e2e8f0;
+ --code:#0b1220;
+}
+.dark {
+ --bg:#0f172a;
+ --card:#1e293b;
+ --text:#f1f5f9;
+ --muted:#cbd5e1;
+ --border:#334155;
+ --secondary:#020617;
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ font-family:Arial, sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.65;
+}
+header {
+ background:linear-gradient(120deg,#0f172a,#1d4ed8);
+ color:white;
+ padding:25px 5%;
+}
+header h1 {margin:0;font-size:30px}
+header p {margin:5px 0}
+.header-actions {margin-top:15px;display:flex;gap:10px;flex-wrap:wrap}
+button,.action {
+ border:0;
+ padding:10px 15px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button {background:var(--primary);color:white}
+button:hover {opacity:.85}
+.layout {
+ display:grid;
+ grid-template-columns:280px 1fr;
+ gap:20px;
+ padding:20px;
+ max-width:1600px;
+ margin:auto;
+}
+.sidebar {
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:15px;
+ height:calc(100vh - 40px);
+ position:sticky;
+ top:10px;
+ overflow-y:auto;
+}
+.sidebar input {
+ width:100%;
+ padding:11px;
+ border:1px solid var(--border);
+ border-radius:7px;
+ background:var(--bg);
+ color:var(--text);
+ margin-bottom:12px;
+}
+.nav-group {margin-bottom:15px}
+.nav-group h3 {
+ font-size:13px;
+ color:var(--primary);
+ text-transform:uppercase;
+ margin:12px 5px 5px;
+}
+.nav-item {
+ display:block;
+ width:100%;
+ text-align:left;
+ background:transparent;
+ color:var(--text);
+ padding:8px;
+ font-weight:normal;
+ border-radius:5px;
+}
+.nav-item:hover,.nav-item.active {
+ background:#dbeafe;
+ color:#1d4ed8;
+}
+.dark .nav-item:hover,.dark .nav-item.active {
+ background:#334155;color:#93c5fd;
+}
+main {min-width:0}
+.card {
+ background:var(--card);
+ border:1px solid var(--border);
+ padding:25px;
+ border-radius:12px;
+ margin-bottom:20px;
+ box-shadow:0 3px 12px rgba(0,0,0,.04);
+}
+h2 {color:var(--primary);margin-top:0}
+h3 {margin-top:22px}
+p {margin:10px 0}
+.info {
+ background:#eff6ff;
+ border-left:4px solid #2563eb;
+ padding:12px;
+ border-radius:5px;
+ margin:15px 0;
+}
+.dark .info {background:#172554}
+.warning {
+ background:#fff7ed;
+ border-left:4px solid #f97316;
+ padding:12px;
+ margin:15px 0;
+}
+.dark .warning {background:#431407}
+pre {
+ background:var(--code);
+ color:#d1fae5;
+ padding:17px;
+ border-radius:8px;
+ overflow-x:auto;
+ font-size:13px;
+ position:relative;
+ white-space:pre;
+}
+code {font-family:Consolas,monospace}
+.code-copy {
+ margin-top:5px;
+ font-size:12px;
+ padding:7px 12px;
+}
+table {width:100%;border-collapse:collapse;margin:15px 0}
+td,th {
+ border:1px solid var(--border);
+ padding:10px;
+ text-align:left;
+}
+th {background:var(--bg)}
+.progress-wrap {
+ background:#cbd5e1;
+ height:9px;
+ border-radius:20px;
+ overflow:hidden;
+ margin:10px 0;
+}
+.progress-bar {
+ background:#22c55e;
+ height:100%;
+ width:0%;
+}
+.topic-footer {
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:30px;
+ flex-wrap:wrap;
+}
+.topic-footer button:disabled {opacity:.4;cursor:not-allowed}
+.badge {
+ display:inline-block;
+ padding:4px 9px;
+ background:#dbeafe;
+ color:#1d4ed8;
+ border-radius:20px;
+ font-size:12px;
+}
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+}
+.small-card {
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:9px;
+ background:var(--bg);
+}
+.quiz-option {
+ display:block;
+ width:100%;
+ text-align:left;
+ margin:8px 0;
+ background:var(--bg);
+ border:1px solid var(--border);
+ color:var(--text);
+}
+.quiz-option.selected {border:2px solid var(--primary)}
+footer {
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+}
+a {color:var(--primary)}
+.hidden {display:none!important}
+@media(max-width:800px) {
+ .layout {grid-template-columns:1fr;padding:10px}
+ .sidebar {height:auto;position:relative;top:0}
+ header h1 {font-size:23px}
+ .card {padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>☸ Kubernetes Learning Hub</h1>
+ <p>Learn Kubernetes from Beginner to Advanced – With Docker, Examples and Practical Exercises</p>
+ <div class="header-actions">
+  <button onclick="showHome()">Home</button>
+  <button onclick="toggleTheme()">🌙 Theme</button>
+  <button onclick="showQuiz()">📝 Take Quiz</button>
+  <button onclick="window.print()">Print Tutorial</button>
+ </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+ <h3>📚 Learning Navigation</h3>
+ <div class="progress-wrap">
+  <div class="progress-bar" id="progressBar"></div>
+ </div>
+ <small id="progressText">0% completed</small>
+
+ <input id="search" placeholder="Search topics..."
+ oninput="filterTopics()">
+
+ <div id="navigation"></div>
+</aside>
+
+<main>
+ <div id="content"></div>
+</main>
+
+</div>
+
+<footer>
+ Kubernetes Learning Hub | Interactive Technology Tutorial
+ <br>
+ Official Website:
+ <a href="https://kubernetes.io/" target="_blank">Kubernetes.io</a>
+</footer>
+
+<script>
+
+const sections = [
+{
+ category:"01. Fundamentals",
+ topics:[
+ {
+ title:"Introduction to Kubernetes",
+ level:"Beginner",
+ body:`
+ <h3>What is Kubernetes?</h3>
+ <p>Kubernetes (K8s) is an open-source container orchestration platform.
+ It automates deployment, scaling and management of containerized applications.</p>
+
+ <h3>Why Kubernetes?</h3>
+ <ul>
+ <li>Automated application deployment.</li>
+ <li>Container orchestration.</li>
+ <li>Application scaling.</li>
+ <li>Load balancing.</li>
+ <li>Self-healing applications.</li>
+ <li>Rolling updates and rollbacks.</li>
+ <li>Service discovery.</li>
+ </ul>
+
+ <div class="info"><b>Example:</b> Suppose you have a Spring Boot application.
+ You want to run 10 instances of the application. Kubernetes can manage
+ these instances and maintain the desired number of running replicas.</div>
+
+ <h3>Where is Kubernetes used?</h3>
+ <ul>
+ <li>Microservices architecture.</li>
+ <li>Cloud-native applications.</li>
+ <li>Enterprise applications.</li>
+ <li>Continuous Integration and Continuous Deployment.</li>
+ </ul>
+ `
+ },
+ {
+ title:"Docker Fundamentals",
+ level:"Beginner",
+ body:`
+ <h3>What is Docker?</h3>
+ <p>Docker is a platform used to package applications and their dependencies
+ into containers.</p>
+ <h3>Important Docker concepts</h3>
+ <ul>
+ <li><b>Image:</b> A template used to create containers.</li>
+ <li><b>Container:</b> A running instance of an image.</li>
+ <li><b>Dockerfile:</b> Instructions for building an image.</li>
+ <li><b>Docker Hub:</b> Registry for sharing container images.</li>
+ <li><b>Docker Engine:</b> Runs and manages containers.</li>
+ </ul>
+ <h3>Useful Docker commands</h3>
+ <pre>docker --version
+docker pull nginx
+docker images
+docker run -d -p 8080:80 nginx
+docker ps
+docker stop CONTAINER_ID
+docker rm CONTAINER_ID</pre>
+ <div class="info">Docker creates and runs containers.
+ Kubernetes orchestrates containers across a cluster. Kubernetes can
+ work with container runtimes such as containerd and CRI-O; Docker Engine
+ is not directly used as its runtime in modern Kubernetes.</div>
+ `
+ },
+ {
+ title:"Docker vs Kubernetes",
+ level:"Beginner",
+ body:`
+ <h3>Difference between Docker and Kubernetes</h3>
+ <table>
+ <tr><th>Docker</th><th>Kubernetes</th></tr>
+ <tr><td>Container platform</td><td>Container orchestration platform</td></tr>
+ <tr><td>Builds container images</td><td>Deploys and manages workloads</td></tr>
+ <tr><td>Runs containers</td><td>Schedules containers across nodes</td></tr>
+ <tr><td>Docker Compose manages multi-container applications on a host</td><td>Manages applications across a cluster</td></tr>
+ <tr><td>Provides image building and container tooling</td><td>Provides scaling, recovery and service discovery</td></tr>
+ </table>
+ <h3>Typical workflow</h3>
+ <pre>Application Source Code
+        |
+        v
+     Dockerfile
+        |
+        v
+  Build Docker Image
+        |
+        v
+ Push Image to Registry
+        |
+        v
+ Kubernetes Deployment
+        |
+        v
+ Kubernetes Pods
+        |
+        v
+ Running Application</pre>
+ `
+ },
+ {
+ title:"Kubernetes Installation",
+ level:"Beginner",
+ body:`
+ <h3>Installation options</h3>
+ <ul>
+ <li>Minikube – Local Kubernetes cluster.</li>
+ <li>Kind – Kubernetes running inside Docker containers.</li>
+ <li>Docker Desktop – Kubernetes option in supported installations.</li>
+ <li>Managed Kubernetes – EKS, AKS and GKE.</li>
+ </ul>
+ <h3>Install Minikube</h3>
+ <p>Install kubectl, Minikube and a supported container runtime.</p>
+ <pre>minikube start
+kubectl version --client
+kubectl cluster-info
+kubectl get nodes
+minikube status</pre>
+ <h3>Official installation resources</h3>
+ <p><a href="https://minikube.sigs.k8s.io/docs/start/" target="_blank">Minikube Installation Guide</a></p>
+ <p><a href="https://kubernetes.io/docs/tasks/tools/" target="_blank">kubectl Installation Guide</a></p>
+ `
+ }
+ ]
+},
+{
+ category:"02. Kubernetes Architecture",
+ topics:[
+ {
+ title:"Kubernetes Architecture",
+ level:"Beginner",
+ body:`
+ <h3>Architecture Overview</h3>
+ <p>Kubernetes architecture consists of a Control Plane and Worker Nodes.</p>
+ <pre>
+          KUBERNETES CLUSTER
+                  |
+       +----------------------+
+       |     CONTROL PLANE    |
+       |                      |
+       | API Server           |
+       | Scheduler            |
+       | Controller Manager   |
+       | etcd                 |
+       +----------------------+
+                  |
+          Worker Nodes
+       +----------------------+
+       | Kubelet              |
+       | Kube Proxy           |
+       | Container Runtime    |
+       |                      |
+       | Pods                 |
+       |   |                  |
+       | Containers           |
+       +----------------------+
+ </pre>
+ <h3>Control Plane Components</h3>
+ <ul>
+ <li><b>API Server:</b> Entry point for Kubernetes API requests.</li>
+ <li><b>etcd:</b> Stores cluster state and configuration.</li>
+ <li><b>Scheduler:</b> Selects suitable worker nodes for Pods.</li>
+ <li><b>Controller Manager:</b> Runs controllers to maintain desired state.</li>
+ <li><b>Cloud Controller Manager:</b> Integrates with cloud provider APIs where applicable.</li>
+ </ul>
+ <h3>Worker Node Components</h3>
+ <ul>
+ <li><b>Kubelet:</b> Ensures Pods are running as specified.</li>
+ <li><b>Kube Proxy:</b> Implements Service networking rules where used.</li>
+ <li><b>Container Runtime:</b> Runs containers.</li>
+ </ul>
+ `
+ },
+ {
+ title:"Kubernetes Cluster",
+ level:"Beginner",
+ body:`
+ <p>A Kubernetes cluster is a collection of machines working together to
+ run containerized applications.</p>
+ <h3>Types of nodes</h3>
+ <ul>
+ <li>Control Plane Node.</li>
+ <li>Worker Node.</li>
+ </ul>
+ <h3>Useful commands</h3>
+ <pre>kubectl cluster-info
+kubectl get nodes
+kubectl describe node NODE_NAME
+kubectl get nodes -o wide</pre>
+ `
+ },
+ {
+ title:"Kubernetes API Server",
+ level:"Intermediate",
+ body:`
+ <p>The API Server is the central communication point of Kubernetes.
+ kubectl, controllers and other components interact with the cluster
+ through its API.</p>
+ <h3>Example</h3>
+ <pre>kubectl get pods
+kubectl get deployments
+kubectl get services</pre>
+ <p>These commands send API requests to the Kubernetes API Server.</p>
+ `
+ }
+ ]
+},
+{
+ category:"03. Kubernetes Workloads",
+ topics:[
+ {
+ title:"Pods",
+ level:"Beginner",
+ body:`
+ <h3>What is a Pod?</h3>
+ <p>A Pod is the smallest deployable unit in Kubernetes.
+ It contains one or more containers that share networking and may share storage.</p>
+ <h3>Create a Pod using YAML</h3>
+ <pre>apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+    ports:
+    - containerPort: 80</pre>
+ <h3>Deploy Pod</h3>
+ <pre>kubectl apply -f pod.yaml
+kubectl get pods
+kubectl describe pod nginx-pod
+kubectl logs nginx-pod
+kubectl delete pod nginx-pod</pre>
+ <div class="info">In production, Pods are usually managed through Deployments
+ or other workload controllers rather than created individually.</div>
+ `
+ },
+ {
+ title:"ReplicaSet",
+ level:"Intermediate",
+ body:`
+ <p>ReplicaSet ensures that a specified number of identical Pod replicas
+ are running.</p>
+ <pre>apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: nginx-replicaset
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest</pre>
+ <h3>Commands</h3>
+ <pre>kubectl get replicasets
+kubectl describe rs nginx-replicaset</pre>
+ `
+ },
+ {
+ title:"Deployments",
+ level:"Beginner",
+ body:`
+ <h3>What is Deployment?</h3>
+ <p>Deployment manages ReplicaSets and provides declarative application
+ updates and rollbacks.</p>
+ <h3>Deployment YAML</h3>
+ <pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80</pre>
+ <h3>Commands</h3>
+ <pre>kubectl apply -f deployment.yaml
+kubectl get deployments
+kubectl get pods
+kubectl scale deployment nginx-deployment --replicas=5
+kubectl rollout status deployment/nginx-deployment
+kubectl rollout history deployment/nginx-deployment
+kubectl rollout undo deployment/nginx-deployment</pre>
+ `
+ },
+ {
+ title:"StatefulSets and DaemonSets",
+ level:"Advanced",
+ body:`
+ <h3>StatefulSet</h3>
+ <p>Used for stateful applications that require stable identities and
+ persistent storage, such as database clusters.</p>
+ <h3>DaemonSet</h3>
+ <p>Ensures that a Pod runs on each eligible node, often for logging,
+ monitoring and networking agents.</p>
+ <pre>kubectl get statefulsets
+kubectl get daemonsets</pre>
+ `
+ },
+ {
+ title:"Jobs and CronJobs",
+ level:"Intermediate",
+ body:`
+ <h3>Job</h3>
+ <p>Runs a task until it completes successfully.</p>
+ <h3>CronJob</h3>
+ <p>Schedules recurring tasks using cron expressions.</p>
+ <pre>apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sample-cron
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: hello
+            image: busybox:1.36
+            command: ["sh", "-c", "echo Hello Kubernetes"]
+          restartPolicy: OnFailure</pre>
+ <pre>kubectl get jobs
+kubectl get cronjobs</pre>
+ `
+ }
+ ]
+},
+{
+ category:"04. Networking",
+ topics:[
+ {
+ title:"Kubernetes Services",
+ level:"Beginner",
+ body:`
+ <p>A Service provides a stable network endpoint to access a set of Pods.</p>
+ <h3>Types</h3>
+ <ul>
+ <li>ClusterIP – Internal cluster access.</li>
+ <li>NodePort – Exposes a port on cluster nodes.</li>
+ <li>LoadBalancer – Uses an external load balancer where supported.</li>
+ <li>ExternalName – Maps a Service to an external DNS name.</li>
+ </ul>
+ <h3>Service YAML</h3>
+ <pre>apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  type: NodePort
+  selector:
+    app: nginx
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30080</pre>
+ <pre>kubectl apply -f service.yaml
+kubectl get services
+kubectl describe service nginx-service</pre>
+ `
+ },
+ {
+ title:"Ingress",
+ level:"Intermediate",
+ body:`
+ <p>Ingress manages HTTP and HTTPS access to Services using host and
+ path-based routing. An Ingress controller must be installed.</p>
+ <pre>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+spec:
+  rules:
+  - host: app.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx-service
+            port:
+              number: 80</pre>
+ <p><a href="https://kubernetes.io/docs/concepts/services-networking/ingress/" target="_blank">Official Ingress Documentation</a></p>
+ `
+ },
+ {
+ title:"Kubernetes Networking and DNS",
+ level:"Advanced",
+ body:`
+ <p>Kubernetes networking enables communication between Pods, Services
+ and external systems.</p>
+ <ul>
+ <li>Pod-to-Pod communication.</li>
+ <li>Service discovery.</li>
+ <li>Cluster DNS.</li>
+ <li>Network Policies.</li>
+ </ul>
+ <pre>kubectl get services
+kubectl get endpoints
+kubectl get networkpolicies
+kubectl get pods -n kube-system</pre>
+ <p>CoreDNS commonly provides DNS-based service discovery.</p>
+ `
+ }
+ ]
+},
+{
+ category:"05. Configuration and Storage",
+ topics:[
+ {
+ title:"ConfigMaps",
+ level:"Intermediate",
+ body:`
+ <p>ConfigMaps store non-confidential configuration separately from
+ container images.</p>
+ <pre>apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APP_ENV: production
+  APP_MESSAGE: Hello Kubernetes</pre>
+ <pre>kubectl apply -f configmap.yaml
+kubectl get configmaps
+kubectl describe configmap app-config</pre>
+ `
+ },
+ {
+ title:"Secrets",
+ level:"Intermediate",
+ body:`
+ <p>Secrets store sensitive configuration such as passwords and tokens.</p>
+ <pre>kubectl create secret generic db-secret \\
+  --from-literal=username=admin \\
+  --from-literal=password=change-me
+
+kubectl get secrets</pre>
+ <div class="warning">Base64 encoding is not encryption. Configure
+ encryption at rest, restrict RBAC access and avoid committing secrets
+ to source control.</div>
+ `
+ },
+ {
+ title:"Volumes and Persistent Volumes",
+ level:"Intermediate",
+ body:`
+ <h3>Storage concepts</h3>
+ <ul>
+ <li>Volume – Storage available to containers in a Pod.</li>
+ <li>PersistentVolume (PV) – Cluster storage resource.</li>
+ <li>PersistentVolumeClaim (PVC) – Request for storage.</li>
+ <li>StorageClass – Defines dynamic storage provisioning.</li>
+ </ul>
+ <pre>apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-storage
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi</pre>
+ <pre>kubectl get pv
+kubectl get pvc
+kubectl get storageclass</pre>
+ `
+ },
+ {
+ title:"Namespaces",
+ level:"Intermediate",
+ body:`
+ <p>Namespaces logically separate resources within a Kubernetes cluster.</p>
+ <pre>kubectl get namespaces
+kubectl create namespace development
+kubectl get pods -n development
+kubectl config set-context --current --namespace=development</pre>
+ <p>Common namespaces include default, kube-system and kube-public.</p>
+ `
+ }
+ ]
+},
+{
+ category:"06. Security and Operations",
+ topics:[
+ {
+ title:"RBAC and Service Accounts",
+ level:"Advanced",
+ body:`
+ <p>Role-Based Access Control controls who can perform which actions
+ on Kubernetes resources.</p>
+ <ul>
+ <li>Role – Permissions within a namespace.</li>
+ <li>ClusterRole – Cluster-wide or reusable permissions.</li>
+ <li>RoleBinding – Associates a Role with subjects.</li>
+ <li>ClusterRoleBinding – Associates a ClusterRole with subjects.</li>
+ </ul>
+ <pre>kubectl get roles
+kubectl get rolebindings
+kubectl get clusterroles
+kubectl get serviceaccounts</pre>
+ `
+ },
+ {
+ title:"Health Checks and Probes",
+ level:"Advanced",
+ body:`
+ <p>Kubernetes supports three important container probes.</p>
+ <ul>
+ <li>Liveness Probe – Detects containers that need restarting.</li>
+ <li>Readiness Probe – Determines whether a Pod should receive traffic.</li>
+ <li>Startup Probe – Allows slow-starting applications time to initialize.</li>
+ </ul>
+ <pre>livenessProbe:
+  httpGet:
+    path: /actuator/health
+    port: 8080
+  initialDelaySeconds: 30
+  periodSeconds: 10
+
+readinessProbe:
+  httpGet:
+    path: /actuator/health
+    port: 8080
+  periodSeconds: 5</pre>
+ <p>For Spring Boot, configure Spring Boot Actuator health endpoints
+ and secure them appropriately.</p>
+ `
+ },
+ {
+ title:"Resource Management and Autoscaling",
+ level:"Advanced",
+ body:`
+ <h3>CPU and memory resources</h3>
+ <pre>resources:
+  requests:
+    memory: "256Mi"
+    cpu: "250m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"</pre>
+ <h3>Horizontal Pod Autoscaler</h3>
+ <pre>kubectl autoscale deployment nginx-deployment \\
+  --cpu-percent=70 --min=2 --max=10
+
+kubectl get hpa</pre>
+ <p>Metrics Server or another supported metrics API provider is required
+ for CPU-based HPA metrics.</p>
+ `
+ },
+ {
+ title:"Monitoring and Logging",
+ level:"Advanced",
+ body:`
+ <h3>Monitoring tools</h3>
+ <ul>
+ <li>Prometheus – Metrics collection.</li>
+ <li>Grafana – Dashboards and visualization.</li>
+ <li>Alertmanager – Alert management.</li>
+ <li>Metrics Server – Resource metrics.</li>
+ </ul>
+ <h3>Logging tools</h3>
+ <ul>
+ <li>Fluent Bit.</li>
+ <li>Elasticsearch.</li>
+ <li>OpenSearch.</li>
+ <li>Loki.</li>
+ </ul>
+ <pre>kubectl logs POD_NAME
+kubectl logs POD_NAME --previous
+kubectl top nodes
+kubectl top pods</pre>
+ `
+ },
+ {
+ title:"Troubleshooting",
+ level:"Advanced",
+ body:`
+ <h3>Common Pod states</h3>
+ <ul>
+ <li>Pending – Pod has not been scheduled or is waiting for resources.</li>
+ <li>ImagePullBackOff – Image download failed.</li>
+ <li>CrashLoopBackOff – Container repeatedly crashes.</li>
+ <li>Running – Pod is running, but application readiness still matters.</li>
+ </ul>
+ <h3>Useful commands</h3>
+ <pre>kubectl get pods -A
+kubectl describe pod POD_NAME
+kubectl logs POD_NAME
+kubectl logs POD_NAME --previous
+kubectl get events --sort-by=.metadata.creationTimestamp
+kubectl describe node NODE_NAME
+kubectl get deployments
+kubectl rollout status deployment/APP_NAME</pre>
+ `
+ }
+ ]
+},
+{
+ category:"07. Advanced DevOps",
+ topics:[
+ {
+ title:"Helm",
+ level:"Advanced",
+ body:`
+ <p>Helm is a package manager for Kubernetes. It uses charts to define,
+ install and upgrade Kubernetes applications.</p>
+ <h3>Useful commands</h3>
+ <pre>helm version
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo update
+helm search repo nginx
+helm install my-nginx bitnami/nginx
+helm list
+helm upgrade my-nginx bitnami/nginx
+helm uninstall my-nginx</pre>
+ <p><a href="https://helm.sh/docs/" target="_blank">Official Helm Documentation</a></p>
+ `
+ },
+ {
+ title:"Kubernetes and CI/CD",
+ level:"Advanced",
+ body:`
+ <p>CI/CD pipelines automate application build, test, container image
+ creation and Kubernetes deployment.</p>
+ <h3>Typical pipeline</h3>
+ <pre>Developer commits code
+        |
+        v
+ Git Repository
+        |
+        v
+ Build Application
+        |
+        v
+ Run Unit Tests
+        |
+        v
+ Build Docker Image
+        |
+        v
+ Push to Container Registry
+        |
+        v
+ Deploy to Kubernetes
+        |
+        v
+ Verify Deployment</pre>
+ <h3>Popular tools</h3>
+ <ul>
+ <li>Jenkins</li>
+ <li>GitHub Actions</li>
+ <li>GitLab CI/CD</li>
+ <li>Argo CD</li>
+ <li>Tekton</li>
+ </ul>
+ `
+ },
+ {
+ title:"Kubernetes Cloud Services",
+ level:"Advanced",
+ body:`
+ <table>
+ <tr><th>Cloud Provider</th><th>Kubernetes Service</th></tr>
+ <tr><td>AWS</td><td>Amazon EKS</td></tr>
+ <tr><td>Microsoft Azure</td><td>Azure Kubernetes Service (AKS)</td></tr>
+ <tr><td>Google Cloud</td><td>Google Kubernetes Engine (GKE)</td></tr>
+ </table>
+ <p>Managed Kubernetes services simplify cluster provisioning,
+ upgrades and integration with cloud infrastructure.</p>
+ <p><a href="https://aws.amazon.com/eks/" target="_blank">AWS EKS</a></p>
+ <p><a href="https://azure.microsoft.com/products/kubernetes-service" target="_blank">Azure AKS</a></p>
+ <p><a href="https://cloud.google.com/kubernetes-engine" target="_blank">Google GKE</a></p>
+ `
+ },
+ {
+ title:"Kubernetes Best Practices",
+ level:"Advanced",
+ body:`
+ <ul>
+ <li>Use specific, maintained container image versions.</li>
+ <li>Use resource requests and limits.</li>
+ <li>Configure readiness and liveness probes.</li>
+ <li>Use namespaces to organize workloads.</li>
+ <li>Apply least-privilege RBAC.</li>
+ <li>Protect credentials using Secrets and external secret management.</li>
+ <li>Use Network Policies where appropriate.</li>
+ <li>Configure monitoring and centralized logging.</li>
+ <li>Use rolling updates and test rollbacks.</li>
+ <li>Keep Kubernetes and container images updated.</li>
+ <li>Use automated backup and recovery strategies.</li>
+ </ul>
+ `
+ }
+ ]
+},
+{
+ category:"08. Practical Projects",
+ topics:[
+ {
+ title:"Project 1 - Deploy Nginx",
+ level:"Beginner",
+ body:`
+ <h3>Objective</h3>
+ <p>Deploy an Nginx web server on Kubernetes.</p>
+ <h3>Step 1: Start cluster</h3>
+ <pre>minikube start</pre>
+ <h3>Step 2: Create deployment</h3>
+ <pre>kubectl create deployment nginx-app --image=nginx</pre>
+ <h3>Step 3: Expose application</h3>
+ <pre>kubectl expose deployment nginx-app --type=NodePort --port=80</pre>
+ <h3>Step 4: Verify</h3>
+ <pre>kubectl get deployments
+kubectl get pods
+kubectl get services</pre>
+ <h3>Step 5: Access</h3>
+ <pre>minikube service nginx-app</pre>
+ <div class="info">Expected result: The Nginx welcome page should be
+ accessible through the Minikube service URL.</div>
+ `
+ },
+ {
+ title:"Project 2 - Deploy Spring Boot Application",
+ level:"Intermediate",
+ body:`
+ <h3>Objective</h3>
+ <p>Deploy a Java Spring Boot REST API using Docker and Kubernetes.</p>
+ <h3>Step 1: Sample Spring Boot application</h3>
+ <pre>@RestController
+public class HelloController {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello from Kubernetes!";
+    }
+}</pre>
+
+ <h3>Step 2: Create Dockerfile</h3>
+ <pre>FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY target/demo.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","app.jar"]</pre>
+
+ <h3>Step 3: Build image</h3>
+ <pre>docker build -t springboot-demo:v1 .</pre>
+
+ <h3>Step 4: Push image to registry</h3>
+ <pre>docker tag springboot-demo:v1 YOUR_DOCKERHUB_USERNAME/springboot-demo:v1
+
+docker push YOUR_DOCKERHUB_USERNAME/springboot-demo:v1</pre>
+
+ <h3>Step 5: Kubernetes Deployment YAML</h3>
+ <pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: springboot-app
+  template:
+    metadata:
+      labels:
+        app: springboot-app
+    spec:
+      containers:
+      - name: springboot
+        image: YOUR_DOCKERHUB_USERNAME/springboot-demo:v1
+        ports:
+        - containerPort: 8080</pre>
+
+ <h3>Step 6: Service YAML</h3>
+ <pre>apiVersion: v1
+kind: Service
+metadata:
+  name: springboot-service
+spec:
+  type: NodePort
+  selector:
+    app: springboot-app
+  ports:
+  - port: 8080
+    targetPort: 8080
+    nodePort: 30080</pre>
+
+ <h3>Step 7: Deploy application</h3>
+ <pre>kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+kubectl get pods
+kubectl get services
+kubectl rollout status deployment/springboot-app</pre>
+
+ <h3>Step 8: Access API</h3>
+ <pre>minikube service springboot-service</pre>
+
+ <div class="warning">For Minikube, make sure the image is pushed to a
+ registry accessible to your cluster, or load it into Minikube using
+ minikube image load. Configure Spring Boot health endpoints and probes
+ before using this as a production deployment.</div>
+ `
+ },
+ {
+ title:"Project 3 - Three Tier Application",
+ level:"Advanced",
+ body:`
+ <h3>Objective</h3>
+ <p>Deploy a three-tier application using Kubernetes.</p>
+ <pre>
+       User / Browser
+             |
+             v
+       Frontend Service
+             |
+             v
+       Frontend Pods
+             |
+             v
+       Backend Service
+             |
+             v
+       Spring Boot Pods
+             |
+             v
+       Database Service
+             |
+             v
+       Database Pods
+ </pre>
+ <h3>Application components</h3>
+ <ul>
+ <li>Frontend – React or Angular.</li>
+ <li>Backend – Spring Boot REST API.</li>
+ <li>Database – PostgreSQL or MySQL.</li>
+ </ul>
+ <h3>Implementation tasks</h3>
+ <ol>
+ <li>Create Docker images for frontend and backend.</li>
+ <li>Create Kubernetes Deployments.</li>
+ <li>Create Services for internal communication.</li>
+ <li>Configure database storage using PVC.</li>
+ <li>Use ConfigMaps for non-sensitive settings.</li>
+ <li>Use Secrets for database credentials.</li>
+ <li>Configure Ingress for external access.</li>
+ </ol>
+ `
+ }
+ ]
+}
+];
+
+let currentSection = 0;
+let currentTopic = 0;
+let completed = JSON.parse(localStorage.getItem("k8sCompleted") || "[]");
+
+function allTopics() {
+ return sections.flatMap((s,si) =>
+ s.topics.map((t,ti)=>({...t,si,ti}))
+ );
+}
+
+function renderNavigation() {
+ const nav=document.getElementById("navigation");
+ nav.innerHTML="";
+
+ sections.forEach((section,si)=>{
+  const group=document.createElement("div");
+  group.className="nav-group";
+
+  const heading=document.createElement("h3");
+  heading.textContent=section.category;
+  group.appendChild(heading);
+
+  section.topics.forEach((topic,ti)=>{
+   const btn=document.createElement("button");
+   btn.className="nav-item";
+   btn.textContent=(completed.includes(si+"-"+ti)?"✓ ":"")+topic.title;
+   btn.dataset.title=topic.title.toLowerCase();
+   btn.onclick=()=>showTopic(si,ti);
+   if(si===currentSection && ti===currentTopic) btn.classList.add("active");
+   group.appendChild(btn);
+  });
+  nav.appendChild(group);
+ });
+ updateProgress();
+}
+
+function showTopic(si,ti) {
+ currentSection=si;
+ currentTopic=ti;
+ renderNavigation();
+
+ const topic=sections[si].topics[ti];
+ const content=document.getElementById("content");
+
+ content.innerHTML=`
+ <div class="card">
+  <span class="badge">${topic.level}</span>
+  <h2>${topic.title}</h2>
+  ${topic.body}
+  <div class="topic-footer">
+   <button onclick="previousTopic()" ${si===0&&ti===0?"disabled":""}>← Previous</button>
+   <button onclick="markComplete()">✓ Mark Completed</button>
+   <button onclick="nextTopic()" ${si===sections.length-1&&ti===sections[si].topics.length-1?"disabled":""}>Next →</button>
+  </div>
+ </div>`;
+
+ addCopyButtons();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function markComplete() {
+ const key=currentSection+"-"+currentTopic;
+ if(!completed.includes(key)) completed.push(key);
+ localStorage.setItem("k8sCompleted",JSON.stringify(completed));
+ renderNavigation();
+ updateProgress();
+ alert("Topic marked as completed!");
+}
+
+function updateProgress() {
+ const total=allTopics().length;
+ const percent=Math.round(completed.length/total*100);
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=
+ percent+"% completed ("+completed.length+"/"+total+" topics)";
+}
+
+function nextTopic() {
+ if(currentTopic+1<sections[currentSection].topics.length) {
+  showTopic(currentSection,currentTopic+1);
+ } else if(currentSection+1<sections.length) {
+  showTopic(currentSection+1,0);
+ }
+}
+
+function previousTopic() {
+ if(currentTopic>0) {
+  showTopic(currentSection,currentTopic-1);
+ } else if(currentSection>0) {
+  showTopic(currentSection-1,sections[currentSection-1].topics.length-1);
+ }
+}
+
+function addCopyButtons() {
+ document.querySelectorAll("#content pre").forEach(pre=>{
+  const btn=document.createElement("button");
+  btn.className="code-copy";
+  btn.textContent="📋 Copy Code";
+  btn.onclick=async()=>{
+   try {
+    await navigator.clipboard.writeText(pre.innerText);
+    btn.textContent="Copied!";
+   } catch(e) {
+    btn.textContent="Copy unavailable";
+   }
+  };
+  pre.insertAdjacentElement("afterend",btn);
+ });
+}
+
+function filterTopics() {
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".nav-item").forEach(btn=>{
+  btn.classList.toggle("hidden",!btn.dataset.title.includes(q));
+ });
+ document.querySelectorAll(".nav-group").forEach(group=>{
+  const visible=[...group.querySelectorAll(".nav-item")]
+   .some(btn=>!btn.classList.contains("hidden"));
+  group.classList.toggle("hidden",!visible);
+ });
+}
+
+function toggleTheme() {
+ document.body.classList.toggle("dark");
+ localStorage.setItem("k8sTheme",
+ document.body.classList.contains("dark")?"dark":"light");
+}
+
+function showHome() {
+ document.getElementById("content").innerHTML=`
+ <div class="card">
+  <h2>Welcome to Kubernetes Learning Hub 🚀</h2>
+  <p>Learn container orchestration from fundamentals to advanced
+  enterprise deployment.</p>
+  <h3>What will you learn?</h3>
+  <div class="grid">
+   <div class="small-card"><h3>🐳 Docker</h3>Container fundamentals and images.</div>
+   <div class="small-card"><h3>☸ Kubernetes</h3>Cluster architecture and workloads.</div>
+   <div class="small-card"><h3>⚙ DevOps</h3>CI/CD, Helm and automation.</div>
+   <div class="small-card"><h3>☁ Cloud</h3>EKS, AKS and GKE.</div>
+   <div class="small-card"><h3>☕ Spring Boot</h3>Deploy Java applications.</div>
+   <div class="small-card"><h3>📝 Practice</h3>Projects and quizzes.</div>
+  </div>
+  <h3>Recommended learning path</h3>
+  <ol>
+   <li>Understand Docker and containers.</li>
+   <li>Learn Kubernetes architecture.</li>
+   <li>Practice Pods and Deployments.</li>
+   <li>Learn Services and Networking.</li>
+   <li>Understand configuration and storage.</li>
+   <li>Deploy a Spring Boot application.</li>
+   <li>Learn monitoring, security and Helm.</li>
+  </ol>
+  <h3>Official learning resources</h3>
+  <p><a href="https://kubernetes.io/docs/home/" target="_blank">Kubernetes Documentation</a></p>
+  <p><a href="https://kubernetes.io/training/" target="_blank">Kubernetes Training</a></p>
+  <p><a href="https://killercoda.com/" target="_blank">Interactive Kubernetes Labs - Killercoda</a></p>
+  <p><a href="https://labs.play-with-k8s.com/" target="_blank">Play with Kubernetes Labs</a></p>
+  <button onclick="showTopic(0,0)">Start Learning →</button>
+  <button onclick="showQuiz()">Take Knowledge Quiz</button>
+ </div>`;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const questions=[
+ {q:"What is Kubernetes primarily used for?",o:["Image editing","Container orchestration","Database design","Programming"],a:1,e:"Kubernetes automates deployment, scaling and management of containerized applications."},
+ {q:"What is the smallest deployable unit in Kubernetes?",o:["Node","Cluster","Pod","Service"],a:2,e:"A Pod is the smallest deployable unit."},
+ {q:"Which component stores Kubernetes cluster state?",o:["etcd","Kubelet","Scheduler","Dockerfile"],a:0,e:"etcd is the distributed key-value store used by Kubernetes."},
+ {q:"Which command displays running Pods?",o:["docker images","kubectl get pods","kubectl build","helm create"],a:1,e:"kubectl get pods lists Pods."},
+ {q:"Which resource manages ReplicaSets?",o:["Service","Deployment","ConfigMap","Secret"],a:1,e:"Deployment manages ReplicaSets and application updates."},
+ {q:"Which Service type provides internal cluster access?",o:["ClusterIP","NodePort","LoadBalancer","ExternalName"],a:0,e:"ClusterIP provides an internal cluster IP."},
+ {q:"What is a ConfigMap used for?",o:["Passwords","Non-sensitive configuration","Container images","Network routing"],a:1,e:"ConfigMaps store non-confidential configuration."},
+ {q:"What is Helm?",o:["Database","Kubernetes package manager","Container runtime","Operating system"],a:1,e:"Helm manages Kubernetes applications through charts."},
+ {q:"Which component schedules Pods?",o:["API Server","Scheduler","Kubelet","etcd"],a:1,e:"The Scheduler selects suitable nodes for Pods."},
+ {q:"What is the purpose of a PersistentVolumeClaim?",o:["Request storage","Create a Docker image","Create a node","Expose an API"],a:0,e:"A PVC requests storage from the cluster."}
+];
+
+function showQuiz() {
+ let answers={};
+ let html=`<div class="card"><h2>📝 Kubernetes Knowledge Quiz</h2>
+ <p>Test your understanding of Kubernetes concepts.</p>
+ <div id="quizQuestions">`;
+
+ questions.forEach((q,i)=>{
+  html+=`<div class="small-card">
+   <b>${i+1}. ${q.q}</b>`;
+  q.o.forEach((option,j)=>{
+   html+=`<button class="quiz-option" id="q${i}o${j}"
+   onclick="selectAnswer(${i},${j})">${String.fromCharCode(65+j)}. ${option}</button>`;
+  });
+  html+=`<p id="explain${i}" class="hidden"></p></div>`;
+ });
+ html+=`</div><br>
+ <button onclick="submitQuiz()">Submit Quiz</button>
+ <h3 id="quizResult"></h3></div>`;
+ document.getElementById("content").innerHTML=html;
+ window.quizAnswers=answers;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function selectAnswer(q,a) {
+ window.quizAnswers[q]=a;
+ questions[q].o.forEach((_,j)=>{
+  document.getElementById("q"+q+"o"+j)
+   .classList.toggle("selected",a===j);
+ });
+}
+
+function submitQuiz() {
+ let score=0;
+ questions.forEach((q,i)=>{
+  const correct=window.quizAnswers[i]===q.a;
+  if(correct)score++;
+  const explanation=document.getElementById("explain"+i);
+  explanation.classList.remove("hidden");
+  explanation.textContent=(correct?"✓ Correct. ":"✗ Incorrect. ")+q.e;
+  q.o.forEach((_,j)=>{
+   const btn=document.getElementById("q"+i+"o"+j);
+   btn.disabled=true;
+   if(j===q.a)btn.style.border="2px solid #22c55e";
+  });
+ });
+ document.getElementById("quizResult").textContent=
+ "Your score: "+score+"/"+questions.length+
+ (score>=8?" Excellent!":" Keep learning and try again.");
+}
+
+if(localStorage.getItem("k8sTheme")==="dark")
+ document.body.classList.add("dark");
+
+renderNavigation();
+showHome();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete Docker tutorial covering installation, containers, images, Dockerfile, Docker Compose, networking, volumes, deployment and practical examples.">
+<meta name="keywords" content="Docker tutorial, Docker commands, Dockerfile, Docker Compose, Docker for Java developers, DevOps">
+<title>Docker Learning Hub | Complete Docker Tutorial</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-334DZV34L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-334DZV34L8');
+</script>
+
+
+<style>
+:root {
+    --primary:#1769aa;
+    --dark:#102b46;
+    --light:#edf5fc;
+    --success:#198754;
+    --text:#25364a;
+}
+* {box-sizing:border-box}
+body {
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f3f6fa;
+    color:var(--text);
+}
+header {
+    background:linear-gradient(120deg,#102b46,#087fc1);
+    color:white;
+    padding:27px 20px;
+    text-align:center;
+}
+header h1 {margin:0;font-size:32px}
+header p {margin:10px 0 0}
+.container {max-width:1450px;margin:auto;padding:20px}
+.layout {
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:20px;
+    align-items:start;
+}
+.sidebar,.content {
+    background:white;
+    border-radius:12px;
+    box-shadow:0 3px 15px #0000000c;
+}
+.sidebar {
+    padding:16px;
+    position:sticky;
+    top:10px;
+    max-height:90vh;
+    overflow:auto;
+}
+.sidebar h3 {margin-top:5px;color:var(--dark)}
+#search {
+    width:100%;
+    padding:12px;
+    border:1px solid #ccd6e0;
+    border-radius:7px;
+    margin-bottom:12px;
+}
+.nav-btn {
+    display:block;
+    width:100%;
+    border:0;
+    text-align:left;
+    background:white;
+    padding:11px;
+    border-radius:7px;
+    cursor:pointer;
+    color:#33465c;
+    margin:3px 0;
+    font-size:14px;
+}
+.nav-btn:hover,.nav-btn.active {
+    background:#e4f2ff;
+    color:#075b9c;
+    font-weight:bold;
+}
+.nav-btn.done::after {content:" ✓";color:green}
+.content {padding:28px;min-height:650px}
+.lesson {display:none}
+.lesson.active {display:block}
+h2 {color:#075b9c;margin-top:0}
+h3 {color:#174d78;margin-top:25px}
+p,li {line-height:1.7}
+.callout {
+    background:#eaf5ff;
+    border-left:4px solid #1685c5;
+    padding:13px 16px;
+    border-radius:5px;
+    margin:18px 0;
+    line-height:1.7;
+}
+.warning {
+    background:#fff4df;
+    border-left:4px solid #e5a000;
+    padding:13px;
+    margin:15px 0;
+}
+pre {
+    background:#10202e;
+    color:#c7f2d4;
+    padding:17px;
+    border-radius:8px;
+    overflow-x:auto;
+    line-height:1.6;
+    white-space:pre-wrap;
+}
+.codebox {position:relative;margin:15px 0}
+.copy {
+    position:absolute;
+    top:8px;
+    right:8px;
+    padding:7px 12px;
+    border:0;
+    background:#287bb6;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin:15px 0;
+}
+td,th {
+    border:1px solid #dce4ec;
+    padding:11px;
+    text-align:left;
+    line-height:1.5;
+}
+th {background:#eaf3fc}
+.action {
+    padding:11px 17px;
+    border:0;
+    border-radius:6px;
+    background:#087fc1;
+    color:white;
+    cursor:pointer;
+    margin:5px;
+}
+.action:hover {background:#075b91}
+.complete {
+    background:#198754;
+    margin-top:20px;
+}
+.progress {
+    height:10px;
+    background:#e1e8ef;
+    border-radius:10px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.progress-bar {
+    height:100%;
+    background:#19a36a;
+    width:0;
+    transition:.3s;
+}
+.quiz-option {
+    display:block;
+    padding:12px;
+    margin:8px 0;
+    background:#f0f5fa;
+    border-radius:6px;
+    cursor:pointer;
+}
+.quiz-option:hover {background:#e1efff}
+footer {
+    background:#102b46;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+a {color:#087fc1}
+@media(max-width:800px) {
+    .layout {grid-template-columns:1fr}
+    .sidebar {position:relative;max-height:350px}
+    .content {padding:17px}
+    header h1 {font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐳 Docker Learning Hub</h1>
+    <p>Learn Docker from Fundamentals to Real-World Application Deployment</p>
+    <p>Beginner | Intermediate | Advanced | Practical Examples</p>
+</header>
+
+<div class="container">
+
+<div class="callout">
+    <b>Welcome to Docker Learning Hub!</b><br>
+    Follow the lessons in sequence. Read the concepts, understand commands,
+    practice the examples and complete the quizzes to improve your Docker knowledge.
+</div>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>📚 Course Contents</h3>
+    <input type="text" id="search" placeholder="Search Docker topics..." oninput="filterTopics()">
+    <div id="navigation"></div>
+    <hr>
+    <b>Course Progress</b>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="progressText">0% completed</div>
+    <button class="action" onclick="resetProgress()">Reset Progress</button>
+</aside>
+
+<main class="content" id="content">
+
+<div class="lesson active" id="lesson-0">
+<h2>1. Introduction to Docker</h2>
+
+<h3>What is Docker?</h3>
+<p>
+Docker is an open-source platform used to develop, package and run
+applications inside containers. Containers package an application
+together with its dependencies and configuration.
+</p>
+
+<h3>Why do we need Docker?</h3>
+<ul>
+<li>Application works consistently across environments.</li>
+<li>Easy application deployment.</li>
+<li>Isolation between applications.</li>
+<li>Efficient resource utilization.</li>
+<li>Easy scaling and portability.</li>
+<li>Useful for microservices architecture.</li>
+<li>Supports modern DevOps and CI/CD practices.</li>
+</ul>
+
+<h3>Traditional deployment versus Docker</h3>
+<table>
+<tr><th>Traditional Deployment</th><th>Docker Deployment</th></tr>
+<tr><td>Application installed directly on server.</td><td>Application runs inside container.</td></tr>
+<tr><td>Dependency conflicts may occur.</td><td>Dependencies are packaged with application.</td></tr>
+<tr><td>Environment differences can cause issues.</td><td>Consistent container environment.</td></tr>
+<tr><td>Environment setup can be repetitive.</td><td>Container images can be reused.</td></tr>
+</table>
+
+<div class="callout">
+<b>Example:</b> Suppose you have developed a Java Spring Boot application.
+It works on your laptop but fails on another server because of different
+Java versions. Docker can package the application and its runtime
+requirements into a reusable image.
+</div>
+</div>
+
+<div class="lesson" id="lesson-1">
+<h2>2. Docker Architecture</h2>
+
+<p>Docker follows a client-server architecture.</p>
+
+<h3>Main Docker components</h3>
+<ul>
+<li><b>Docker Client:</b> Provides commands to interact with Docker.</li>
+<li><b>Docker Daemon:</b> Manages Docker objects such as images and containers.</li>
+<li><b>Docker Engine API:</b> Allows clients and other tools to communicate with the daemon.</li>
+<li><b>Docker Images:</b> Read-only templates used to create containers.</li>
+<li><b>Docker Containers:</b> Running or stopped instances created from images.</li>
+<li><b>Docker Registry:</b> Stores and distributes Docker images.</li>
+<li><b>Docker Volumes:</b> Persist container data.</li>
+<li><b>Docker Networks:</b> Enable communication between containers.</li>
+</ul>
+
+<h3>Docker architecture flow</h3>
+<pre>
+        Docker Client
+              |
+              | Docker Commands
+              v
+        Docker Engine API
+              |
+              v
+        Docker Daemon
+              |
+       -----------------
+       |       |       |
+     Images Containers Networks
+       |
+       v
+   Docker Registry
+   (Docker Hub)
+</pre>
+
+<h3>Docker Image versus Container</h3>
+<table>
+<tr><th>Image</th><th>Container</th></tr>
+<tr><td>Template or blueprint.</td><td>Instance of an image.</td></tr>
+<tr><td>Generally read-only.</td><td>Has a writable container layer.</td></tr>
+<tr><td>Can create multiple containers.</td><td>Runs or executes an application.</td></tr>
+</table>
+</div>
+
+<div class="lesson" id="lesson-2">
+<h2>3. Docker Installation</h2>
+
+<h3>Windows installation</h3>
+<ol>
+<li>Check Windows system requirements and virtualization support.</li>
+<li>Install or configure WSL 2 if required.</li>
+<li>Download Docker Desktop.</li>
+<li>Run the installer and select the appropriate backend.</li>
+<li>Start Docker Desktop.</li>
+<li>Open PowerShell or Command Prompt.</li>
+</ol>
+<p><a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank">Official Windows Installation Guide</a></p>
+
+<h3>macOS installation</h3>
+<ol>
+<li>Identify whether your Mac uses Apple Silicon or Intel.</li>
+<li>Download the corresponding Docker Desktop installer.</li>
+<li>Install and start Docker Desktop.</li>
+<li>Open Terminal and verify Docker.</li>
+</ol>
+<p><a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank">Official macOS Installation Guide</a></p>
+
+<h3>Linux installation</h3>
+<p>For Ubuntu, follow the official Docker Engine installation guide.</p>
+<p><a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank">Docker Engine for Ubuntu</a></p>
+
+<h3>Verify Docker installation</h3>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>docker --version
+docker info
+docker compose version</pre></div>
+
+<h3>Run your first Docker container</h3>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>docker run hello-world</pre></div>
+<p>This command downloads the hello-world image if needed and runs a
+container that displays a confirmation message.</p>
+</div>
+
+<div class="lesson" id="lesson-3">
+<h2>4. Understanding Docker Images</h2>
+
+<p>A Docker image contains the filesystem and metadata needed to create a container.</p>
+
+<h3>Important image commands</h3>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>
+# Download an image
+docker pull nginx
+
+# List available images
+docker images
+
+# Inspect image details
+docker image inspect nginx
+
+# Remove an image
+docker rmi nginx
+
+# Search Docker Hub
+docker search nginx
+
+# Tag an image
+docker tag myapp:latest username/myapp:v1
+</pre></div>
+
+<h3>Popular Docker images</h3>
+<table>
+<tr><th>Image</th><th>Purpose</th></tr>
+<tr><td>nginx</td><td>Web server and reverse proxy</td></tr>
+<tr><td>httpd</td><td>Apache web server</td></tr>
+<tr><td>mysql</td><td>MySQL database</td></tr>
+<tr><td>postgres</td><td>PostgreSQL database</td></tr>
+<tr><td>redis</td><td>In-memory data store</td></tr>
+<tr><td>eclipse-temurin</td><td>Java runtime and development images</td></tr>
+<tr><td>python</td><td>Python application runtime</td></tr>
+<tr><td>node</td><td>Node.js runtime</td></tr>
+</table>
+
+<p>Explore images: <a href="https://hub.docker.com/" target="_blank">Docker Hub</a></p>
+</div>
+
+<div class="lesson" id="lesson-4">
+<h2>5. Understanding Docker Containers</h2>
+
+<h3>What is a container?</h3>
+<p>A container is an isolated running process created from a Docker image.
+It shares the host operating system kernel and uses container isolation
+features.</p>
+
+<h3>Container commands</h3>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>
+# Run nginx in background
+docker run -d --name mynginx -p 8080:80 nginx
+
+# List running containers
+docker ps
+
+# List all containers
+docker ps -a
+
+# Stop container
+docker stop mynginx
+
+# Start container
+docker start mynginx
+
+# Restart container
+docker restart mynginx
+
+# Remove container
+docker rm mynginx
+
+# View container logs
+docker logs mynginx
+
+# Execute a command inside container
+docker exec -it mynginx sh
+</pre></div>
+
+<h3>Practical example</h3>
+<p>Execute the following command:</p>
+<pre>docker run -d --name website -p 8080:80 nginx</pre>
+<p>Open your browser:</p>
+<pre>http://localhost:8080</pre>
+<p>You should see the default Nginx welcome page.</p>
+
+<div class="callout">
+The option <b>-d</b> runs the container in detached mode.
+The option <b>-p 8080:80</b> maps host port 8080 to container port 80.
+</div>
+</div>
+
+<div class="lesson" id="lesson-5">
+<h2>6. Dockerfile</h2>
+
+<p>A Dockerfile is a text file containing instructions to build a Docker image.</p>
+
+<h3>Important Dockerfile instructions</h3>
+<table>
+<tr><th>Instruction</th><th>Purpose</th></tr>
+<tr><td>FROM</td><td>Defines the base image.</td></tr>
+<tr><td>WORKDIR</td><td>Sets working directory.</td></tr>
+<tr><td>COPY</td><td>Copies files into image.</td></tr>
+<tr><td>ADD</td><td>Copies files and supports additional source handling.</td></tr>
+<tr><td>RUN</td><td>Executes build-time commands.</td></tr>
+<tr><td>ENV</td><td>Defines environment variables.</td></tr>
+<tr><td>EXPOSE</td><td>Documents intended container listening port.</td></tr>
+<tr><td>CMD</td><td>Provides default command arguments.</td></tr>
+<tr><td>ENTRYPOINT</td><td>Defines the main executable.</td></tr>
+<tr><td>USER</td><td>Sets the runtime user.</td></tr>
+</table>
+
+<h3>Example Dockerfile for Java application</h3>
+<pre>
+FROM eclipse-temurin:17-jre
+
+WORKDIR /app
+
+COPY target/myapp.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+</pre>
+
+<h3>Build image</h3>
+<pre>docker build -t my-java-app:1.0 .</pre>
+
+<h3>Run container</h3>
+<pre>docker run -d -p 8080:8080 --name javaapp my-java-app:1.0</pre>
+
+<div class="warning">
+Make sure the JAR file exists inside the target directory before building.
+Also consider using a non-root runtime user and a suitable production base image.
+</div>
+</div>
+
+<div class="lesson" id="lesson-6">
+<h2>7. Docker Volumes</h2>
+
+<p>Containers are replaceable. Data stored only in a container's writable
+layer may be lost when the container is removed. Docker volumes provide
+persistent storage.</p>
+
+<h3>Types of storage</h3>
+<ul>
+<li>Volumes: Managed by Docker.</li>
+<li>Bind mounts: Map a host filesystem path into a container.</li>
+<li>tmpfs mounts: Store temporary data in host memory on supported Linux systems.</li>
+</ul>
+
+<h3>Volume commands</h3>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>
+# Create volume
+docker volume create mydata
+
+# List volumes
+docker volume ls
+
+# Inspect volume
+docker volume inspect mydata
+
+# Run MySQL with a persistent volume
+docker run -d \
+ --name mysql-db \
+ -e MYSQL_ROOT_PASSWORD=example \
+ -v mydata:/var/lib/mysql \
+ mysql:8.4
+
+# Remove unused volumes
+docker volume prune
+
+# Remove a specific volume
+docker volume rm mydata
+</pre></div>
+
+<div class="warning">
+Use a secure password and never use example credentials in production.
+A volume should be backed up according to your application's recovery requirements.
+</div>
+</div>
+
+<div class="lesson" id="lesson-7">
+<h2>8. Docker Networking</h2>
+
+<p>Docker networking enables communication between containers and external systems.</p>
+
+<h3>Network types</h3>
+<table>
+<tr><th>Network</th><th>Purpose</th></tr>
+<tr><td>Bridge</td><td>Common networking for standalone containers.</td></tr>
+<tr><td>Host</td><td>Uses the host network namespace.</td></tr>
+<tr><td>None</td><td>Disables normal container networking.</td></tr>
+<tr><td>Overlay</td><td>Connects containers across Docker hosts in supported configurations.</td></tr>
+</table>
+
+<h3>Network commands</h3>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>
+# Create network
+docker network create mynetwork
+
+# List networks
+docker network ls
+
+# Inspect network
+docker network inspect mynetwork
+
+# Run container in network
+docker run -d --name web \
+ --network mynetwork nginx
+
+# Connect another container
+docker run -d --name app \
+ --network mynetwork nginx
+
+# Remove network
+docker network rm mynetwork
+</pre></div>
+
+<p>Containers attached to the same user-defined bridge network can
+communicate using container names as DNS hostnames.</p>
+</div>
+
+<div class="lesson" id="lesson-8">
+<h2>9. Docker Compose</h2>
+
+<p>Docker Compose allows you to define and manage multi-container applications
+using a YAML configuration file.</p>
+
+<h3>Example: Spring Boot + MySQL</h3>
+
+<p>Create a file named <b>compose.yaml</b>.</p>
+
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>
+services:
+
+  application:
+    build: .
+    container_name: spring-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://database:3306/employee
+      SPRING_DATASOURCE_USERNAME: appuser
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: mysql:8.4
+    container_name: mysql-db
+    environment:
+      MYSQL_DATABASE: employee
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:
+</pre></div>
+
+<p>Create a <b>.env</b> file with suitable local credentials:</p>
+<pre>DB_PASSWORD=your_app_password
+DB_ROOT_PASSWORD=your_root_password</pre>
+
+<h3>Compose commands</h3>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>
+# Start services
+docker compose up -d --build
+
+# View running services
+docker compose ps
+
+# View logs
+docker compose logs -f
+
+# Stop and remove services
+docker compose down
+
+# Stop and remove services and volumes
+docker compose down -v
+</pre></div>
+
+<div class="warning">
+The Spring Boot application must use the database service hostname
+<b>database</b>, not localhost. The application image must also contain
+your built JAR and a matching Dockerfile.
+</div>
+</div>
+
+<div class="lesson" id="lesson-9">
+<h2>10. Docker Hub</h2>
+
+<p>Docker Hub is a cloud-based registry where developers can store and
+distribute container images.</p>
+
+<h3>Steps to upload an image</h3>
+<ol>
+<li>Create an account on Docker Hub.</li>
+<li>Build your application image.</li>
+<li>Login to Docker Hub.</li>
+<li>Tag your image with your Docker Hub username.</li>
+<li>Push your image to the registry.</li>
+</ol>
+
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>
+docker login
+
+docker build -t myapp:1.0 .
+
+docker tag myapp:1.0 username/myapp:1.0
+
+docker push username/myapp:1.0
+
+# Download image on another machine
+docker pull username/myapp:1.0
+</pre></div>
+
+<p><a href="https://hub.docker.com/" target="_blank">Visit Docker Hub</a></p>
+</div>
+
+<div class="lesson" id="lesson-10">
+<h2>11. Docker for Java and Spring Boot Developers</h2>
+
+<p>Docker is especially useful for deploying Java and Spring Boot microservices.</p>
+
+<h3>Project structure</h3>
+<pre>
+EmployeeApplication/
+ |
+ |-- src/
+ |-- pom.xml
+ |-- Dockerfile
+ |-- .dockerignore
+</pre>
+
+<h3>Step 1: Build Spring Boot JAR</h3>
+<pre>mvn clean package</pre>
+
+<h3>Step 2: Create Dockerfile</h3>
+<pre>
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","app.jar"]
+</pre>
+
+<h3>Step 3: Create .dockerignore</h3>
+<pre>
+.git
+.idea
+.vscode
+*.log
+.env
+Dockerfile*
+</pre>
+
+<h3>Step 4: Build Docker image</h3>
+<pre>docker build -t employee-service:1.0 .</pre>
+
+<h3>Step 5: Run container</h3>
+<pre>docker run -d -p 8080:8080 employee-service:1.0</pre>
+
+<h3>Step 6: Check application</h3>
+<pre>docker logs -f $(docker ps -q --filter ancestor=employee-service:1.0)</pre>
+
+<div class="callout">
+<b>Real-world application:</b> You can package rest-first,
+rest-second and API Gateway Spring Boot microservices into separate
+Docker images. Docker Compose can run all these services together.
+</div>
+</div>
+
+<div class="lesson" id="lesson-11">
+<h2>12. Docker Multi-Stage Builds</h2>
+
+<p>Multi-stage builds allow you to separate application compilation
+from the final runtime image.</p>
+
+<h3>Java example</h3>
+<pre>
+# Build stage
+FROM maven:3.9-eclipse-temurin-17 AS builder
+
+WORKDIR /source
+COPY pom.xml .
+COPY src ./src
+
+RUN mvn clean package -DskipTests
+
+# Runtime stage
+FROM eclipse-temurin:17-jre
+
+WORKDIR /app
+COPY --from=builder /source/target/*.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java","-jar","app.jar"]
+</pre>
+
+<h3>Advantages</h3>
+<ul>
+<li>Separates build tools from runtime environment.</li>
+<li>Can reduce final image size.</li>
+<li>Improves deployment efficiency.</li>
+<li>Helps create cleaner production images.</li>
+</ul>
+</div>
+
+<div class="lesson" id="lesson-12">
+<h2>13. Docker Security Best Practices</h2>
+
+<ul>
+<li>Use trusted and maintained base images.</li>
+<li>Use specific image tags or immutable digests.</li>
+<li>Avoid running containers as root.</li>
+<li>Do not store passwords inside Dockerfiles.</li>
+<li>Use environment-specific secret management.</li>
+<li>Scan images for vulnerabilities.</li>
+<li>Keep images and Docker Engine updated.</li>
+<li>Use .dockerignore to avoid copying unnecessary files.</li>
+<li>Apply resource limits where appropriate.</li>
+<li>Expose only required ports.</li>
+<li>Use minimal runtime images.</li>
+</ul>
+
+<h3>Example: Run with resource restrictions</h3>
+<pre>
+docker run -d \
+ --memory="512m" \
+ --cpus="1.0" \
+ --name limited-app \
+ nginx
+</pre>
+</div>
+
+<div class="lesson" id="lesson-13">
+<h2>14. Docker Troubleshooting</h2>
+
+<table>
+<tr><th>Problem</th><th>Possible solution</th></tr>
+<tr><td>Docker daemon unavailable</td><td>Start Docker Engine or Docker Desktop.</td></tr>
+<tr><td>Port already in use</td><td>Choose another host port.</td></tr>
+<tr><td>Container exits immediately</td><td>Inspect logs and container exit status.</td></tr>
+<tr><td>Image not found</td><td>Check image name and tag.</td></tr>
+<tr><td>Container cannot connect to database</td><td>Check network, service name and credentials.</td></tr>
+<tr><td>Permission denied</td><td>Check user, filesystem and Docker permissions.</td></tr>
+</table>
+
+<h3>Useful diagnostic commands</h3>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Copy</button><pre>
+docker ps -a
+docker logs container_name
+docker inspect container_name
+docker stats
+docker events
+docker system df
+docker system info
+docker compose logs
+</pre></div>
+</div>
+
+<div class="lesson" id="lesson-14">
+<h2>15. Docker and Kubernetes</h2>
+
+<p>Docker and Kubernetes solve related but different problems.</p>
+
+<table>
+<tr><th>Docker</th><th>Kubernetes</th></tr>
+<tr><td>Builds and runs containers.</td><td>Orchestrates containerized workloads.</td></tr>
+<tr><td>Creates container images.</td><td>Deploys and manages workloads using container runtimes.</td></tr>
+<tr><td>Provides container networking and storage features.</td><td>Manages cluster networking and persistent storage integration.</td></tr>
+<tr><td>Useful for local development.</td><td>Useful for managing workloads across clusters.</td></tr>
+</table>
+
+<h3>Important Kubernetes concepts</h3>
+<ul>
+<li>Pod</li>
+<li>Deployment</li>
+<li>Service</li>
+<li>ConfigMap</li>
+<li>Secret</li>
+<li>Namespace</li>
+<li>Ingress</li>
+<li>Persistent Volume</li>
+</ul>
+
+<p>Learn more: <a href="https://kubernetes.io/docs/home/" target="_blank">Official Kubernetes Documentation</a></p>
+</div>
+
+<div class="lesson" id="lesson-15">
+<h2>16. Docker Command Reference</h2>
+
+<table>
+<tr><th>Command</th><th>Usage</th></tr>
+<tr><td>docker version</td><td>Show Docker version.</td></tr>
+<tr><td>docker images</td><td>List images.</td></tr>
+<tr><td>docker pull</td><td>Download an image.</td></tr>
+<tr><td>docker build</td><td>Build an image.</td></tr>
+<tr><td>docker run</td><td>Create and start a container.</td></tr>
+<tr><td>docker ps</td><td>List running containers.</td></tr>
+<tr><td>docker stop</td><td>Stop a container.</td></tr>
+<tr><td>docker rm</td><td>Remove a container.</td></tr>
+<tr><td>docker rmi</td><td>Remove an image.</td></tr>
+<tr><td>docker exec</td><td>Execute command inside container.</td></tr>
+<tr><td>docker logs</td><td>View container logs.</td></tr>
+<tr><td>docker inspect</td><td>Inspect Docker objects.</td></tr>
+<tr><td>docker compose up</td><td>Start Compose application.</td></tr>
+<tr><td>docker volume ls</td><td>List volumes.</td></tr>
+<tr><td>docker network ls</td><td>List networks.</td></tr>
+<tr><td>docker system prune</td><td>Remove unused Docker data.</td></tr>
+</table>
+</div>
+
+<div class="lesson" id="lesson-16">
+<h2>17. Practical Docker Projects</h2>
+
+<h3>Project 1: Run Nginx web server</h3>
+<pre>
+docker run -d -p 8080:80 --name web nginx
+</pre>
+<p>Open http://localhost:8080.</p>
+
+<h3>Project 2: Run PostgreSQL</h3>
+<pre>
+docker run -d \
+ --name postgres-db \
+ -e POSTGRES_PASSWORD=example \
+ -e POSTGRES_DB=employee \
+ -p 5432:5432 \
+ postgres:17
+</pre>
+
+<h3>Project 3: Run Redis</h3>
+<pre>
+docker run -d --name redis-server -p 6379:6379 redis
+</pre>
+
+<h3>Project 4: Containerize a Spring Boot application</h3>
+<ul>
+<li>Create a Spring Boot REST application.</li>
+<li>Build the executable JAR.</li>
+<li>Create a Dockerfile.</li>
+<li>Build the Docker image.</li>
+<li>Run the container.</li>
+<li>Verify the REST API.</li>
+</ul>
+
+<h3>Project 5: Spring Boot + PostgreSQL with Compose</h3>
+<p>Create a multi-container environment with separate application
+and database services, persistent storage and service networking.</p>
+</div>
+
+<div class="lesson" id="lesson-17">
+<h2>18. Docker Interview Questions</h2>
+
+<details><summary>1. What is Docker?</summary>
+<p>Docker is a platform for developing, packaging and running applications in containers.</p>
+</details>
+
+<details><summary>2. What is the difference between an image and container?</summary>
+<p>An image is a template. A container is an instance created from that image.</p>
+</details>
+
+<details><summary>3. What is Dockerfile?</summary>
+<p>A text file containing instructions to build a Docker image.</p>
+</details>
+
+<details><summary>4. What is Docker Compose?</summary>
+<p>A tool for defining and managing multi-container applications using YAML configuration.</p>
+</details>
+
+<details><summary>5. What is Docker Hub?</summary>
+<p>A registry for storing and sharing container images.</p>
+</details>
+
+<details><summary>6. What is a Docker volume?</summary>
+<p>A Docker-managed storage mechanism for persistent data.</p>
+</details>
+
+<details><summary>7. What is port mapping?</summary>
+<p>It maps a host port to a container port, for example -p 8080:80.</p>
+</details>
+
+<details><summary>8. What is a multi-stage build?</summary>
+<p>A Dockerfile technique that uses multiple build stages to separate build dependencies from the final runtime image.</p>
+</details>
+
+<details><summary>9. What is the difference between CMD and ENTRYPOINT?</summary>
+<p>ENTRYPOINT defines the main executable. CMD provides default command or arguments and can be overridden.</p>
+</details>
+
+<details><summary>10. What is container orchestration?</summary>
+<p>Automated deployment, scaling, networking and management of containerized workloads.</p>
+</details>
+</div>
+
+<div class="lesson" id="lesson-18">
+<h2>19. Docker Quiz</h2>
+<p>Test your Docker knowledge.</p>
+<div id="quizArea"></div>
+<button class="action" onclick="checkQuiz()">Submit Answers</button>
+<button class="action" onclick="loadQuiz()">Try Again</button>
+<div id="quizResult"></div>
+</div>
+
+<div class="lesson" id="lesson-19">
+<h2>20. Official Docker Learning Resources</h2>
+
+<ul>
+<li><a href="https://www.docker.com/" target="_blank">Docker Official Website</a></li>
+<li><a href="https://docs.docker.com/" target="_blank">Docker Documentation</a></li>
+<li><a href="https://docs.docker.com/get-started/" target="_blank">Docker Get Started Tutorial</a></li>
+<li><a href="https://docs.docker.com/engine/" target="_blank">Docker Engine Documentation</a></li>
+<li><a href="https://docs.docker.com/build/" target="_blank">Docker Build Documentation</a></li>
+<li><a href="https://docs.docker.com/compose/" target="_blank">Docker Compose Documentation</a></li>
+<li><a href="https://hub.docker.com/" target="_blank">Docker Hub</a></li>
+<li><a href="https://docs.docker.com/reference/cli/docker/" target="_blank">Docker CLI Reference</a></li>
+<li><a href="https://docs.docker.com/engine/security/" target="_blank">Docker Security</a></li>
+<li><a href="https://training.play-with-docker.com/" target="_blank">Play with Docker</a></li>
+<li><a href="https://kubernetes.io/docs/home/" target="_blank">Kubernetes Documentation</a></li>
+</ul>
+
+<div class="callout">
+<b>Recommended learning path:</b><br>
+Complete lessons 1–5 first. Practice Dockerfile and containers.
+Then learn volumes, networking and Compose. Finally, containerize
+a Spring Boot application and deploy it with a database.
+</div>
+</div>
+
+<div style="border-top:1px solid #ddd;margin-top:25px;padding-top:15px">
+<button class="action" onclick="previousLesson()">← Previous</button>
+<button class="action" onclick="nextLesson()">Next →</button>
+<button class="action complete" onclick="markComplete()">✓ Mark Lesson Complete</button>
+</div>
+
+</main>
+</div>
+</div>
+
+<footer>
+    <h3>Docker Learning Hub</h3>
+    Learn | Practice | Build | Deploy
+    <p>Technology Learning Resource</p>
+</footer>
+
+<script>
+const topics = [
+"Introduction to Docker",
+"Docker Architecture",
+"Docker Installation",
+"Understanding Docker Images",
+"Understanding Docker Containers",
+"Dockerfile",
+"Docker Volumes",
+"Docker Networking",
+"Docker Compose",
+"Docker Hub",
+"Docker for Java and Spring Boot Developers",
+"Docker Multi-Stage Builds",
+"Docker Security Best Practices",
+"Docker Troubleshooting",
+"Docker and Kubernetes",
+"Docker Command Reference",
+"Practical Docker Projects",
+"Docker Interview Questions",
+"Docker Quiz",
+"Official Docker Learning Resources"
+];
+
+let current = 0;
+let completed = JSON.parse(localStorage.getItem("dockerLessons") || "[]");
+
+function renderNavigation() {
+    const nav = document.getElementById("navigation");
+    nav.innerHTML = "";
+    topics.forEach((topic, i) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-btn" +
+            (i === current ? " active" : "") +
+            (completed.includes(i) ? " done" : "");
+        btn.textContent = (i + 1) + ". " + topic;
+        btn.onclick = () => showLesson(i);
+        btn.dataset.topic = topic.toLowerCase();
+        nav.appendChild(btn);
+    });
+    updateProgress();
+}
+
+function showLesson(index) {
+    current = Math.max(0, Math.min(index, topics.length - 1));
+    document.querySelectorAll(".lesson").forEach((lesson, i) => {
+        lesson.classList.toggle("active", i === current);
+    });
+    renderNavigation();
+    if(current === 18) loadQuiz();
+    document.getElementById("content").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function nextLesson() {
+    showLesson(current + 1);
+}
+
+function previousLesson() {
+    showLesson(current - 1);
+}
+
+function markComplete() {
+    if (!completed.includes(current)) completed.push(current);
+    localStorage.setItem("dockerLessons", JSON.stringify(completed));
+    renderNavigation();
+    alert("Lesson marked as completed!");
+}
+
+function updateProgress() {
+    const percent = Math.round(completed.length / topics.length * 100);
+    document.getElementById("progressBar").style.width = percent + "%";
+    document.getElementById("progressText").textContent =
+        percent + "% completed (" + completed.length + "/" + topics.length + ")";
+}
+
+function resetProgress() {
+    if(confirm("Reset your course progress?")) {
+        completed = [];
+        localStorage.removeItem("dockerLessons");
+        renderNavigation();
+    }
+}
+
+function filterTopics() {
+    const search = document.getElementById("search").value.toLowerCase();
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.style.display = btn.dataset.topic.includes(search) ? "block" : "none";
+    });
+}
+
+async function copyCode(button) {
+    const code = button.parentElement.querySelector("pre").innerText;
+    try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+        setTimeout(() => button.textContent = "Copy", 1500);
+    } catch(e) {
+        alert("Clipboard access unavailable. Please copy the code manually.");
+    }
+}
+
+// Docker quiz
+const questions = [
+{
+ q:"What is Docker primarily used for?",
+ options:["Database administration","Containerization","Image editing","Spreadsheet management"],
+ a:1
+},
+{
+ q:"Which command downloads an image?",
+ options:["docker start","docker pull","docker stop","docker rm"],
+ a:1
+},
+{
+ q:"Which instruction defines the base image in Dockerfile?",
+ options:["RUN","COPY","FROM","CMD"],
+ a:2
+},
+{
+ q:"Which command lists running containers?",
+ options:["docker ps","docker images","docker pull","docker build"],
+ a:0
+},
+{
+ q:"What is used for persistent Docker storage?",
+ options:["Dockerfile","Volume","Registry","Port"],
+ a:1
+},
+{
+ q:"Which file is commonly used by Docker Compose?",
+ options:["pom.xml","application.properties","compose.yaml","index.html"],
+ a:2
+},
+{
+ q:"Which command builds a Docker image?",
+ options:["docker create-image","docker build","docker compile","docker package"],
+ a:1
+},
+{
+ q:"What does -p 8080:80 mean?",
+ options:["Maps host port 8080 to container port 80","Starts two containers","Creates a volume","Sets image version"],
+ a:0
+}
+];
+
+function loadQuiz() {
+    const area = document.getElementById("quizArea");
+    area.innerHTML = "";
+    questions.forEach((q,i) => {
+        const div = document.createElement("div");
+        const heading = document.createElement("h3");
+        heading.textContent = (i+1) + ". " + q.q;
+        div.appendChild(heading);
+
+        q.options.forEach((option,j) => {
+            const label = document.createElement("label");
+            label.className = "quiz-option";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "question" + i;
+            radio.value = j;
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(" " + option));
+            div.appendChild(label);
+        });
+        area.appendChild(div);
+    });
+    document.getElementById("quizResult").textContent = "";
+}
+
+function checkQuiz() {
+    let score = 0;
+    let unanswered = 0;
+
+    questions.forEach((q,i) => {
+        const selected = document.querySelector(
+            'input[name="question' + i + '"]:checked'
+        );
+        if(!selected) unanswered++;
+        else if(Number(selected.value) === q.a) score++;
+    });
+
+    if(unanswered) {
+        document.getElementById("quizResult").textContent =
+            "Please answer all questions. " + unanswered + " unanswered.";
+        return;
+    }
+
+    document.getElementById("quizResult").innerHTML =
+        "<h3>Your Score: " + score + " / " + questions.length +
+        "</h3><p>" + (score >= 6 ?
+        "Excellent! You have a good understanding of Docker." :
+        "Keep learning! Review the lessons and try again.") + "</p>";
+}
+
+renderNavigation();
+</script>
+
+</body>
+</html>
