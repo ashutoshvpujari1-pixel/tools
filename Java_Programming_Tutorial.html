@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete Java programming tutorial for beginners and developers. Learn Java installation, syntax, OOP, collections, exceptions, streams, JDBC, Spring Boot basics and more with examples and quizzes.">
+<meta name="keywords" content="Java tutorial, learn Java, Java programming, Core Java, OOP, Java examples, Java quiz">
+<meta property="og:title" content="Java Programming Learning Hub">
+<meta property="og:description" content="A structured, practical Java programming tutorial with examples, practice exercises and quizzes.">
+<title>Java Programming Learning Hub | Complete Tutorial</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81X622TYDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-81X622TYDG');
+</script>
+
+
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#182235;--muted:#617087;--primary:#2457d6;--primary2:#173fa8;--line:#dce4f0;--code:#101827;--good:#137a4b;--warn:#a15b00;--shadow:0 8px 28px rgba(27,48,83,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b62,#2457d6 65%,#4786ef);color:#fff;padding:34px 22px 28px}
+.hero{max-width:1250px;margin:auto}.hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:0 0 10px}.hero p{max-width:850px;margin:0;color:#e6edff}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button,.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer;background:var(--primary);color:#fff;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,.btn:hover{background:var(--primary2)}button.secondary,.btn.secondary{background:#eaf0ff;color:#1c459e}button.ghost{background:#ffffff20;border:1px solid #ffffff65;color:white}
+.layout{max-width:1450px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:22px}
+aside{align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+aside h2{font-size:17px;margin:0 0 12px}.search{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:12px}
+.nav{display:flex;flex-direction:column;gap:4px}.nav button{background:transparent;color:#33435d;text-align:left;justify-content:flex-start;font-weight:550;padding:8px 10px;border-radius:7px}.nav button:hover,.nav button.active{background:#eaf0ff;color:#1746b5}
+.nav button .num{font-size:11px;color:#8290a6;min-width:22px}.progress-wrap{margin:14px 0 5px}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.progress{height:8px;background:#e8edf5;border-radius:20px;overflow:hidden}.progress>span{display:block;height:100%;background:#20a36b;width:0;transition:width .2s}
+main{min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}.crumb{color:var(--muted);font-size:13px}
+.lesson{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,34px);box-shadow:var(--shadow)}.lesson.active{display:block}
+h2{font-size:1.75rem;line-height:1.25;margin:0 0 12px}h3{margin:25px 0 8px;font-size:1.2rem}h4{margin:15px 0 6px}.lead{font-size:1.06rem;color:#43536b}
+.callout{padding:13px 16px;border-left:4px solid var(--primary);background:#eef4ff;border-radius:7px;margin:16px 0}.callout.good{border-color:#15935b;background:#edfaf3}.callout.warn{border-color:#d58a18;background:#fff8e9}
+ul,ol{padding-left:24px}li{margin:5px 0}.pill{display:inline-block;background:#edf2fb;color:#395273;border-radius:30px;padding:3px 9px;font-size:12px;margin:3px 4px 3px 0}
+pre{position:relative;background:var(--code);color:#e7edf7;padding:18px;border-radius:10px;overflow:auto;font:13px/1.65 Consolas,Monaco,monospace;margin:12px 0;white-space:pre}
+.codebar{display:flex;justify-content:space-between;align-items:center;color:#aebbd0;font-size:12px;margin:4px 2px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{padding:10px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f0f4fa}
+.example{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}.example textarea{width:100%;min-height:150px;background:#101827;color:#e7edf7;border:0;border-radius:8px;padding:13px;font:13px/1.6 Consolas,monospace;resize:vertical}.example .output{background:#f3f6fb;padding:12px;border-radius:8px;min-height:42px;white-space:pre-wrap;font-family:Consolas,monospace}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.quiz{border:1px solid var(--line);border-radius:10px;padding:16px;margin:18px 0}.quiz label{display:block;padding:7px 10px;border-radius:7px;cursor:pointer}.quiz label:hover{background:#f1f5fc}.feedback{font-weight:650;margin-top:8px}.lesson-footer{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.resources a{color:#174bbd}.checklist label{display:block;margin:8px 0}.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:28px 15px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:none}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nav button{font-size:13px}}
+@media(max-width:520px){.nav{grid-template-columns:1fr}.lesson{padding:17px}.hero-actions button{flex:1}}
+@media print{header,.layout aside,.topline,.actions,.lesson-footer,footer{display:none!important}.layout{display:block;margin:0;padding:0}.lesson{display:block!important;box-shadow:none;border:0;page-break-after:always}.lesson pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<h1>Java Programming Learning Hub</h1>
+<p>A structured, hands-on tutorial from your first Java program to object-oriented programming, collections, modern Java, databases and an introduction to Spring Boot.</p>
+<div class="hero-actions">
+<button class="ghost" onclick="window.print()">Print / Save as PDF</button>
+<button class="ghost" onclick="downloadNotes()">Download tutorial notes</button>
+<button class="ghost" onclick="resetProgress()">Reset learning progress</button>
+</div>
+</div></header>
+<div class="layout">
+<aside>
+<h2>Course contents</h2>
+<input class="search" id="topicSearch" placeholder="Search topics..." oninput="filterTopics()" aria-label="Search tutorial topics">
+<div class="progress-wrap"><div class="progress-meta"><span>Learning progress</span><strong id="progressText">0%</strong></div><div class="progress"><span id="progressBar"></span></div></div>
+<nav class="nav" id="nav"></nav>
+<p class="small">Your completed lessons are saved in this browser.</p>
+</aside>
+<main>
+<div class="topline"><span class="crumb" id="crumb">Java foundations</span><span class="small" id="lessonCount"></span></div>
+<div id="lessons"></div>
+</main>
+</div>
+<footer>Java Programming Learning Hub · Learn, practise, build and revise.</footer>
+<script>
+const lessons = [
+{title:"1. Java overview and setup",tag:"Getting started",body:`
+<p class="lead">Java is a general-purpose, class-based programming language designed to be portable, robust and widely used in enterprise applications, Android development, backend services and tools.</p>
+<h3>Why learn Java?</h3><ul><li>Object-oriented design and a large ecosystem.</li><li>Runs on many operating systems through the Java Virtual Machine (JVM).</li><li>Strong libraries, frameworks and developer tools.</li><li>Commonly used in banking, ecommerce, telecom, enterprise and cloud applications.</li></ul>
+<h3>JDK, JRE and JVM</h3><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>JDK</td><td>Java Development Kit: compiler, runtime and development tools.</td></tr><tr><td>JRE</td><td>Runtime components needed to run Java applications (conceptually; modern JDK distributions package runtime components differently).</td></tr><tr><td>JVM</td><td>Java Virtual Machine: executes Java bytecode.</td></tr></table>
+<h3>Installation steps</h3><ol><li>Download a supported JDK from an official vendor distribution.</li><li>Install it and note the installation directory.</li><li>Configure <b>JAVA_HOME</b> to the JDK directory if your tools require it.</li><li>Add the JDK <b>bin</b> directory to your PATH.</li><li>Open a new terminal and verify the installation.</li></ol>
+<pre>java -version
+javac -version</pre>
+<div class="callout">Use a currently supported JDK release for new projects. For a first course, use a consistent JDK version across your terminal and IDE.</div>
+<h3>Useful official resources</h3><ul class="resources"><li><a href="https://www.oracle.com/java/technologies/downloads/" target="_blank" rel="noopener">Oracle Java downloads</a></li><li><a href="https://dev.java/learn/" target="_blank" rel="noopener">Official Java learning site</a></li><li><a href="https://adoptium.net/" target="_blank" rel="noopener">Eclipse Temurin OpenJDK builds</a></li><li><a href="https://code.visualstudio.com/docs/languages/java" target="_blank" rel="noopener">Java in Visual Studio Code</a></li></ul>`},
+{title:"2. Your first Java program",tag:"Basics",body:`
+<p class="lead">A Java application starts execution from a main method (for a conventional standalone class-based program).</p>
+<pre>public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}</pre>
+<h3>Compile and run</h3><pre>javac HelloWorld.java
+java HelloWorld</pre>
+<p><b>Explanation:</b> <code>class</code> declares a class; <code>main</code> is the entry point; <code>System.out.println()</code> prints text and moves to a new line. The public class name must match the source filename.</p>
+<h3>Try it: edit and run a simple example</h3>
+<div class="example"><div class="codebar"><span>Editable Java example (illustrative browser runner)</span><button class="secondary" onclick="runExample(this)">Show expected output</button></div><textarea spellcheck="false">public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Welcome to Java!");
+        System.out.println(10 + 20);
+    }
+}</textarea><div class="output">Click “Show expected output” to see the sample result.</div><p class="small">This page displays expected output for the included sample; it does not compile arbitrary Java code in your browser. Run code with javac/java or an IDE.</p></div>`},
+{title:"3. Variables and data types",tag:"Basics",body:`
+<p>Variables store values. Java is statically typed: a variable has a declared type.</p>
+<h3>Primitive data types</h3><table><tr><th>Type</th><th>Example</th><th>Typical use</th></tr><tr><td>byte, short, int, long</td><td><code>int age = 30;</code></td><td>Whole numbers</td></tr><tr><td>float, double</td><td><code>double price = 99.5;</code></td><td>Decimal numbers</td></tr><tr><td>char</td><td><code>char grade = 'A';</code></td><td>Single UTF-16 code unit</td></tr><tr><td>boolean</td><td><code>boolean active = true;</code></td><td>True / false</td></tr></table>
+<h3>Reference types</h3><pre>String name = "Asha";
+int[] marks = {80, 90, 85};
+StringBuilder message = new StringBuilder("Hello");</pre>
+<h3>Constants and type conversion</h3><pre>final double PI = 3.14159;
+int count = 10;
+double total = count;       // widening conversion
+int rounded = (int) 9.8;    // narrowing cast: result is 9</pre>
+<div class="callout warn">Use <code>BigDecimal</code> for financial calculations that require decimal precision; binary floating-point types such as double can have rounding differences.</div>`},
+{title:"4. Operators and expressions",tag:"Basics",body:`
+<h3>Operator categories</h3><ul><li>Arithmetic: <code>+ - * / %</code></li><li>Relational: <code>== != &gt; &lt; &gt;= &lt;=</code></li><li>Logical: <code>&amp;&amp; || !</code></li><li>Assignment: <code>= += -= *=</code></li><li>Unary: <code>++ --</code></li><li>Ternary: <code>condition ? value1 : value2</code></li></ul>
+<pre>int a = 17, b = 5;
+System.out.println(a / b);   // 3 (integer division)
+System.out.println(a % b);   // 2
+System.out.println(a > 10 && b < 10); // true
+String result = (a % 2 == 0) ? "Even" : "Odd";</pre>
+<p>Use parentheses to make complex expressions easier to read. Be careful when comparing objects: <code>==</code> checks reference identity; use <code>equals()</code> for value equality when appropriate.</p>`},
+{title:"5. Decision making and loops",tag:"Control flow",body:`
+<h3>if / else</h3><pre>int score = 76;
+if (score >= 90) {
+    System.out.println("A");
+} else if (score >= 70) {
+    System.out.println("B");
+} else {
+    System.out.println("Keep practising");
+}</pre>
+<h3>switch</h3><pre>int day = 2;
+String name = switch (day) {
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+    default -> "Other day";
+};</pre>
+<h3>Loops</h3><pre>for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}
+int n = 3;
+while (n > 0) {
+    System.out.println(n);
+    n--;
+}
+String[] names = {"Asha", "Ravi"};
+for (String person : names) {
+    System.out.println(person);
+}</pre>
+<p><code>break</code> exits a loop or switch; <code>continue</code> skips to the next loop iteration.</p>`},
+{title:"6. Arrays and strings",tag:"Core Java",body:`
+<h3>Arrays</h3><pre>int[] numbers = {10, 20, 30};
+System.out.println(numbers[0]);
+System.out.println(numbers.length);
+for (int value : numbers) {
+    System.out.println(value);
+}</pre>
+<p>Arrays have a fixed length. Indexes start at zero. Accessing an invalid index causes <code>ArrayIndexOutOfBoundsException</code>.</p>
+<h3>String operations</h3><pre>String text = "Java Programming";
+System.out.println(text.length());
+System.out.println(text.toUpperCase());
+System.out.println(text.contains("Java"));
+System.out.println(text.substring(0, 4));
+System.out.println(text.equals("java"));</pre>
+<h3>String, StringBuilder and StringBuffer</h3><ul><li><b>String:</b> immutable; good for values that do not change.</li><li><b>StringBuilder:</b> mutable and generally preferred for repeated string construction in a single thread.</li><li><b>StringBuffer:</b> synchronized mutable string builder for legacy/thread-safe use cases.</li></ul>
+<pre>StringBuilder sb = new StringBuilder();
+sb.append("Core").append(" Java");
+System.out.println(sb);</pre>`},
+{title:"7. Methods and parameter passing",tag:"Core Java",body:`
+<p>Methods group reusable behaviour. A method signature includes its name and parameter types (not its return type alone).</p>
+<pre>public class Calculator {
+    static int add(int a, int b) {
+        return a + b;
+    }
+    public static void main(String[] args) {
+        int answer = add(10, 20);
+        System.out.println(answer);
+    }
+}</pre>
+<h3>Overloading</h3><pre>int sum(int a, int b) { return a + b; }
+double sum(double a, double b) { return a + b; }</pre>
+<p>Java is always pass-by-value. For object arguments, the copied value is a reference to the same object; a method can mutate that object but cannot replace the caller's variable.</p>
+<h3>Varargs</h3><pre>static int total(int... values) {
+    int result = 0;
+    for (int value : values) result += value;
+    return result;
+}</pre>`},
+{title:"8. Object-oriented programming",tag:"OOP",body:`
+<p class="lead">OOP models software using objects that combine state (fields) and behaviour (methods).</p>
+<h3>Class, object, constructor</h3><pre>class Employee {
+    private int id;
+    private String name;
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+    public String getName() {
+        return name;
+    }
+}
+Employee emp = new Employee(101, "Ravi");
+System.out.println(emp.getName());</pre>
+<h3>Four core OOP ideas</h3><table><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr><tr><td>Encapsulation</td><td>Protect internal state; expose controlled methods.</td><td>private fields + getters/setters</td></tr><tr><td>Inheritance</td><td>Derive a class from another class.</td><td><code>class Dog extends Animal</code></td></tr><tr><td>Polymorphism</td><td>Use a common parent/interface reference for different implementations.</td><td>Overridden method dispatch</td></tr><tr><td>Abstraction</td><td>Expose essential behaviour while hiding implementation details.</td><td>Interfaces and abstract classes</td></tr></table>
+<h3>Inheritance and overriding</h3><pre>class Animal {
+    void sound() { System.out.println("Some sound"); }
+}
+class Dog extends Animal {
+    @Override
+    void sound() { System.out.println("Bark"); }
+}
+Animal animal = new Dog();
+animal.sound(); // Bark</pre>
+<div class="callout">Prefer composition over inheritance when a “has-a” relationship is more accurate than an “is-a” relationship.</div>`},
+{title:"9. Interfaces, abstract classes and enums",tag:"OOP",body:`
+<h3>Interface</h3><pre>interface Payment {
+    void pay(double amount);
+}
+class CardPayment implements Payment {
+    public void pay(double amount) {
+        System.out.println("Paid " + amount + " by card");
+    }
+}</pre>
+<h3>Abstract class</h3><pre>abstract class Shape {
+    abstract double area();
+    void describe() { System.out.println("A shape"); }
+}
+class Circle extends Shape {
+    private final double radius;
+    Circle(double radius) { this.radius = radius; }
+    @Override double area() { return Math.PI * radius * radius; }
+}</pre>
+<h3>Enum</h3><pre>enum Status { NEW, IN_PROGRESS, COMPLETED }
+Status current = Status.IN_PROGRESS;</pre>
+<p>Use interfaces to define capabilities and abstract classes when related types need shared state or implementation. A class can implement multiple interfaces but extend only one class.</p>`},
+{title:"10. Packages and access modifiers",tag:"Core Java",body:`
+<p>Packages organize related types and help avoid naming conflicts. The package declaration normally appears first in a source file.</p>
+<pre>package com.example.billing;
+
+public class InvoiceService {
+    public void createInvoice() { }
+}</pre>
+<table><tr><th>Modifier</th><th>Access scope</th></tr><tr><td>public</td><td>Accessible wherever the type/member is visible.</td></tr><tr><td>protected</td><td>Same package and subclasses, subject to Java access rules.</td></tr><tr><td>no modifier (package-private)</td><td>Same package.</td></tr><tr><td>private</td><td>Within the declaring top-level class's enclosing nest.</td></tr></table>
+<p>Use meaningful package names, usually lowercase and based on a reversed domain you control, such as <code>com.example.orders</code>.</p>`},
+{title:"11. Exception handling",tag:"Core Java",body:`
+<p>Exceptions represent conditions that interrupt normal program flow. Handle exceptions where you can recover, add useful context or translate them into an appropriate application-level error.</p>
+<h3>try, catch and finally</h3><pre>try {
+    int result = 10 / 0;
+    System.out.println(result);
+} catch (ArithmeticException ex) {
+    System.out.println("Cannot divide by zero");
+} finally {
+    System.out.println("Cleanup runs here");
+}</pre>
+<h3>Checked and unchecked exceptions</h3><ul><li><b>Checked:</b> compiler requires handling or declaration, e.g. IOException.</li><li><b>Unchecked:</b> subclasses of RuntimeException, e.g. NullPointerException and IllegalArgumentException.</li></ul>
+<h3>try-with-resources</h3><pre>try (var reader = java.nio.file.Files.newBufferedReader(
+        java.nio.file.Path.of("input.txt"))) {
+    System.out.println(reader.readLine());
+} catch (java.io.IOException ex) {
+    ex.printStackTrace();
+}</pre>
+<p>Try-with-resources automatically closes resources that implement <code>AutoCloseable</code>.</p>`},
+{title:"12. Collections Framework",tag:"Core Java",body:`
+<p>Collections provide ready-made data structures and algorithms. Choose a collection based on ordering, uniqueness, lookup patterns and concurrency needs.</p>
+<table><tr><th>Type</th><th>Common implementations</th><th>Use</th></tr><tr><td>List</td><td>ArrayList, LinkedList</td><td>Ordered elements; duplicates allowed.</td></tr><tr><td>Set</td><td>HashSet, LinkedHashSet, TreeSet</td><td>Unique elements.</td></tr><tr><td>Map</td><td>HashMap, LinkedHashMap, TreeMap</td><td>Key-value associations.</td></tr><tr><td>Queue / Deque</td><td>ArrayDeque, PriorityQueue</td><td>Processing order and double-ended operations.</td></tr></table>
+<pre>List<String> names = new ArrayList<>();
+names.add("Asha");
+names.add("Ravi");
+
+Set<Integer> ids = new HashSet<>(List.of(1, 2, 2));
+Map<Integer, String> employees = new HashMap<>();
+employees.put(101, "Asha");
+
+System.out.println(names);
+System.out.println(ids); // unique values</pre>
+<p>Program to interfaces such as <code>List</code> and <code>Map</code>, not concrete classes, when practical.</p>`},
+{title:"13. Generics",tag:"Core Java",body:`
+<p>Generics provide compile-time type safety and reusable classes or methods.</p>
+<pre>class Box<T> {
+    private T value;
+    void set(T value) { this.value = value; }
+    T get() { return value; }
+}
+Box<String> box = new Box<>();
+box.set("Java");
+String value = box.get();</pre>
+<h3>Generic method</h3><pre>static <T> void printItems(List<T> items) {
+    for (T item : items) System.out.println(item);
+}</pre>
+<p>Common wildcard forms include <code>? extends Number</code> for reading values from a family of subtypes and <code>? super Integer</code> when accepting Integer values. Remember PECS: Producer Extends, Consumer Super.</p>`},
+{title:"14. File handling and I/O",tag:"Core Java",body:`
+<p>Use the modern <code>java.nio.file</code> APIs for many file-system tasks.</p>
+<pre>import java.nio.file.*;
+
+Path path = Path.of("message.txt");
+Files.writeString(path, "Hello from Java");
+String content = Files.readString(path);
+System.out.println(content);</pre>
+<h3>Read lines</h3><pre>try (var lines = Files.lines(Path.of("data.txt"))) {
+    lines.filter(line -> !line.isBlank())
+         .forEach(System.out::println);
+}</pre>
+<p>File operations can throw IOException. Use try-with-resources for streams/readers/writers that need closing. Validate paths and permissions when processing user-supplied files.</p>`},
+{title:"15. Lambda expressions and functional interfaces",tag:"Modern Java",body:`
+<p>A lambda is a concise implementation of a functional interface: an interface with one abstract method.</p>
+<pre>List<String> names = List.of("Ravi", "Asha", "Kiran");
+names.forEach(name -> System.out.println(name));
+
+Runnable task = () -> System.out.println("Running task");
+new Thread(task).start();</pre>
+<h3>Common functional interfaces</h3><table><tr><th>Interface</th><th>Purpose</th></tr><tr><td>Predicate&lt;T&gt;</td><td>Takes T and returns boolean.</td></tr><tr><td>Function&lt;T,R&gt;</td><td>Converts T to R.</td></tr><tr><td>Consumer&lt;T&gt;</td><td>Accepts T and returns no result.</td></tr><tr><td>Supplier&lt;T&gt;</td><td>Supplies a T value.</td></tr></table>
+<pre>Predicate<String> longName = s -> s.length() > 4;
+System.out.println(longName.test("Ashutosh"));</pre>`},
+{title:"16. Stream API and Optional",tag:"Modern Java",body:`
+<h3>Stream pipeline</h3><pre>List<String> names = List.of("Asha", "Ravi", "Ananya", "Amit");
+List<String> result = names.stream()
+    .filter(name -> name.startsWith("A"))
+    .map(String::toUpperCase)
+    .sorted()
+    .toList();
+System.out.println(result);</pre>
+<p>A stream pipeline consists of a source, zero or more intermediate operations (often lazy) and a terminal operation. Streams do not store data and should generally not be reused after a terminal operation.</p>
+<h3>Optional</h3><pre>Optional<String> user = Optional.ofNullable(findUserName());
+String display = user.orElse("Guest");</pre>
+<p>Optional can make absence explicit in return values. Avoid calling <code>get()</code> without checking; prefer methods such as <code>orElse</code>, <code>orElseGet</code>, <code>map</code> and <code>ifPresent</code>.</p>`},
+{title:"17. Date and time API",tag:"Modern Java",body:`
+<p>Use the <code>java.time</code> API for modern date/time handling.</p>
+<pre>LocalDate today = LocalDate.now();
+LocalDate dueDate = today.plusDays(30);
+
+LocalTime meeting = LocalTime.of(14, 30);
+LocalDateTime local = LocalDateTime.now();
+ZonedDateTime india = ZonedDateTime.now(ZoneId.of("Asia/Kolkata"));
+
+DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+System.out.println(today.format(fmt));</pre>
+<p>Use <code>Instant</code> for a point on the UTC timeline, <code>LocalDate</code> for a date without a time zone, and <code>ZonedDateTime</code> when a region-based time zone matters.</p>`},
+{title:"18. Multithreading and concurrency",tag:"Advanced Java",body:`
+<p>Concurrency lets applications perform multiple tasks with overlapping execution. Threads share process memory, so shared mutable state must be managed carefully.</p>
+<h3>Runnable and ExecutorService</h3><pre>ExecutorService pool = Executors.newFixedThreadPool(2);
+try {
+    Future<Integer> future = pool.submit(() -> 10 + 20);
+    System.out.println(future.get());
+} finally {
+    pool.shutdown();
+}</pre>
+<h3>Important concepts</h3><ul><li>Thread lifecycle, interruption and daemon threads.</li><li>Race conditions, deadlocks and thread safety.</li><li><code>synchronized</code>, locks and atomic variables.</li><li>ExecutorService, Callable, Future and CompletableFuture.</li><li>Concurrent collections such as ConcurrentHashMap.</li></ul>
+<div class="callout warn">Avoid creating unlimited raw threads. Prefer managed executors or higher-level concurrency APIs and define clear shutdown behaviour.</div>`},
+{title:"19. JDBC and database connectivity",tag:"Enterprise Java",body:`
+<p>JDBC is Java's standard API for interacting with relational databases through a JDBC driver.</p>
+<h3>Typical JDBC workflow</h3><ol><li>Add the database vendor's JDBC driver to your project.</li><li>Open a connection using a configured URL and credentials.</li><li>Create a PreparedStatement.</li><li>Bind parameters, execute and process the result.</li><li>Close resources using try-with-resources.</li></ol>
+<pre>String sql = "SELECT id, name FROM employee WHERE id = ?";
+try (Connection con = DriverManager.getConnection(url, user, password);
+     PreparedStatement ps = con.prepareStatement(sql)) {
+    ps.setInt(1, 101);
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+            System.out.println(rs.getInt("id") + " " + rs.getString("name"));
+        }
+    }
+}</pre>
+<div class="callout warn">Use PreparedStatement for parameterized queries. Never concatenate untrusted input into SQL. Keep credentials outside source code, and use a connection pool in production applications.</div>`},
+{title:"20. Maven and Gradle build tools",tag:"Build tools",body:`
+<p>Build tools automate dependency management, compilation, testing, packaging and repeatable builds.</p>
+<h3>Maven</h3><p>Maven uses a <code>pom.xml</code> project descriptor.</p><pre>mvn clean test
+mvn package</pre>
+<h3>Gradle</h3><p>Gradle commonly uses <code>build.gradle</code> or <code>build.gradle.kts</code>.</p><pre>./gradlew clean test
+./gradlew build</pre>
+<h3>Typical project layout</h3><pre>my-app/
+  src/
+    main/
+      java/
+      resources/
+    test/
+      java/
+  pom.xml  (Maven)
+  build.gradle (Gradle)</pre>
+<p>Use the Gradle Wrapper or Maven Wrapper where available so team members and CI systems use a known build-tool version.</p>`},
+{title:"21. Unit testing with JUnit",tag:"Testing",body:`
+<p>Unit tests verify small units of behaviour. JUnit 5 is widely used for Java testing.</p>
+<pre>import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculatorTest {
+    @Test
+    void addsTwoNumbers() {
+        assertEquals(30, Calculator.add(10, 20));
+    }
+}</pre>
+<h3>Testing good practices</h3><ul><li>Use descriptive test names and arrange/act/assert structure.</li><li>Test normal, boundary and error cases.</li><li>Keep unit tests fast and independent.</li><li>Use integration tests for database, messaging and service boundaries.</li><li>Use mocking selectively for external dependencies.</li></ul>
+<p>Official guide: <a href="https://junit.org/junit5/docs/current/user-guide/" target="_blank" rel="noopener">JUnit 5 User Guide</a>.</p>`},
+{title:"22. Annotations, reflection and logging",tag:"Advanced Java",body:`
+<h3>Annotations</h3><p>Annotations attach metadata to code. Common examples include <code>@Override</code>, <code>@Deprecated</code> and framework annotations such as Spring's <code>@Component</code>.</p>
+<h3>Reflection</h3><pre>Class<?> type = String.class;
+System.out.println(type.getName());
+for (var method : type.getDeclaredMethods()) {
+    System.out.println(method.getName());
+}</pre>
+<p>Reflection inspects types and members at runtime. It is powerful but can reduce readability and may encounter module-access restrictions.</p>
+<h3>Logging</h3><pre>private static final Logger log =
+    LoggerFactory.getLogger(MyService.class);
+
+log.info("Request received: {}", requestId);
+log.error("Processing failed", exception);</pre>
+<p>In real projects use a logging facade such as SLF4J with a configured implementation. Prefer parameterized logging and avoid logging passwords, tokens or sensitive personal data.</p>`},
+{title:"23. Networking and REST API basics",tag:"Enterprise Java",body:`
+<p>Java applications can communicate over networks using APIs and HTTP clients. Modern Java includes the <code>java.net.http.HttpClient</code> API.</p>
+<pre>HttpClient client = HttpClient.newHttpClient();
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("https://example.com"))
+    .GET()
+    .build();
+
+HttpResponse<String> response =
+    client.send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.statusCode());</pre>
+<h3>REST concepts</h3><ul><li>GET: retrieve a resource.</li><li>POST: create or process a resource.</li><li>PUT: replace a resource; PATCH: partially update.</li><li>DELETE: remove a resource.</li><li>Use meaningful HTTP status codes and validate request data.</li></ul>
+<p>For production clients, configure timeouts, handle errors, consider retries carefully and avoid retrying non-idempotent requests blindly.</p>`},
+{title:"24. Spring Boot introduction",tag:"Frameworks",body:`
+<p>Spring Boot helps create stand-alone, production-oriented Java applications with auto-configuration, starter dependencies and embedded server support.</p>
+<h3>Minimal REST controller</h3><pre>@RestController
+@RequestMapping("/api")
+class HelloController {
+    @GetMapping("/hello")
+    String hello() {
+        return "Hello from Spring Boot";
+    }
+}</pre>
+<h3>Typical layers</h3><ul><li>Controller: handles HTTP requests and responses.</li><li>Service: contains business logic.</li><li>Repository: handles persistence.</li><li>DTO: represents data crossing application boundaries.</li></ul>
+<h3>Learning path</h3><ol><li>Generate a project with Spring Initializr.</li><li>Learn dependency injection and configuration.</li><li>Build REST APIs and validate request DTOs.</li><li>Connect a database using Spring Data JPA.</li><li>Add exception handling, logging, tests and security.</li><li>Package and deploy the application.</li></ol>
+<p class="resources"><a href="https://start.spring.io/" target="_blank" rel="noopener">Spring Initializr</a> · <a href="https://spring.io/guides" target="_blank" rel="noopener">Spring Guides</a> · <a href="https://docs.spring.io/spring-boot/index.html" target="_blank" rel="noopener">Spring Boot documentation</a></p>`},
+{title:"25. Java security and best practices",tag:"Professional Java",body:`
+<h3>Secure coding checklist</h3><ul><li>Validate all external input on the server side.</li><li>Use parameterized SQL and safe output encoding.</li><li>Store secrets in a secret manager or protected environment configuration.</li><li>Keep JDK and dependencies updated; review vulnerability advisories.</li><li>Use least-privilege permissions and secure transport (HTTPS/TLS).</li><li>Do not expose stack traces or internal details to end users.</li><li>Do not log credentials, access tokens or sensitive data.</li></ul>
+<h3>Maintainable code</h3><ul><li>Follow consistent naming: classes in PascalCase; methods and variables in camelCase; constants in UPPER_SNAKE_CASE.</li><li>Keep methods focused and classes cohesive.</li><li>Prefer immutable objects where practical.</li><li>Use interfaces at useful boundaries, not automatically for every class.</li><li>Write tests and meaningful documentation.</li><li>Use static analysis, formatting and code review in team projects.</li></ul>`},
+{title:"26. Practice projects and learning roadmap",tag:"Practice",body:`
+<p>Build projects in increasing levels of complexity. Start small, commit frequently and add tests as you learn.</p>
+<table><tr><th>Level</th><th>Project</th><th>Skills practised</th></tr><tr><td>Beginner</td><td>Calculator / number guessing game</td><td>Variables, operators, loops, methods</td></tr><tr><td>Beginner</td><td>Student marks manager</td><td>Arrays, classes, collections</td></tr><tr><td>Intermediate</td><td>Employee management console app</td><td>OOP, exceptions, file handling</td></tr><tr><td>Intermediate</td><td>Library management system</td><td>Collections, JDBC, SQL, testing</td></tr><tr><td>Advanced</td><td>REST-based employee service</td><td>Spring Boot, DTOs, validation, JPA</td></tr><tr><td>Advanced</td><td>Order processing microservices</td><td>REST, messaging, security, observability</td></tr></table>
+<h3>Suggested 6-week plan</h3><ol><li>Week 1: setup, syntax, variables, operators and control flow.</li><li>Week 2: arrays, strings, methods and OOP.</li><li>Week 3: exceptions, collections, generics and files.</li><li>Week 4: lambdas, streams, date/time and concurrency basics.</li><li>Week 5: JDBC, build tools and unit testing.</li><li>Week 6: Spring Boot REST API and a portfolio project.</li></ol>
+<div class="callout good">A strong learning habit: write code every day, explain it in your own words, test edge cases and build a small project after each major topic.</div>`}
+];
+
+const nav = document.getElementById('nav');
+const lessonsEl = document.getElementById('lessons');
+let current = 0;
+let completed = new Set(JSON.parse(localStorage.getItem('javaTutorialCompleted') || '[]'));
+
+function render() {
+  nav.innerHTML = '';
+  lessonsEl.innerHTML = '';
+  lessons.forEach((lesson, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.index = i;
+    b.innerHTML = `<span class="num">${String(i+1).padStart(2,'0')}</span><span>${lesson.title.replace(/^\d+\.\s*/,'')}</span>${completed.has(i)?'<span aria-label="completed"> ✓</span>':''}`;
+    b.onclick = () => showLesson(i);
+    nav.appendChild(b);
+    const section = document.createElement('section');
+    section.className = 'lesson' + (i===current?' active':'');
+    section.id = 'lesson-' + i;
+    section.innerHTML = `<span class="pill">${lesson.tag}</span><h2>${lesson.title}</h2>${lesson.body}
+      ${i===lessons.length-1?quizMarkup():''}
+      <div class="actions"><button class="secondary" onclick="markComplete(${i})">${completed.has(i)?'Completed ✓':'Mark lesson complete ✓'}</button><button class="secondary" onclick="window.print()">Print this tutorial</button></div>
+      <div class="lesson-footer"><button class="secondary" ${i===0?'disabled':''} onclick="showLesson(${i-1})">← Previous</button><button onclick="showLesson(${Math.min(i+1,lessons.length-1)})">${i===lessons.length-1?'Back to start':'Next lesson →'}</button></div>`;
+    lessonsEl.appendChild(section);
+  });
+  updateProgress();
+  updateActive();
+  document.getElementById('lessonCount').textContent = `Lesson ${current+1} of ${lessons.length}`;
+  document.getElementById('crumb').textContent = lessons[current].tag;
+}
+function showLesson(i) {
+  current = Math.max(0, Math.min(i, lessons.length-1));
+  document.querySelectorAll('.lesson').forEach((el,n)=>el.classList.toggle('active',n===current));
+  updateActive();
+  document.getElementById('lessonCount').textContent = `Lesson ${current+1} of ${lessons.length}`;
+  document.getElementById('crumb').textContent = lessons[current].tag;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateActive(){[...nav.children].forEach((b,i)=>b.classList.toggle('active',i===current));}
+function markComplete(i){completed.add(i);localStorage.setItem('javaTutorialCompleted',JSON.stringify([...completed]));render();showLesson(i);}
+function updateProgress(){let pct=Math.round(completed.size/lessons.length*100);document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';}
+function filterTopics(){const q=document.getElementById('topicSearch').value.toLowerCase();[...nav.children].forEach((b,i)=>{b.style.display=(lessons[i].title+' '+lessons[i].tag).toLowerCase().includes(q)?'flex':'none';});}
+function resetProgress(){if(confirm('Clear all saved lesson progress?')){completed.clear();localStorage.removeItem('javaTutorialCompleted');render();}}
+function runExample(btn){const box=btn.closest('.example');const code=box.querySelector('textarea').value;let output='';if(code.includes('Welcome to Java!'))output='Welcome to Java!\\n30';else if(code.includes('Hello, Java!'))output='Hello, Java!';else output='For this custom example, compile and run the code using your local JDK or IDE.';box.querySelector('.output').textContent=output;}
+function quizMarkup(){return `<h3>Knowledge check</h3><div class="quiz"><p><b>1. Which component executes Java bytecode?</b></p><label><input type="radio" name="q1" value="a"> Java compiler</label><label><input type="radio" name="q1" value="b"> JVM</label><label><input type="radio" name="q1" value="c"> Text editor</label><div id="f1" class="feedback"></div><button class="secondary" onclick="checkAnswer('q1','b','f1','Correct! The JVM executes Java bytecode.')">Check answer</button></div>
+<div class="quiz"><p><b>2. Which collection stores unique elements?</b></p><label><input type="radio" name="q2" value="a"> List</label><label><input type="radio" name="q2" value="b"> Set</label><label><input type="radio" name="q2" value="c"> Array</label><div id="f2" class="feedback"></div><button class="secondary" onclick="checkAnswer('q2','b','f2','Correct! A Set does not contain duplicate elements.')">Check answer</button></div>
+<div class="quiz"><p><b>3. Which keyword is used to inherit a class?</b></p><label><input type="radio" name="q3" value="a"> implements</label><label><input type="radio" name="q3" value="b"> package</label><label><input type="radio" name="q3" value="c"> extends</label><div id="f3" class="feedback"></div><button class="secondary" onclick="checkAnswer('q3','c','f3','Correct! A class uses extends to inherit another class.')">Check answer</button></div>`;}
+function checkAnswer(name,correct,target,message){const selected=document.querySelector(`input[name="${name}"]:checked`);const out=document.getElementById(target);if(!selected){out.textContent='Please select an answer.';out.style.color='#a15b00';return;}const ok=selected.value===correct;out.textContent=ok?message:'Not quite. Review the related lesson and try again.';out.style.color=ok?'#137a4b':'#b42318';}
+function downloadNotes(){const textContent=lessons.map(l=>l.title+'\\n'+'='.repeat(l.title.length)+'\\n'+l.body.replace(/<[^>]*>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\\s+/g,' ').trim()).join('\\n\\n');const blob=new Blob([textContent],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Java_Programming_Tutorial_Notes.txt';a.click();URL.revokeObjectURL(a.href);}
+render();
+</script>
+</body>
+</html>
