@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive Forward Deployed Engineer learning hub: AI, software engineering, customer delivery, deployment, security, and career roadmap.">
+<meta name="keywords" content="Forward Deployed Engineer, FDE, AI Engineer, LLM, RAG, agents, MLOps, skills roadmap">
+<meta property="og:title" content="Forward Deployed Engineer | AI Skills & Knowledge Hub">
+<meta property="og:description" content="Explore the skills, tools, projects, and learning roadmap for becoming an AI Forward Deployed Engineer.">
+<title>Forward Deployed Engineer | AI Skills & Knowledge Hub</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-334DZV34L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-334DZV34L8');
+</script>
+
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#627089;--line:#dfe6f0;--brand:#3157d5;--brand2:#6b45c6;--soft:#edf1ff;--good:#087f5b;--shadow:0 10px 30px rgba(28,44,80,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}a{color:var(--brand)}button,input,select{font:inherit}.hero{background:linear-gradient(120deg,#111d3d,#263f83 58%,#6547a8);color:white;padding:48px max(5vw,22px) 42px}.hero-inner{max-width:1200px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800;color:#c9d5ff}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:12px 0}.hero p{max-width:850px;color:#e1e8ff;font-size:17px}.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.hero-tags span{border:1px solid #ffffff55;border-radius:30px;padding:6px 12px;font-size:12px}.wrap{max-width:1200px;margin:24px auto;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-2px}.stat,.panel,.skill-card,.road-card,.project{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:18px}.stat b{display:block;font-size:24px;color:var(--brand)}.stat small{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.toolbar input,.toolbar select{background:white;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink)}.toolbar input{flex:1;min-width:220px}.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:30px;padding:9px 15px;cursor:pointer;font-weight:650}.tab.active{background:var(--brand);border-color:var(--brand);color:white}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:25px 0 14px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:3px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.skill-card{padding:18px;display:flex;flex-direction:column;gap:9px}.skill-card h3{font-size:17px;margin:0}.skill-card p{margin:0;color:var(--muted);font-size:14px}.meta{display:flex;gap:7px;flex-wrap:wrap}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--soft);color:#354caa;font-weight:700}.level{font-size:12px;color:var(--good);font-weight:700}.details{border-top:1px solid var(--line);padding-top:9px;margin-top:2px}.details summary{cursor:pointer;color:var(--brand);font-weight:700}.details ul{padding-left:19px;margin:8px 0;color:#4c5870;font-size:13px}.resource{font-size:13px;font-weight:650}.panel{padding:21px;margin-top:20px}.panel h2,.panel h3{margin-top:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.road-card{padding:17px}.road-card .number{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brand);font-weight:800}.road-card h3{font-size:16px;margin:10px 0 5px}.road-card p,.road-card li{font-size:13px;color:var(--muted)}.road-card ul{padding-left:18px}.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.project{padding:17px}.project h3{margin:0 0 6px;font-size:16px}.project p{margin:0;color:var(--muted);font-size:14px}.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.check{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}.check input{accent-color:var(--brand);width:17px;height:17px;margin-top:3px}.progressbar{height:10px;background:#e8edf6;border-radius:20px;overflow:hidden}.progressbar span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0;transition:.2s}.muted{color:var(--muted)}.callout{background:#eef5ff;border-left:4px solid var(--brand);padding:14px 16px;border-radius:9px;color:#33466e}.footer{padding:35px 20px;text-align:center;color:var(--muted);font-size:13px}.btn{border:0;background:var(--brand);color:white;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:700}.btn.secondary{background:#e9edfa;color:#30458f}.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid,.two,.project-grid,.checklist{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}.hero{padding-top:35px}.section-head{display:block}.stats{gap:8px}.stat{padding:13px}}
+@media print{.toolbar,.tabs,.btn{display:none!important}body{background:#fff}.hero{background:#fff;color:#111;padding:15px}.hero p,.eyebrow{color:#333}.stat,.panel,.skill-card,.road-card,.project{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<div class="eyebrow">AI engineering • Customer delivery • Production systems</div>
+<h1>Forward Deployed Engineer<br>AI Skills & Knowledge Hub</h1>
+<p>A practical guide to the knowledge, engineering skills, tools, and customer-facing capabilities needed to take AI from an idea or prototype into a reliable solution used in real business workflows.</p>
+<div class="hero-tags"><span>Software engineering</span><span>LLMs & agents</span><span>Data & integrations</span><span>Cloud & deployment</span><span>Customer problem solving</span></div>
+</div></header>
+<main class="wrap">
+<section class="stats">
+<div class="stat"><b>6</b><small>Core capability areas</small></div><div class="stat"><b>30+</b><small>Knowledge topics and skills</small></div><div class="stat"><b>4 stages</b><small>Suggested learning roadmap</small></div><div class="stat"><b>6 projects</b><small>Portfolio project ideas</small></div>
+</section>
+<div class="toolbar"><input id="search" type="search" placeholder="Search skills, tools, concepts..."><select id="levelFilter"><option value="all">All proficiency levels</option><option>Foundation</option><option>Intermediate</option><option>Advanced</option></select><button class="btn secondary" onclick="resetFilters()">Reset</button><button class="btn" onclick="window.print()">Print / Save PDF</button></div>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-category="all">All skills</button><button class="tab" data-category="software">Software engineering</button><button class="tab" data-category="ai">AI & LLM engineering</button><button class="tab" data-category="data">Data & integration</button><button class="tab" data-category="cloud">Cloud & operations</button><button class="tab" data-category="product">Customer & product</button><button class="tab" data-category="safety">Security & governance</button>
+</nav>
+<div class="section-head"><div><h2>Skills and knowledge map</h2><p>Open each topic to see what to learn and how it is used on an FDE engagement.</p></div><span class="small" id="resultCount"></span></div>
+<section class="grid" id="skillGrid"></section>
+
+<section class="panel">
+<div class="section-head"><div><h2>What does a Forward Deployed Engineer do?</h2><p>The role sits between software engineering, applied AI, and customer implementation.</p></div></div>
+<div class="two">
+<div><h3>Core mission</h3><p>An FDE works close to users and stakeholders to understand a real operational problem, design a solution, connect it to existing systems, deploy it into the customer's environment, and improve it using feedback and production evidence.</p><p class="muted">The role is not simply prompt engineering or model experimentation. It requires end-to-end ownership: requirements, code, data, integrations, reliability, security, adoption, and measurable outcomes.</p></div>
+<div class="callout"><b>Typical delivery loop</b><ol><li>Discover the workflow and business outcome.</li><li>Inspect data, systems, constraints, and risks.</li><li>Build a narrow proof of value.</li><li>Evaluate quality and integrate with real tools.</li><li>Deploy, monitor, secure, and train users.</li><li>Iterate based on usage and measurable results.</li></ol></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="section-head"><div><h2>Suggested learning roadmap</h2><p>Use this as a sequence, not a fixed-duration certification plan.</p></div></div>
+<div class="roadmap">
+<div class="road-card"><div class="number">1</div><h3>Build engineering foundations</h3><p>Strengthen programming, APIs, databases, Git, testing, and debugging.</p><ul><li>Build REST services</li><li>Use SQL and Python</li><li>Write tests and logs</li></ul></div>
+<div class="road-card"><div class="number">2</div><h3>Learn applied AI</h3><p>Understand LLMs, embeddings, retrieval, tool use, structured outputs, and evaluation.</p><ul><li>Build a RAG application</li><li>Use function calling</li><li>Measure answer quality</li></ul></div>
+<div class="road-card"><div class="number">3</div><h3>Deploy real solutions</h3><p>Connect enterprise systems and run workloads safely in cloud or customer environments.</p><ul><li>Docker and CI/CD</li><li>Observability</li><li>Identity and secrets</li></ul></div>
+<div class="road-card"><div class="number">4</div><h3>Own customer outcomes</h3><p>Translate ambiguity into a useful, adopted, supportable product.</p><ul><li>Discovery workshops</li><li>Fast prototypes</li><li>ROI and adoption</li></ul></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="section-head"><div><h2>Portfolio projects to demonstrate FDE ability</h2><p>Each project should include a working demo, architecture diagram, README, tests, evaluation results, and deployment instructions.</p></div></div>
+<div class="project-grid">
+<div class="project"><h3>1. Enterprise knowledge assistant (RAG)</h3><p>Ingest sample policies or technical documents; add chunking, embeddings, retrieval, citations, access controls, and a test question set.</p></div>
+<div class="project"><h3>2. Customer support agent with tools</h3><p>Create an assistant that looks up orders or tickets through mock APIs, asks for confirmation before actions, and records an audit trail.</p></div>
+<div class="project"><h3>3. Contact-centre conversation intelligence</h3><p>Summarize sample calls, classify intent, extract action items, and evaluate accuracy. Mask personal information in test data.</p></div>
+<div class="project"><h3>4. Legacy API modernization</h3><p>Wrap a sample legacy service with documented REST APIs, authentication, validation, monitoring, and automated tests.</p></div>
+<div class="project"><h3>5. AI evaluation and observability dashboard</h3><p>Track latency, cost, retrieval quality, answer correctness, failure types, and user feedback across test runs.</p></div>
+<div class="project"><h3>6. Secure document workflow</h3><p>Build document intake, extraction, human review, approval, and downstream system integration with role-based access.</p></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Self-assessment checklist</h2><p class="muted">Tick capabilities you can demonstrate independently. Progress is saved in this page while it remains open; use the print option to keep a copy.</p>
+<div class="progressbar"><span id="progress"></span></div><p id="progressText" class="small">0 of 20 capabilities checked</p>
+<div class="checklist" id="checklist"></div>
+</section>
+
+<section class="panel">
+<h2>Important tools and learning references</h2>
+<p class="muted">Start with official documentation. Tool choices vary by customer environment; learn the underlying concepts rather than memorizing one vendor's stack.</p>
+<div class="two">
+<div><h3>Engineering & cloud</h3><ul>
+<li><a href="https://docs.python.org/3/" target="_blank" rel="noopener">Python documentation</a></li>
+<li><a href="https://docs.oracle.com/en/java/" target="_blank" rel="noopener">Java documentation</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP" target="_blank" rel="noopener">HTTP and web APIs</a></li>
+<li><a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker documentation</a></li>
+<li><a href="https://kubernetes.io/docs/home/" target="_blank" rel="noopener">Kubernetes documentation</a></li>
+<li><a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener">OpenTelemetry</a></li>
+</ul></div>
+<div><h3>Applied AI</h3><ul>
+<li><a href="https://platform.openai.com/docs/" target="_blank" rel="noopener">OpenAI platform documentation</a></li>
+<li><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Hugging Face courses</a></li>
+<li><a href="https://www.langchain.com/" target="_blank" rel="noopener">LangChain</a></li>
+<li><a href="https://www.llamaindex.ai/" target="_blank" rel="noopener">LlamaIndex</a></li>
+<li><a href="https://mlflow.org/docs/latest/" target="_blank" rel="noopener">MLflow</a></li>
+<li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a></li>
+</ul></div>
+</div>
+</section>
+<section class="panel">
+<h2>How to prepare for an FDE interview</h2>
+<ul>
+<li><b>Problem discovery:</b> Explain how you would clarify a vague customer request and identify the highest-value workflow.</li>
+<li><b>System design:</b> Design an end-to-end AI application, including data flow, APIs, retrieval, model calls, security, monitoring, and failure handling.</li>
+<li><b>Hands-on coding:</b> Be comfortable building and debugging a small service, integrating an API, writing SQL, and adding tests.</li>
+<li><b>AI judgment:</b> Explain when to use RAG, fine-tuning, deterministic code, or a human approval step—and why.</li>
+<li><b>Production thinking:</b> Discuss latency, cost, evaluation, privacy, observability, rollback, and support.</li>
+<li><b>Communication:</b> Present trade-offs clearly to both technical and non-technical stakeholders.</li>
+</ul>
+<div class="callout"><b>Career positioning:</b> A strong FDE candidate can show a complete customer-shaped solution—not just a notebook or chatbot. Demonstrate the business problem, architecture, working integration, evaluation, deployment, and lessons learned.</div>
+</section>
+</main>
+<footer class="footer">Forward Deployed Engineer | AI Skills & Knowledge Hub<br>Educational guide. Specific role expectations vary by company, customer domain, and seniority.</footer>
+<script>
+const skills=[
+{c:"software",t:"Programming fluency",l:"Advanced",d:"Write maintainable application code and move comfortably between scripts, services, and production codebases.",k:["Python for AI/data workflows","Java, JavaScript/TypeScript, or another enterprise language","Data structures, error handling, concurrency, code organization"],u:"Build API services, orchestration logic, data processing, and customer-specific integrations.",r:"https://docs.python.org/3/"},
+{c:"software",t:"Backend services and APIs",l:"Advanced",d:"Design services that expose reliable capabilities to front ends, agents, and enterprise systems.",k:["REST, HTTP, JSON, webhooks","API contracts, pagination, retries, idempotency","FastAPI, Spring Boot, Node.js or equivalent"],u:"Connect an AI assistant to CRM, ticketing, ERP, identity, and internal systems.",r:"https://developer.mozilla.org/en-US/docs/Web/HTTP"},
+{c:"software",t:"Frontend and user experience",l:"Intermediate",d:"Build usable interfaces for workflows, review queues, feedback, and human approvals.",k:["HTML, CSS, JavaScript/TypeScript","React or another UI framework","Accessibility, forms, streaming responses, error states"],u:"Turn a model capability into a usable product that people can trust and adopt.",r:"https://developer.mozilla.org/"},
+{c:"software",t:"Git, testing and debugging",l:"Advanced",d:"Work safely in unfamiliar repositories and prove changes behave as intended.",k:["Git branching, pull requests, code review","Unit, integration, contract and end-to-end tests","Logs, stack traces, profiling, reproducible bug reports"],u:"Rapidly diagnose customer environment issues without sacrificing engineering quality.",r:"https://git-scm.com/doc"},
+{c:"software",t:"System design and architecture",l:"Advanced",d:"Design components and boundaries for scalable, resilient, maintainable systems.",k:["Service boundaries and asynchronous patterns","Caching, queues, rate limits, fault tolerance","Architecture diagrams and technical trade-offs"],u:"Choose a practical architecture that fits the customer's scale, constraints, and existing stack.",r:"https://12factor.net/"},
+{c:"ai",t:"LLM fundamentals",l:"Intermediate",d:"Understand what language models can and cannot reliably do.",k:["Tokens, context windows, inference and sampling","Prompt structure and structured output","Hallucinations, non-determinism, model selection"],u:"Set realistic expectations and select an appropriate model for each task.",r:"https://platform.openai.com/docs/"},
+{c:"ai",t:"Prompt and context engineering",l:"Intermediate",d:"Shape instructions, context, examples, and output schemas for dependable task performance.",k:["System/developer/user instruction hierarchy","Few-shot examples and constrained output","Context selection, truncation and prompt versioning"],u:"Improve extraction, classification, summarization, and workflow consistency.",r:"https://platform.openai.com/docs/guides/prompt-engineering"},
+{c:"ai",t:"Retrieval-Augmented Generation (RAG)",l:"Advanced",d:"Ground model responses in customer data retrieved at request time.",k:["Document parsing, chunking and metadata","Embeddings, vector and hybrid search","Reranking, citations, access-aware retrieval"],u:"Build knowledge assistants over policies, product manuals, case histories, and technical documents.",r:"https://www.llamaindex.ai/"},
+{c:"ai",t:"AI agents and tool calling",l:"Advanced",d:"Build controlled systems where models choose or sequence tools to complete tasks.",k:["Function/tool schemas and validation","State, orchestration, handoffs and bounded loops","Human approval for consequential actions"],u:"Automate multi-step work such as ticket triage, case preparation, and information lookup.",r:"https://platform.openai.com/docs/guides/function-calling"},
+{c:"ai",t:"Evaluation and quality engineering",l:"Advanced",d:"Measure whether an AI system is useful, safe, and reliable before and after release.",k:["Golden datasets and representative test cases","Groundedness, relevance, correctness and task success","Regression tests, human review and error analysis"],u:"Prove a solution improves a workflow and catch quality regressions after prompt/model changes.",r:"https://platform.openai.com/docs/guides/evals"},
+{c:"ai",t:"Model adaptation and fine-tuning",l:"Intermediate",d:"Know when adaptation is appropriate and when prompting or retrieval is better.",k:["Fine-tuning concepts and dataset quality","Training/validation splits and overfitting","Cost, latency, privacy and model trade-offs"],u:"Customize behavior for repeated domain tasks when evidence justifies the investment.",r:"https://huggingface.co/learn"},
+{c:"ai",t:"Multimodal AI",l:"Intermediate",d:"Work with text, images, audio, video, and documents where supported by the model.",k:["OCR and document understanding","Speech-to-text and text-to-speech pipelines","Image/audio inputs, limitations and evaluation"],u:"Support invoice processing, call analysis, visual inspection, and document workflows.",r:"https://platform.openai.com/docs/"},
+{c:"data",t:"SQL and data modeling",l:"Advanced",d:"Understand business data and retrieve it accurately and efficiently.",k:["Joins, indexes, transactions and query plans","Relational modeling and data quality","Read-only access patterns and safe query construction"],u:"Connect AI experiences to customer records and operational reporting.",r:"https://www.postgresql.org/docs/"},
+{c:"data",t:"Data pipelines and document processing",l:"Intermediate",d:"Prepare messy enterprise data for reliable downstream use.",k:["ETL/ELT, validation and deduplication","PDF, Office, HTML and scanned document extraction","Incremental sync, lineage and reprocessing"],u:"Keep a knowledge base current and traceable as source systems change.",r:"https://airflow.apache.org/docs/"},
+{c:"data",t:"Enterprise integration",l:"Advanced",d:"Connect to systems that may be old, fragmented, proprietary, or poorly documented.",k:["OAuth, SSO, service accounts and API keys","Webhooks, queues, SFTP and batch interfaces","CRM, ERP, ITSM, contact-centre and identity concepts"],u:"Deliver value within the customer's existing technology landscape.",r:"https://oauth.net/2/"},
+{c:"cloud",t:"Cloud platforms and networking",l:"Intermediate",d:"Understand the infrastructure where customer workloads run.",k:["AWS, Azure or GCP core services","DNS, TLS, VPC/VNet, firewalls and private networking","Object storage, compute, managed databases"],u:"Deploy into cloud accounts while respecting network and data residency requirements.",r:"https://docs.aws.amazon.com/"},
+{c:"cloud",t:"Containers and orchestration",l:"Intermediate",d:"Package services consistently and operate them across environments.",k:["Docker images, registries and compose","Kubernetes basics, deployments, services and secrets","Health checks, resource limits and scaling"],u:"Make prototypes reproducible and production deployments portable.",r:"https://docs.docker.com/"},
+{c:"cloud",t:"CI/CD and release engineering",l:"Intermediate",d:"Automate repeatable builds, tests, security checks, and releases.",k:["Build pipelines and environment promotion","Infrastructure as Code fundamentals","Rollback, feature flags and configuration management"],u:"Ship frequent improvements without creating fragile customer deployments.",r:"https://docs.github.com/en/actions"},
+{c:"cloud",t:"Observability and operations",l:"Advanced",d:"Understand system health through useful signals and operational practices.",k:["Structured logs, metrics and distributed traces","Latency, throughput, error rate and availability","LLM token/cost tracking, traces and incident response"],u:"Diagnose failures across application, model provider, retrieval, and customer systems.",r:"https://opentelemetry.io/docs/"},
+{c:"product",t:"Customer discovery and workflow mapping",l:"Advanced",d:"Find the actual problem behind a request and understand how work happens today.",k:["Stakeholder interviews and user shadowing","Current/future state process maps","Constraints, success metrics and acceptance criteria"],u:"Avoid building an impressive demo that does not solve a meaningful operational problem.",r:"https://www.atlassian.com/team-playbook"},
+{c:"product",t:"Rapid prototyping and iteration",l:"Advanced",d:"Create the smallest credible end-to-end solution, then learn from real users.",k:["Time-boxed prototypes and vertical slices","Demo storytelling and feedback capture","Prioritization under ambiguity"],u:"Validate feasibility and value early before committing to a large implementation.",r:"https://www.nngroup.com/articles/prototyping/"},
+{c:"product",t:"Communication and technical leadership",l:"Advanced",d:"Translate between business, engineering, security, and executive stakeholders.",k:["Clear writing and architecture presentations","Trade-off explanations and expectation management","Workshop facilitation and decision records"],u:"Keep a cross-functional implementation aligned and unblock decisions.",r:"https://www.atlassian.com/team-playbook"},
+{c:"product",t:"Business value and adoption",l:"Intermediate",d:"Measure whether the delivered system changes the business outcome.",k:["Baseline and target KPIs","Time saved, resolution rate, quality and cost","Training, change management and feedback loops"],u:"Show measurable value and help the customer adopt the solution sustainably.",r:"https://www.nngroup.com/"},
+{c:"safety",t:"Application and AI security",l:"Advanced",d:"Protect systems from conventional vulnerabilities and AI-specific attack patterns.",k:["OWASP web/API security fundamentals","Prompt injection, data leakage and unsafe tool use","Input validation, output handling and least privilege"],u:"Prevent an assistant from exposing sensitive data or taking unauthorized actions.",r:"https://owasp.org/www-project-top-10-for-large-language-model-applications/"},
+{c:"safety",t:"Privacy, governance and responsible AI",l:"Advanced",d:"Handle customer information and model behavior according to legal and organizational controls.",k:["Data classification, retention and consent","PII masking, residency and vendor data handling","Bias, transparency, auditability and human oversight"],u:"Pass customer risk reviews and build systems appropriate for regulated workflows.",r:"https://www.nist.gov/itl/ai-risk-management-framework"},
+{c:"safety",t:"Reliability, fallback and human-in-the-loop",l:"Advanced",d:"Design for model uncertainty and partial failure rather than assuming every answer is correct.",k:["Confidence thresholds and abstention","Fallback paths, retries and deterministic validation","Escalation, approval and audit logs"],u:"Keep business processes safe when the model is unavailable or uncertain.",r:"https://www.nist.gov/itl/ai-risk-management-framework"}
+];
+const checks=["I can build and test a REST API in a language I know well.","I can read an unfamiliar codebase and debug it with logs and tests.","I can design a relational schema and write non-trivial SQL.","I can explain tokens, context windows, embeddings, and model limitations.","I can build a RAG workflow with citations and access-aware retrieval.","I can connect an LLM to tools using validated schemas.","I can create a repeatable evaluation dataset and analyze failures.","I can explain when RAG, fine-tuning, or deterministic code is appropriate.","I can integrate with an external API using secure authentication.","I can package an application with Docker.","I can explain basic cloud networking and deployment choices.","I can set up a CI/CD pipeline and rollback strategy.","I can instrument logs, metrics, and traces.","I can identify prompt-injection and sensitive-data risks.","I can design human approval for high-impact actions.","I can interview users and map an existing workflow.","I can define measurable success criteria with a customer.","I can present architecture trade-offs to non-technical stakeholders.","I can deploy a working end-to-end demo with documentation.","I can explain production cost, latency, reliability, and support needs."];
+let active="all";
+function render(){const q=document.getElementById("search").value.toLowerCase();const lv=document.getElementById("levelFilter").value;const list=skills.filter(s=>(active==="all"||s.c===active)&& (lv==="all"||s.l===lv) && (s.t+" "+s.d+" "+s.k.join(" ")+" "+s.u).toLowerCase().includes(q));document.getElementById("resultCount").textContent=list.length+" topics";const grid=document.getElementById("skillGrid");grid.innerHTML=list.length?list.map(s=>`<article class="skill-card"><div class="meta"><span class="pill">${({software:"Software engineering",ai:"AI & LLM",data:"Data & integration",cloud:"Cloud & operations",product:"Customer & product",safety:"Security & governance"})[s.c]}</span><span class="level">${s.l}</span></div><h3>${s.t}</h3><p>${s.d}</p><details class="details"><summary>Knowledge to acquire & practical use</summary><ul>${s.k.map(x=>`<li>${x}</li>`).join("")}</ul><p><b>Where it is used:</b> ${s.u}</p><a class="resource" href="${s.r}" target="_blank" rel="noopener">Official / learning resource ↗</a></details></article>`).join(""):'<div class="empty">No matching topics. Try another search or filter.</div>'}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;active=b.dataset.category;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("search").addEventListener("input",render);document.getElementById("levelFilter").addEventListener("change",render);
+function resetFilters(){document.getElementById("search").value="";document.getElementById("levelFilter").value="all";active="all";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.category==="all"));render()}
+function updateProgress(){const n=document.querySelectorAll("#checklist input:checked").length;document.getElementById("progress").style.width=(n/checks.length*100)+"%";document.getElementById("progressText").textContent=n+" of "+checks.length+" capabilities checked"}
+document.getElementById("checklist").innerHTML=checks.map((x,i)=>`<label class="check"><input type="checkbox" onchange="updateProgress()"><span>${x}</span></label>`).join("");render();updateProgress();
+</script>
+</body>
+</html>
